@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Die Ergebnistabelle – Einzelhandel</title>
+<style>
+:root{--ac:#16507a;--ac2:#2a8bd0;--bg:#eef3f8;--card:#fff;--tx:#18222e;--mut:#5b6877;--ok:#1b7f3b;--okbg:#e5f5ea;--bad:#b3261e;--badbg:#fdeceb;--hl:#e6f0f9;--warm:#fff3dc;--wb:#d98a00;--line:#cfd9e4;--g1:#2a8bd0;--g2:#e0a030;--g4:#2aa37a}
+@media(prefers-color-scheme:dark){:root{--ac:#7db8ea;--ac2:#5aa4de;--bg:#111820;--card:#1a232d;--tx:#e6ecf3;--mut:#98a6b5;--ok:#5ccf86;--okbg:#17301f;--bad:#ff8f86;--badbg:#3a1d1b;--hl:#203245;--warm:#38301c;--wb:#e6a73a;--line:#34424f}}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .15em}h2{font-size:1.25rem;margin:0 0 .5em;color:var(--ac)}h3{font-size:1.05rem;margin:1em 0 .3em;color:var(--ac)}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 12px}
+.hero p{margin:.15em 0;font-size:.95rem}.hero .meta{opacity:.85;font-size:.85rem}
+.hero details{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;margin-top:8px;font-size:.92rem}.hero summary{cursor:pointer;font-weight:600}.hero ul{margin:.4em 0 .2em;padding-left:1.1em}
+.tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--hl)}
+.tabs button{flex:1 1 90px;margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);font-weight:700;padding:9px 6px}
+.tabs button.on{background:var(--ac);color:var(--card)}
+.panel{display:none}.panel.on{display:block}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.subtabs button{margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:6px 13px;font-size:.9rem}
+.subtabs button.on{background:var(--ac);color:var(--card)}
+.sp{display:none}.sp.on{display:block}
+section{background:var(--card);border-radius:16px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+.merke,.bsp,.denk,.fall{border-radius:10px;padding:11px 15px;margin:14px 0;border-left:5px solid}
+.merke{background:var(--hl);border-color:var(--ac)}.bsp{background:var(--warm);border-color:var(--wb)}.denk{background:var(--okbg);border-color:var(--ok)}.fall{background:var(--hl);border-color:var(--g4)}
+.merke>b:first-child,.bsp>b:first-child,.denk>b:first-child,.fall>b:first-child{display:block;margin-bottom:2px}
+.talk{margin:10px 0}.talk p{margin:8px 0;padding:9px 13px;border-radius:12px;max-width:92%}
+.talk .a{background:var(--hl)}.talk .b{background:var(--warm);margin-left:auto}
+.talk b{display:block;font-size:.85rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}th,td{border:1px solid var(--line);padding:4px 7px;text-align:right;white-space:nowrap}th{background:var(--hl)}td.l,th.l{text-align:left;white-space:normal}
+.tw{overflow-x:auto}
+tr.sum td{font-weight:700;background:var(--hl)}tr.sal td{font-style:italic;color:var(--ac);font-weight:700}tr.tot td{font-weight:700;border-top:3px double var(--tx)}
+tr.new td{background:var(--warm)}tr.good td{background:var(--okbg)}
+.rs{width:auto;min-width:290px}.rs td{border:0;border-bottom:1px solid var(--line)}.rs td.sg{width:1.6em;text-align:center;font-weight:700;color:var(--ac)}.rs tr.sum td{border-top:2px solid var(--tx)}
+button{background:var(--ac);color:var(--card);border:0;border-radius:9px;padding:8px 15px;font-size:.95rem;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.6;cursor:default}
+input.num{padding:7px 9px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--tx);font-size:1rem;width:140px}
+.fb{display:block;margin:6px 0 2px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border-top:0}.item .q{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opts button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;margin:0}
+.opts button.right,.mcopt.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.opts button.wrong,.mcopt.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.gv button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}.gv button.on{background:var(--hl);border:2px solid var(--ac);font-weight:700}
+.why{display:none;margin-top:4px;font-size:.93rem;color:var(--mut)}.why.show{display:block}
+.mcopt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--mut);border-radius:9px;padding:9px 12px;margin:6px 0;font-weight:500}
+.pts{font-weight:700;color:var(--ac)}
+.rk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;text-align:center;font-size:.82rem}
+.rk div{padding:8px 3px;border-radius:8px;cursor:pointer;border:2px solid transparent;font-weight:600;hyphens:auto;overflow-wrap:anywhere}
+.rk .h{grid-column:span 2;color:#fff}.rk .h1{background:var(--g1)}.rk .h2{background:var(--g2)}.rk .h3{background:var(--g4)}
+.rk .c{background:var(--hl)}.rk .e{grid-column:span 2;background:var(--card);border:1px dashed var(--mut);font-weight:500}.rk .sel{border-color:var(--tx)}
+.hotinfo{background:var(--hl);border-radius:10px;padding:10px 14px;min-height:3.2em;font-size:.95rem}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0;background:var(--hl);font-size:.82rem;font-weight:700;color:#fff}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;white-space:nowrap;overflow:hidden}
+.bar .c1{background:var(--g4)}.bar .c2{background:var(--g2)}.bar .c0{background:var(--g1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.fc{min-height:92px;background:var(--hl);border:1px solid var(--ac);border-radius:12px;padding:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--ac);user-select:none}
+.fc.back{background:var(--card);color:var(--tx);font-weight:400;font-size:.88rem;text-align:left}
+.kc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.kc span{flex:1 1 60%}
+.kc button{margin:0;padding:5px 10px;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500}.kc button.on{border-width:3px;font-weight:700}
+.prog{height:10px;background:var(--hl);border-radius:5px;overflow:hidden;margin:6px 0}.prog>div{height:100%;background:var(--ok);width:0;transition:width .4s}
+.note{font-size:1.5rem;font-weight:800;color:var(--ac);margin:.3em 0}
+.small{font-size:.86rem;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.place{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.place .t{flex:1 1 55%}
+.place button{margin:0;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}
+.place.done{opacity:.75}.place button.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.place button.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.tt{border-bottom:2px dotted var(--ac2);cursor:help;position:relative}
+.tt:hover:after,.tt.show:after{content:attr(data-tip);position:absolute;left:0;top:1.6em;z-index:60;width:max-content;max-width:min(280px,78vw);background:#222;color:#fff;padding:7px 10px;border-radius:8px;font-size:.85rem;font-weight:400;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:normal;text-align:left;font-style:normal}
+#wt td:first-child,#wt th:first-child,#kr_t td:first-child,#kr_t th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:128px;max-width:150px;box-shadow:2px 0 3px rgba(0,0,0,.08)}#wt tr.sum td:first-child,#kr_t tr.sum td:first-child{background:var(--hl)}#wt tr.new td:first-child{background:var(--warm)}
+footer{font-size:.82rem;color:var(--mut);text-align:center;margin-top:24px}
+@media(max-width:520px){.rk{font-size:.72rem}table{font-size:.8rem}th,td{padding:3px 4px}}
+@media print{.tabs,.subtabs,button{display:none!important}.panel,.sp{display:block!important}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<p class="meta">Einzelhandel · 3. Ausbildungsjahr · Lernfeld 11 · Kosten- und Leistungsrechnung</p>
+<h1>Die Ergebnistabelle</h1>
+<p>Was verdient ein Modehaus wirklich mit dem Verkauf von Mode?</p>
+<details><summary>Das kannst du am Ende (ca. 60–75 Minuten)</summary><ul>
+<li>Aufwendungen und Erträge der GuV in betriebliche und neutrale Posten trennen</li>
+<li>eine Ergebnistabelle mit drei Bereichen aufstellen</li>
+<li>Unternehmensergebnis, neutrales Ergebnis und Betriebsergebnis berechnen und deuten</li></ul></details>
+</div>
+
+<nav class="tabs">
+<button id="t_lernen" class="on" onclick="tab('lernen')">🧭 Lernen</button>
+<button id="t_buch" onclick="tab('buch')">📚 Schulbuch</button>
+<button id="t_ueben" onclick="tab('ueben')">✏️ Üben</button>
+<button id="t_begriffe" onclick="tab('begriffe')">🔤 Begriffe</button>
+<button id="t_ergebnis" onclick="tab('ergebnis')">🏁 Ergebnis</button>
+</nav>
+
+<!-- ===================== LERNEN ===================== -->
+<div class="panel on" id="p_lernen">
+<div class="subtabs" data-group="l">
+<button class="on" data-sp="l0">Einstieg</button><button data-sp="l1">1 Zwei Blickwinkel</button><button data-sp="l2">2 Neutral oder betrieblich?</button><button data-sp="l3">3 Die Tabelle</button><button data-sp="l4">4 Drei Ergebnisse</button>
+</div>
+
+<div class="sp on" id="l0"><section>
+<h2>Ein Rekordjahr?</h2>
+<p>Modehaus Winter GmbH, Anfang Januar. Der Jahresabschluss für das letzte Geschäftsjahr liegt auf dem Tisch. Geschäftsführerin Sabine Winter blättert in der Gewinn- und Verlustrechnung, Controller Markus Becker sitzt ihr gegenüber.</p>
+<div class="talk">
+<p class="a"><b>Frau Winter</b>126.800 € Gewinn! So viel hatten wir seit Jahren nicht. Dann hat sich die neue Herbstkollektion ja richtig gelohnt.</p>
+<p class="b"><b>Herr Becker</b>Langsam. In diesen 126.800 € steckt einiges, das mit Mode gar nichts zu tun hat. Wir haben das alte Lagergrundstück verkauft – das allein brachte 52.000 € mehr, als es in den Büchern stand.</p>
+<p class="a"><b>Frau Winter</b>Stimmt, das war eine einmalige Sache.</p>
+<p class="b"><b>Herr Becker</b>Dazu die Miete für die Wohnung über dem Laden, Zinsen von der Bank und eine Steuererstattung für das Vorjahr. Auf der anderen Seite der Wasserschaden im Lager und die Spende an den Sportverein.</p>
+<p class="a"><b>Frau Winter</b>Das heißt, ich weiß gar nicht, was wir mit unserem eigentlichen Geschäft verdient haben?</p>
+<p class="b"><b>Herr Becker</b>Genau. Dafür brauchen wir eine Ergebnistabelle. Die trennt das Betriebliche vom Rest.</p>
+</div>
+<div class="merke"><b>Leitfrage</b>Wie viel Gewinn erwirtschaftet das Modehaus Winter mit seinem eigentlichen Geschäft – dem Verkauf von Mode?</div>
+<div class="denk"><b>Schätze zuerst</b>Was meinst du: Ist der Gewinn aus dem reinen Modeverkauf …
+<div class="opts" id="guess"><button>höher als 126.800 €</button><button>genau 126.800 €</button><button>niedriger als 126.800 €</button></div>
+<div class="why" id="guess_fb"></div></div>
+<div class="row"><button onclick="sp('l','l1')">Weiter: 1 Zwei Blickwinkel →</button></div>
+</section></div>
+
+<div class="sp" id="l1"><section>
+<h2>Zwei Blickwinkel auf dieselben Zahlen</h2>
+<p>Stell dir die GuV wie einen vollen Wäschekorb vor: Darin liegt alles, was im Jahr an Aufwendungen und Erträgen angefallen ist – Arbeitskleidung, Sportsachen, Kuscheltiere. Wer wissen will, was das Geschäft selbst bringt, muss sortieren. Genau das macht die Ergebnistabelle: Sie sortiert jeden Posten der GuV in einen von zwei Stapeln.</p>
+<div class="bsp"><b>Die zwei Fragen</b>
+<b>Finanzbuchhaltung:</b> Wie viel Gewinn hat das ganze Unternehmen gemacht? → <i>Unternehmensergebnis</i><br>
+<b>Kosten- und Leistungsrechnung:</b> Wie viel Gewinn hat der Betrieb mit seiner eigentlichen Aufgabe gemacht? → <i>Betriebsergebnis</i></div>
+<p>Die Ergebnistabelle hat dafür drei Bereiche mit je zwei Spalten. <b>Tippe auf die Felder</b>, um zu sehen, was hineingehört.</p>
+<div class="rk" id="rk">
+<div class="h h1" data-k="rk1">Rechnungskreis I<br>Finanzbuchhaltung</div><div class="h h2" data-k="ab">Abgrenzungsbereich</div><div class="h h3" data-k="rk2">Rechnungskreis II<br>Kosten- und Leistungsrechnung</div>
+<div class="c" data-k="A">Aufwen&shy;dungen</div><div class="c" data-k="E">Erträge</div><div class="c" data-k="nA">neutrale Aufwen&shy;dungen</div><div class="c" data-k="nE">neutrale Erträge</div><div class="c" data-k="K">Kosten</div><div class="c" data-k="L">Leistungen</div>
+<div class="e" data-k="UE">Unternehmens&shy;ergebnis</div><div class="e" data-k="NE">neutrales Ergebnis</div><div class="e" data-k="BE">Betriebs&shy;ergebnis</div>
+</div>
+<div class="hotinfo" id="rkinfo">Tippe auf ein Feld.</div>
+<div class="merke"><b>Merke</b>Jeder Betrag aus der GuV steht in der Ergebnistabelle <b>zweimal</b>: einmal links im Rechnungskreis I und dann noch einmal – entweder im Abgrenzungsbereich (neutral) oder im Rechnungskreis II (betrieblich). Nie in beiden.</div>
+<p class="small">Auf Seite 01 hast du kalkulatorische Kosten kennengelernt (z. B. Unternehmerlohn). In dieser Ergebnistabelle bleiben sie außen vor: Wir arbeiten nur mit den Zahlen, die tatsächlich in der GuV stehen.</p>
+<div class="row"><button class="sec" onclick="sp('l','l0')">← Einstieg</button><button onclick="sp('l','l2')">Weiter: 2 Neutral oder betrieblich? →</button></div>
+</section></div>
+
+<div class="sp" id="l2"><section>
+<h2>Neutral oder betrieblich?</h2>
+<p>Für jeden Posten der GuV stellst du drei Prüffragen. Lautet eine Antwort „nein“, ist der Posten <b>neutral</b> und kommt in den Abgrenzungsbereich.</p>
+<div class="tw"><table>
+<tr><th class="l">Prüffrage</th><th class="l">Wenn nein: der Posten ist …</th><th class="l">Beispiel im Modehaus Winter</th></tr>
+<tr><td class="l">Gehört es zum <b>Betriebszweck</b>, also zum Handel mit Mode?</td><td class="l">betriebsfremd</td><td class="l">Spende an den Sportverein, Miete für die Wohnung über dem Laden</td></tr>
+<tr><td class="l">Gehört es in <b>dieses</b> Geschäftsjahr?</td><td class="l">periodenfremd</td><td class="l">Gewerbesteuernachzahlung für das Vorjahr</td></tr>
+<tr><td class="l">Ist es <b>normal</b>, also regelmäßig und in üblicher Höhe?</td><td class="l">außerordentlich</td><td class="l">Wasserschaden im Lager, Gewinn aus dem Verkauf des Lagergrundstücks</td></tr>
+</table></div>
+<div class="bsp"><b>Bild dazu</b>Denk an einen Fußballverein: Das Betriebsergebnis ist das, was die Mannschaft auf dem Platz holt. Eine Erbschaft für den Verein oder ein Sturmschaden am Vereinsheim verändern zwar das Vereinskonto, sagen aber nichts darüber, wie gut die Mannschaft spielt.</div>
+<div class="merke"><b>Merke</b>Neutral heißt nicht „unwichtig“. Neutrale Posten sind echte Aufwendungen und Erträge – sie gehören nur nicht zum eigentlichen Geschäft und würden den Blick darauf verfälschen.</div>
+<h3>Probier es aus: Wohin gehört der Posten?</h3>
+<p class="small">Je Posten 1 Punkt, wenn der erste Versuch stimmt.</p>
+<div id="ex_sort"></div>
+<div class="row"><button class="sec" onclick="sp('l','l1')">← 1 Zwei Blickwinkel</button><button onclick="sp('l','l3')">Weiter: 3 Die Tabelle →</button></div>
+</section></div>
+
+<div class="sp" id="l3"><section>
+<h2>Die Ergebnistabelle des Modehauses Winter</h2>
+<p>Herr Becker trägt die GuV-Posten Zeile für Zeile ein. Drücke auf <b>Nächster Schritt</b> und lies jeweils die Erklärung darunter.</p>
+<div class="row"><button id="wt_next">Nächster Schritt</button><button class="sec" id="wt_all">Alles auf einmal</button><button class="sec" id="wt_reset">Von vorn</button></div>
+<div class="hotinfo" id="wtinfo">Noch ist die Tabelle leer. Los geht’s!</div>
+<p class="small">Am Handy kannst du die Tabelle seitlich wischen – die Postennamen bleiben stehen.</p>
+<div class="tw"><table id="wt"></table></div>
+<div class="merke"><b>So bildest du die Salden</b>Jede Spalte wird addiert. Dann vergleichst du die beiden Spalten eines Bereichs: Der <b>Saldo</b> ist der Unterschied und wird auf der Seite mit der <b>kleineren Summe</b> eingetragen – wie ein Gewicht, das eine Waage ausgleicht. Danach sind beide Spalten gleich groß.</div>
+<div class="row"><button class="sec" onclick="sp('l','l2')">← 2 Neutral oder betrieblich?</button><button onclick="sp('l','l4')">Weiter: 4 Drei Ergebnisse →</button></div>
+</section></div>
+
+<div class="sp" id="l4"><section>
+<h2>Drei Ergebnisse – und wie sie zusammenhängen</h2>
+<p>Aus der Tabelle liest du drei Ergebnisse ab. Gerechnet wird immer von oben nach unten:</p>
+<div class="row" style="align-items:flex-start;gap:18px">
+<table class="rs"><tr><td></td><td class="l">Erträge</td><td>1.310.800 €</td></tr><tr><td class="sg">−</td><td class="l">Aufwendungen</td><td>1.184.000 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Unternehmensergebnis</td><td>126.800 €</td></tr></table>
+<table class="rs"><tr><td></td><td class="l">neutrale Erträge</td><td>70.800 €</td></tr><tr><td class="sg">−</td><td class="l">neutrale Aufwendungen</td><td>19.000 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">neutrales Ergebnis</td><td>51.800 €</td></tr></table>
+<table class="rs"><tr><td></td><td class="l">Leistungen</td><td>1.240.000 €</td></tr><tr><td class="sg">−</td><td class="l">Kosten</td><td>1.165.000 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Betriebsergebnis</td><td>75.000 €</td></tr></table>
+</div>
+<p>Ist das Ergebnis positiv, ist es ein <b>Gewinn</b>, ist es negativ, ein <b>Verlust</b>.</p>
+<h3>Die Probe</h3>
+<table class="rs"><tr><td></td><td class="l">Betriebsergebnis</td><td>75.000 €</td></tr><tr><td class="sg">+</td><td class="l">neutrales Ergebnis</td><td>51.800 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Unternehmensergebnis</td><td>126.800 €</td></tr></table>
+<div class="bar"><i class="c1" style="width:59.15%">Betrieb 75.000 €</i><i class="c2" style="width:40.85%">neutral 51.800 €</i></div>
+<p class="small">So setzt sich der Gewinn von 126.800 € zusammen.</p>
+<div class="denk"><b>Zurück zur Leitfrage</b>Mit dem Verkauf von Mode hat das Modehaus Winter <b>75.000 €</b> verdient – nicht 126.800 €. Fast 41 % des Gewinns stammen aus Dingen, die sich im nächsten Jahr nicht wiederholen. Im Vorjahr lag das Betriebsergebnis bei 98.000 €: Das Kerngeschäft ist also schlechter gelaufen, obwohl der Gesamtgewinn gestiegen ist.<div id="guess_back" class="small"></div></div>
+<h3>Ergebnisse deuten</h3>
+<div class="tw"><table>
+<tr><th class="l">Fall</th><th class="l">Was es bedeutet</th></tr>
+<tr><td class="l">Betriebsgewinn, neutraler Gewinn</td><td class="l">Das Geschäft läuft, und Sondereffekte verbessern das Gesamtergebnis zusätzlich (Modehaus Winter).</td></tr>
+<tr><td class="l">Betriebs<b>verlust</b>, aber Unternehmens<b>gewinn</b></td><td class="l">Alarmzeichen: Das Kerngeschäft verliert Geld. Nur neutrale Erträge, z. B. ein Grundstücksverkauf, verdecken das. Das klappt nicht jedes Jahr.</td></tr>
+<tr><td class="l">Betriebsgewinn, aber Unternehmens<b>verlust</b></td><td class="l">Das Geschäft an sich ist gesund. Ein einmaliges Ereignis, z. B. ein großer Schaden, drückt das Gesamtergebnis ins Minus.</td></tr>
+</table></div>
+<div class="merke"><b>Merke</b>Für Entscheidungen im Geschäft – Preise, Sortiment, Personal – zählt das <b>Betriebsergebnis</b>. Nur dieses lässt sich sinnvoll mit Vorjahren und anderen Geschäften vergleichen.</div>
+<div class="row"><button class="sec" onclick="sp('l','l3')">← 3 Die Tabelle</button><button onclick="tab('buch')">Weiter: Schulbuch →</button></div>
+</section></div>
+</div>
+
+<!-- ===================== SCHULBUCH ===================== -->
+<div class="panel" id="p_buch">
+<div class="subtabs" data-group="b"><button class="on" data-sp="b1">Das Wichtigste</button><button data-sp="b2">Aufgaben im Buch</button></div>
+<div class="sp on" id="b1"><section>
+<h2>Das Wichtigste auf einen Blick</h2>
+<h3>Vorgehen</h3>
+<ol>
+<li>Alle Aufwendungen und Erträge der GuV in den <b>Rechnungskreis I</b> übernehmen.</li>
+<li>Jeden Posten prüfen: betriebsfremd, periodenfremd oder außerordentlich? → in den <b>Abgrenzungsbereich</b> (neutral).</li>
+<li>Alle übrigen Aufwendungen als <b>Kosten</b>, alle übrigen Erträge als <b>Leistungen</b> in den Rechnungskreis II übernehmen.</li>
+<li>Alle sechs Spalten addieren.</li>
+<li>Je Bereich den Saldo bilden und auf der kleineren Seite eintragen.</li>
+<li>Probe: Betriebsergebnis + neutrales Ergebnis = Unternehmensergebnis.</li>
+</ol>
+<h3>Drei Ergebnisse</h3>
+<table class="rs"><tr><td class="l">Unternehmensergebnis</td><td class="sg">=</td><td class="l">Erträge − Aufwendungen</td></tr><tr><td class="l">neutrales Ergebnis</td><td class="sg">=</td><td class="l">neutrale Erträge − neutrale Aufwendungen</td></tr><tr><td class="l">Betriebsergebnis</td><td class="sg">=</td><td class="l">Leistungen − Kosten</td></tr></table>
+<h3>Typische neutrale Posten im Einzelhandel</h3>
+<div class="tw"><table><tr><th class="l">neutrale Aufwendungen</th><th class="l">neutrale Erträge</th></tr>
+<tr><td class="l">Spenden</td><td class="l">Mieterträge aus nicht betrieblich genutzten Räumen</td></tr>
+<tr><td class="l">Steuernachzahlungen für Vorjahre</td><td class="l">Steuererstattungen für Vorjahre</td></tr>
+<tr><td class="l">Verluste aus Schadensfällen (Brand, Wasser, Diebstahl)</td><td class="l">Zinserträge, Erträge aus Wertpapieren</td></tr>
+<tr><td class="l">Verluste aus dem Verkauf von Wertpapieren</td><td class="l">Gewinne aus dem Verkauf von Anlagen (Grundstück, Fahrzeug)</td></tr>
+<tr><td class="l">ungewöhnlich hohe Forderungsausfälle</td><td class="l">Zahlungseingang einer schon abgeschriebenen Forderung</td></tr>
+</table></div>
+</section></div>
+<div class="sp" id="b2"><section>
+<h2>Aufgaben im Schulbuch</h2>
+<p><b>Blickfeld Einzelhandel 3</b> (Merkur), Lernfeld 11, <b>Übungsaufgabe 26</b>. Rechne die Aufgaben zuerst im Heft. Hier kannst du dann deine Ergebnisse prüfen. Beträge ohne €-Zeichen eingeben, Gewinn oder Verlust antippen.</p>
+<div id="ex_buch"></div>
+<p class="small">Für diese Kontrolle gibt es keine Punkte – sie soll dir nur zeigen, ob du richtig liegst.</p>
+</section></div>
+</div>
+
+<!-- ===================== ÜBEN ===================== -->
+<div class="panel" id="p_ueben">
+<div class="subtabs" data-group="u"><button class="on" data-sp="u1">1 Tabelle aufstellen</button><button data-sp="u2">2 Rechnen</button><button data-sp="u3">3 Richtig oder falsch?</button><button data-sp="u4">4 Ergebnisse deuten</button></div>
+<div class="sp on" id="u1"><section>
+<h2>Stelle die Ergebnistabelle selbst auf</h2>
+<p>Die Schuhhaus Krause OHG verkauft Schuhe und Taschen. Aus der GuV des letzten Geschäftsjahres stammen die Posten unten. Entscheide für jeden Posten: <b>betrieblich</b> oder <b>neutral</b>? Der Betrag wandert dann in die richtige Spalte.</p>
+<p class="small">Je Posten 1 Punkt beim ersten Versuch, je Ergebnis 1 Punkt.</p>
+<div id="ex_tab"></div>
+</section></div>
+<div class="sp" id="u2"><section>
+<h2>Rechnen mit immer neuen Zahlen</h2>
+<p>Beträge ohne €-Zeichen eingeben, Tausenderpunkte sind erlaubt (z. B. 75.000). Bei Ergebnissen tippst du zusätzlich Gewinn oder Verlust an.</p>
+<div id="ex_num"></div>
+</section></div>
+<div class="sp" id="u3"><section>
+<h2>Richtig oder falsch?</h2>
+<p class="small">Je Aussage 1 Punkt beim ersten Versuch. Falsche Antworten kosten keine Punkte.</p>
+<div id="ex_tf"></div>
+</section></div>
+<div class="sp" id="u4"><section>
+<h2>Ergebnisse deuten</h2>
+<div id="ex_deut"></div>
+</section></div>
+</div>
+
+<!-- ===================== BEGRIFFE ===================== -->
+<div class="panel" id="p_begriffe">
+<div class="subtabs" data-group="g"><button class="on" data-sp="g1">Karteikarten</button><button data-sp="g2">Begriffe-Quiz</button></div>
+<div class="sp on" id="g1"><section><h2>Karteikarten</h2><p class="small">Tippe auf eine Karte, um sie umzudrehen.</p><div id="cards"></div></section></div>
+<div class="sp" id="g2"><section><h2>Begriffe-Quiz</h2><div id="ex_bq"></div></section></div>
+</div>
+
+<!-- ===================== ERGEBNIS ===================== -->
+<div class="panel" id="p_ergebnis">
+<section>
+<h2>Deine Punkte</h2>
+<div class="prog"><div id="gprog"></div></div>
+<div id="ptsbox"></div>
+<div class="note" id="note"></div>
+<p class="small">Note nach dem IHK-Schlüssel: ab 92 % sehr gut, ab 81 % gut, ab 67 % befriedigend, ab 50 % ausreichend, ab 30 % mangelhaft. Punkte gibt es nur für richtige erste Versuche.</p>
+</section>
+<section>
+<h2>Ich kann …</h2>
+<p class="small">Schätze dich selbst ein.</p>
+<div id="kann"></div>
+<button onclick="window.print()">Seite drucken oder als PDF sichern</button>
+</section>
+</div>
+
+<footer>Grundlage: Blickfeld Einzelhandel 3 (Merkur), Lernfeld 11, Übungsaufgabe 26 · eigene Fälle und Zahlen · KLR-Reihe Einzelhandel, Seite 01b</footer>
+</main>
+
+<script>
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*((b-a)/s+1))}
+/* Zahl im deutschen Format lesen: 75.000 / 75000 / 75.000,00 / 75000,5 */
+function parseDE(s){s=String(s).replace(/\s|€|eur/gi,'');if(!s)return NaN;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return parseFloat(s)}
+function tab(n){$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+n));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.id==='t_'+n));window.scrollTo({top:0});if(n==='ergebnis')renderPts()}
+function sp(g,id){const grp=$('.subtabs[data-group="'+g+'"]');$$('button',grp).forEach(b=>b.classList.toggle('on',b.dataset.sp===id));
+  const panel=grp.parentElement;$$('.sp',panel).forEach(d=>d.classList.toggle('on',d.id===id));window.scrollTo({top:0})}
+$$('.subtabs').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>sp(g.dataset.group,b.dataset.sp)));
+
+/* ---------- Punkte ---------- */
+const SC={};
+function reg(id,label,max){SC[id]={label,got:0,max};renderPts()}
+function award(id,n){SC[id].got+=n;renderPts()}
+function note(p){return p>=92?'1 – sehr gut':p>=81?'2 – gut':p>=67?'3 – befriedigend':p>=50?'4 – ausreichend':p>=30?'5 – mangelhaft':'6 – ungenügend'}
+function renderPts(){const el=$('#ptsbox');if(!el)return;let g=0,m=0,h='<table><tr><th class="l">Übung</th><th>Punkte</th></tr>';
+  for(const k in SC){g+=SC[k].got;m+=SC[k].max;h+='<tr><td class="l">'+esc(SC[k].label)+'</td><td>'+SC[k].got+' von '+SC[k].max+'</td></tr>'}
+  const p=m?Math.round(100*g/m):0;h+='<tr class="sum"><td class="l">Gesamt</td><td>'+g+' von '+m+' ('+p+' %)</td></tr></table>';el.innerHTML=h;
+  $('#gprog').style.width=p+'%';$('#note').textContent='Note '+note(p)}
+
+/* ---------- Bausteine ---------- */
+function mkClassify(id,label,items,opts,points){
+  const root=document.getElementById(id);if(points!==false)reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((it,i)=>'<div class="item" data-i="'+i+'"><div class="q">'+it.t+'</div><div class="opts">'+opts.map((o,j)=>'<button data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="why"></div></div>').join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(it=>{it.first=true;it.ok=false});
+  $$('.item',root).forEach(el=>{const it=items[+el.dataset.i];$$('.opts button',el).forEach(b=>b.onclick=()=>{
+    if(it.ok)return;const w=$('.why',el);
+    if(+b.dataset.j===it.a){b.classList.add('right');it.ok=true;if(it.first&&points!==false)award(id,1);done++;w.innerHTML='✔ '+it.why;w.classList.add('show');$$('.opts button',el).forEach(x=>x.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' erledigt'}
+    else{b.classList.add('wrong');b.disabled=true;it.first=false;w.innerHTML='Noch nicht. '+(it.hint||'Lies die Aussage noch einmal genau.');w.classList.add('show')}})});
+}
+function mkMC(id,label,items){
+  const root=document.getElementById(id);reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((q,i)=>{q._o=shuffle(q.o.map((t,k)=>({t,r:k===0})));return '<div class="item" data-i="'+i+'"><div class="q">'+(i+1)+'. '+q.q+'</div>'+q._o.map((x,k)=>'<button class="mcopt" data-k="'+k+'">'+esc(x.t)+'</button>').join('')+'<div class="why"></div></div>'}).join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(q=>{q.first=true;q.ok=false});
+  $$('.item',root).forEach(el=>{const q=items[+el.dataset.i];$$('.mcopt',el).forEach(b=>b.onclick=()=>{if(q.ok)return;const x=q._o[+b.dataset.k];const w=$('.why',el);
+    if(x.r){b.classList.add('right');q.ok=true;if(q.first)award(id,1);done++;w.innerHTML='✔ '+q.e;w.classList.add('show');$$('.mcopt',el).forEach(y=>y.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' richtig'}
+    else{b.classList.add('wrong');b.disabled=true;q.first=false;w.innerHTML='Noch nicht, versuche es noch einmal.';w.classList.add('show')}})});
+}
+/* Eingabefeld mit optionaler Gewinn/Verlust-Wahl. t:{t,ans,gv,weg,hint} */
+function numField(t,onOk){
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="q">'+t.t+'</div><div class="row"><input class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="Betrag"> <span>€</span>'+(t.gv?'<span class="gv"><button data-v="G">Gewinn</button><button data-v="V">Verlust</button></span>':'')+'<button class="chk">Prüfen</button></div><span class="fb"></span><div class="why"></div>';
+  const inp=$('input',d),fb=$('.fb',d),w=$('.why',d);let gv='',first=true,ok=false;
+  $$('.gv button',d).forEach(b=>b.onclick=()=>{gv=b.dataset.v;$$('.gv button',d).forEach(x=>x.classList.toggle('on',x===b))});
+  const chk=()=>{if(ok)return;const v=parseDE(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Bitte einen Betrag eingeben.';return}
+    if(t.gv&&!gv){fb.className='fb bad';fb.textContent='Tippe noch an: Gewinn oder Verlust?';return}
+    const want=t.gv?(t.ans>=0?'G':'V'):'';const numOk=Math.abs(Math.abs(v)-Math.abs(t.ans))<=0.5;
+    if(numOk&&gv===want){ok=true;fb.className='fb ok';fb.textContent='✔ richtig: '+fmt(Math.abs(t.ans))+' €'+(t.gv?(t.ans>=0?' Gewinn':' Verlust'):'');inp.disabled=true;$$('button',d).forEach(b=>b.disabled=true);if(t.weg){w.innerHTML=t.weg;w.classList.add('show')}onOk&&onOk(first)}
+    else{first=false;fb.className='fb bad';fb.textContent=numOk?'✘ Der Betrag stimmt, aber ist es Gewinn oder Verlust?':'✘ Noch nicht. '+(t.hint||'Prüfe deinen Rechenweg.')}};
+  $('.chk',d).onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});return d}
+function staffel(rows){return '<table class="rs">'+rows.map(r=>'<tr'+(r[0]==='='?' class="sum"':'')+'><td class="sg">'+r[0]+'</td><td class="l">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table>'}
+const gvTxt=n=>fmt(Math.abs(n))+' € '+(n>=0?'Gewinn':'Verlust');
+
+/* ---------- Einstieg ---------- */
+let guessed=null;
+$$('#guess button').forEach((b,i)=>b.onclick=()=>{guessed=i;$$('#guess button').forEach(x=>x.classList.toggle('right',x===b));$('#guess_fb').innerHTML='Deine Schätzung ist gespeichert. Ob sie stimmt, erfährst du in Schritt 4.';$('#guess_fb').classList.add('show');
+  $('#guess_back').textContent=i===2?'Deine Schätzung „niedriger“ war richtig.':'Du hattest „'+b.textContent+'“ geschätzt – jetzt weißt du, warum es weniger ist.'});
+
+/* ---------- 1 Zwei Blickwinkel ---------- */
+const RKI={rk1:'Rechnungskreis I ist die Finanzbuchhaltung. Hier stehen alle Aufwendungen und Erträge genau so wie in der GuV – nichts wird weggelassen.',
+ab:'Im Abgrenzungsbereich sammelst du alles, was nicht zum eigentlichen Geschäft gehört: betriebsfremde, periodenfremde und außerordentliche Posten.',
+rk2:'Rechnungskreis II ist die Kosten- und Leistungsrechnung. Hier bleibt nur das übrig, was mit dem Handel von Waren zu tun hat.',
+A:'Aufwendungen: alle Werteverzehre des Jahres laut GuV, z. B. Gehälter, Miete, Wareneinkauf – aber auch eine Spende.',
+E:'Erträge: alle Wertzuwächse des Jahres laut GuV, z. B. Umsatzerlöse – aber auch Zinsen oder Mieteinnahmen.',
+nA:'Neutrale Aufwendungen: Aufwendungen, die nicht zum Betriebszweck gehören, aus einem anderen Jahr stammen oder ungewöhnlich sind, z. B. ein Wasserschaden.',
+nE:'Neutrale Erträge: Erträge, die nicht aus dem eigentlichen Geschäft stammen, z. B. Zinsen oder der Gewinn aus einem Grundstücksverkauf.',
+K:'Kosten: der betriebliche, regelmäßige Teil der Aufwendungen – im Modehaus z. B. Wareneinsatz, Gehälter, Ladenmiete.',
+L:'Leistungen: der betriebliche Teil der Erträge – im Einzelhandel vor allem die Umsatzerlöse für Waren.',
+UE:'Unternehmensergebnis = Erträge − Aufwendungen. Es ist derselbe Gewinn oder Verlust wie in der GuV.',
+NE:'Neutrales Ergebnis = neutrale Erträge − neutrale Aufwendungen. Es zeigt, wie stark Sondereffekte das Ergebnis verändern.',
+BE:'Betriebsergebnis = Leistungen − Kosten. Es zeigt, was der Betrieb mit seiner eigentlichen Aufgabe verdient.'};
+$$('#rk div').forEach(d=>d.onclick=()=>{$$('#rk div').forEach(x=>x.classList.toggle('sel',x===d));$('#rkinfo').textContent=RKI[d.dataset.k]});
+
+/* ---------- 2 Sortieren ---------- */
+mkClassify('ex_sort','Lernen: Posten zuordnen',[
+ {t:'Gehälter der Verkäuferinnen und Verkäufer',a:0,why:'Ohne Personal kein Verkauf – regelmäßig und betrieblich: Kosten.'},
+ {t:'Umsatzerlöse aus dem Verkauf von Winterjacken',a:1,why:'Das ist das Kerngeschäft eines Modehauses: Leistung.'},
+ {t:'Spende an den örtlichen Kindergarten',a:2,why:'Eine Spende hat mit dem Verkauf von Mode nichts zu tun: betriebsfremd.'},
+ {t:'Erstattung zu viel gezahlter Gewerbesteuer für das Vorjahr',a:3,why:'Der Betrag gehört wirtschaftlich zum Vorjahr: periodenfremder, neutraler Ertrag.'},
+ {t:'Diebstahl von Ware bei einem Einbruch, nicht versichert',a:2,why:'Ein Einbruch ist ungewöhnlich und nicht planbar: außerordentlich, also neutral.'},
+ {t:'Miete für die Verkaufsfläche in der Fußgängerzone',a:0,why:'Der Laden wird für den Verkauf gebraucht: Kosten.'},
+ {t:'Mieteinnahme aus einer vermieteten Garage',a:3,why:'Garagen zu vermieten ist nicht der Betriebszweck eines Modehauses: neutraler Ertrag.'},
+ {t:'Zinsen für ein Festgeldkonto bei der Bank',a:3,why:'Geld anlegen ist nicht das Geschäft eines Modehauses: neutraler Ertrag.'},
+ {t:'Strom für die Beleuchtung der Schaufenster',a:0,why:'Gehört zum laufenden Betrieb: Kosten.'},
+ {t:'Verlust beim Verkauf von Aktien',a:2,why:'Geschäfte mit Wertpapieren gehören nicht zum Betriebszweck: neutraler Aufwand.'}
+],['Kosten','Leistung','neutraler Aufwand','neutraler Ertrag']);
+
+/* ---------- 3 Ergebnistabelle Winter (Schritt für Schritt) ---------- */
+const WR=[
+ ['Aufwendungen für Waren',744000,'A','K','Der Einkauf der verkauften Ware ist der größte Posten – und ganz klar Kerngeschäft. Also: Kosten.'],
+ ['Gehälter',236000,'A','K','Das Verkaufspersonal wird für den Betrieb gebraucht: Kosten.'],
+ ['Mietaufwendungen (Ladenlokal)',84000,'A','K','Ohne Laden kein Verkauf: Kosten.'],
+ ['Abschreibungen auf Sachanlagen',38000,'A','K','Regale, Kassen und Umkleiden verlieren durch den Gebrauch an Wert. Das gehört zum Betrieb: Kosten.'],
+ ['Werbung',41000,'A','K','Werbung soll Kundschaft in den Laden bringen: Kosten.'],
+ ['Aufwendungen für Energie',22000,'A','K','Licht, Heizung und Kassen brauchen Strom: Kosten.'],
+ ['Spenden (Sportverein)',3000,'A','N','Eine Spende hat nichts mit dem Modeverkauf zu tun – betriebsfremd. Neutral.'],
+ ['Gewerbesteuernachzahlung für das Vorjahr',6500,'A','N','Gehört wirtschaftlich ins Vorjahr – periodenfremd. Neutral.'],
+ ['Verluste aus Schadensfällen (Wasserschaden)',9500,'A','N','Ein Wasserschaden ist ungewöhnlich und nicht planbar – außerordentlich. Neutral.'],
+ ['Umsatzerlöse für Waren',1240000,'E','L','Der Verkauf von Mode ist der Betriebszweck: Leistung.'],
+ ['Mieterträge (Wohnung über dem Laden)',14400,'E','N','Wohnungen zu vermieten ist nicht der Betriebszweck – betriebsfremd. Neutral.'],
+ ['Zinserträge',1800,'E','N','Zinsen von der Bank haben mit Mode nichts zu tun – betriebsfremd. Neutral.'],
+ ['Erträge aus dem Abgang von Vermögensgegenständen (Lagergrundstück)',52000,'E','N','Ein Grundstück verkauft man nicht jedes Jahr – außerordentlich. Neutral.'],
+ ['Periodenfremde Erträge (Steuererstattung)',2600,'E','N','Die Erstattung gehört wirtschaftlich zum Vorjahr – periodenfremd. Neutral.']];
+const COLS=['A','E','nA','nE','K','L'];
+function colsOf(r){const c={};c[r[2]]=r[1];if(r[3]==='K')c.K=r[1];if(r[3]==='L')c.L=r[1];if(r[3]==='N')c[r[2]==='A'?'nA':'nE']=r[1];return c}
+function sums(rows){const s={A:0,E:0,nA:0,nE:0,K:0,L:0};rows.forEach(r=>{const c=colsOf(r);for(const k in c)s[k]+=c[k]});return s}
+function tableHead(){return '<tr><th class="l" rowspan="2">Posten der GuV</th><th colspan="2">Rechnungskreis I</th><th colspan="2">Abgrenzungsbereich</th><th colspan="2">Rechnungskreis II</th></tr><tr><th>Aufwen&shy;dungen</th><th>Erträge</th><th>neutr. Aufw.</th><th>neutr. Erträge</th><th>Kosten</th><th>Leis&shy;tungen</th></tr>'}
+function salRows(s){const u=s.E-s.A,n=s.nE-s.nA,b=s.L-s.K;
+  const r1=[u>=0?fmt(u):'',u<0?fmt(-u):'',n>=0?fmt(n):'',n<0?fmt(-n):'',b>=0?fmt(b):'',b<0?fmt(-b):''];
+  const lab='Salden';
+  const tot=[Math.max(s.A,s.E),Math.max(s.A,s.E),Math.max(s.nA,s.nE),Math.max(s.nA,s.nE),Math.max(s.K,s.L),Math.max(s.K,s.L)];
+  return '<tr class="sal"><td class="l">'+lab+'</td>'+r1.map(x=>'<td>'+x+'</td>').join('')+'</tr><tr class="tot"><td class="l">Kontrollsummen</td>'+tot.map(x=>'<td>'+fmt(x)+'</td>').join('')+'</tr>'}
+let wstep=0;
+function drawW(){const shown=WR.slice(0,Math.min(wstep,WR.length));let h=tableHead();
+  WR.forEach((r,i)=>{const c=i<wstep?colsOf(r):{};h+='<tr'+(i===wstep-1&&wstep<=WR.length?' class="new"':'')+'><td class="l">'+r[0]+'</td>'+COLS.map(k=>'<td>'+(c[k]!=null?fmt(c[k]):'')+'</td>').join('')+'</tr>'});
+  if(wstep>WR.length){const s=sums(WR);h+='<tr class="sum"><td class="l">Summen</td>'+COLS.map(k=>'<td>'+fmt(s[k])+'</td>').join('')+'</tr>';if(wstep>WR.length+1)h+=salRows(s)}
+  $('#wt').innerHTML=h;
+  let info;if(wstep===0)info='Noch ist die Tabelle leer. Los geht’s!';else if(wstep<=WR.length){const r=WR[wstep-1];info='<b>'+r[0]+' ('+fmt(r[1])+' €):</b> Der Betrag kommt zuerst in die Spalte '+(r[2]==='A'?'Aufwendungen':'Erträge')+'. '+r[4]}
+  else if(wstep===WR.length+1)info='<b>Summen:</b> Jetzt wird jede Spalte addiert. Links stehen alle 14 Posten, in der Mitte und rechts ist jeder Posten genau einmal gelandet.';
+  else info='<b>Salden:</b> Erträge 1.310.800 € > Aufwendungen 1.184.000 € → 126.800 € Unternehmensgewinn (steht unter den Aufwendungen, der kleineren Seite). Neutral: 51.800 € Gewinn. Betrieb: 75.000 € Gewinn. Probe: 75.000 + 51.800 = 126.800 ✔';
+  $('#wtinfo').innerHTML=info;$('#wt_next').disabled=wstep>WR.length+1}
+$('#wt_next').onclick=()=>{wstep++;drawW()};$('#wt_all').onclick=()=>{wstep=WR.length+2;drawW()};$('#wt_reset').onclick=()=>{wstep=0;drawW()};drawW();
+
+/* ---------- Schulbuch: Lösungskontrolle ---------- */
+(function(){const root=$('#ex_buch');const T=[
+ ['Nr. 3.1 – Unternehmensergebnis',104830,true],['Nr. 3.2 – neutrales Ergebnis',-18920,true],['Nr. 3.3 – Unternehmensergebnis',102230,true],
+ ['Nr. 4 – Leistungen',348360,false],['Nr. 4 – Kosten',122400,false],['Nr. 4 – Betriebsergebnis',225960,true],
+ ['Nr. 5 – Unternehmensergebnis',210845,true],['Nr. 5 – neutrales Ergebnis',30800,true],['Nr. 5 – Betriebsergebnis',180045,true],
+ ['Nr. 6 – Unternehmensergebnis',21420,true],['Nr. 6 – neutrales Ergebnis',119700,true],['Nr. 6 – Betriebsergebnis',-98280,true]];
+ T.forEach(x=>root.appendChild(numField({t:x[0],ans:x[1],gv:x[2],hint:'Prüfe Zuordnung und Summen noch einmal im Heft.'})))})();
+
+/* ---------- Üben 1: Tabelle Krause ---------- */
+(function(){const R=[
+ ['Aufwendungen für Waren',412000,'A','K','Wareneinsatz ist Kerngeschäft: Kosten.'],
+ ['Gehälter',138000,'A','K','Personal für den Verkauf: Kosten.'],
+ ['Mietaufwendungen (Ladenlokal)',54000,'A','K','Der Laden wird für den Verkauf gebraucht: Kosten.'],
+ ['Abschreibungen auf Sachanlagen',21000,'A','K','Wertverlust der Ladeneinrichtung durch Nutzung: Kosten.'],
+ ['Werbung',18500,'A','K','Werbung für das Sortiment: Kosten.'],
+ ['Aufwendungen für Energie',9600,'A','K','Strom und Heizung für den Laden: Kosten.'],
+ ['Verluste aus dem Abgang von Wertpapieren',4200,'A','N','Aktiengeschäfte gehören nicht zum Schuhhandel – betriebsfremd.'],
+ ['Verluste aus Schadensfällen (Sturmschaden am Lagerdach)',7800,'A','N','Ein Sturmschaden ist ungewöhnlich – außerordentlich.'],
+ ['Umsatzerlöse für Waren',638000,'E','L','Verkauf von Schuhen und Taschen: Leistung.'],
+ ['Erträge aus Wertpapieren',3900,'E','N','Dividenden haben mit dem Schuhhandel nichts zu tun – betriebsfremd.'],
+ ['Mieterträge (vermietete Wohnung)',7200,'E','N','Vermieten ist nicht der Betriebszweck – betriebsfremd.'],
+ ['Erträge aus dem Abgang von Vermögensgegenständen (Grundstück)',26000,'E','N','Ein Grundstücksverkauf ist einmalig – außerordentlich.']];
+ const root=$('#ex_tab');reg('ex_tab','Üben: Tabelle Schuhhaus Krause',R.length+3);
+ const placed=new Array(R.length).fill(false);
+ root.innerHTML='<div id="kr_list"></div><h3>Die Tabelle</h3><div class="tw"><table id="kr_t"></table></div><div id="kr_res"></div>';
+ const list=$('#kr_list');
+ R.forEach((r,i)=>{const d=document.createElement('div');d.className='place';let first=true;
+  d.innerHTML='<span class="t">'+r[0]+' · <b>'+fmt(r[1])+' €</b> <span class="small">('+(r[2]==='A'?'Aufwand':'Ertrag')+')</span></span><button data-v="B">betrieblich</button><button data-v="N">neutral</button><div class="why" style="flex-basis:100%"></div>';
+  $$('button',d).forEach(b=>b.onclick=()=>{const want=r[3]==='N'?'N':'B';const w=$('.why',d);
+   if(b.dataset.v===want){b.classList.add('right');$$('button',d).forEach(x=>x.disabled=true);d.classList.add('done');placed[i]=true;if(first)award('ex_tab',1);w.innerHTML='✔ '+r[4];w.classList.add('show');draw()}
+   else{first=false;b.classList.add('wrong');b.disabled=true;w.innerHTML='Noch nicht. Stell die drei Prüffragen: Betriebszweck? Dieses Jahr? Normal?';w.classList.add('show')}});
+  list.appendChild(d)});
+ let resShown=false;
+ function draw(){let h=tableHead();R.forEach((r,i)=>{const c=placed[i]?colsOf(r):{[r[2]]:r[1]};h+='<tr'+(placed[i]?'':' style="opacity:.75"')+'><td class="l">'+r[0]+'</td>'+COLS.map(k=>'<td>'+(c[k]!=null?fmt(c[k]):'')+'</td>').join('')+'</tr>'});
+  const all=placed.every(x=>x);
+  if(all){const s=sums(R);h+='<tr class="sum"><td class="l">Summen</td>'+COLS.map(k=>'<td>'+fmt(s[k])+'</td>').join('')+'</tr>'}
+  $('#kr_t').innerHTML=h;
+  if(all&&!resShown){resShown=true;const s=sums(R);const res=$('#kr_res');
+   res.innerHTML='<div class="merke"><b>Alle Posten sind einsortiert.</b>Die Summen stehen in der Tabelle. Berechne jetzt die drei Salden.</div>';
+   const u=s.E-s.A,n=s.nE-s.nA,b=s.L-s.K;
+   [['Unternehmensergebnis',u,staffel([['','Erträge',fmt(s.E)+' €'],['−','Aufwendungen',fmt(s.A)+' €'],['=','Unternehmensergebnis',gvTxt(u)]])],
+    ['neutrales Ergebnis',n,staffel([['','neutrale Erträge',fmt(s.nE)+' €'],['−','neutrale Aufwendungen',fmt(s.nA)+' €'],['=','neutrales Ergebnis',gvTxt(n)]])],
+    ['Betriebsergebnis',b,staffel([['','Leistungen',fmt(s.L)+' €'],['−','Kosten',fmt(s.K)+' €'],['=','Betriebsergebnis',gvTxt(b)]])+'<p>Probe: '+gvTxt(b)+' + '+gvTxt(n)+' = '+gvTxt(u)+' ✔<br>Das Schuhgeschäft selbst macht Verlust. Nur der Grundstücksverkauf und weitere neutrale Erträge sorgen für einen Unternehmensgewinn.</p>']]
+   .forEach(x=>res.appendChild(numField({t:x[0],ans:x[1],gv:true,weg:x[2],hint:'Welche zwei Spalten gehören zu diesem Bereich?'},f=>{if(f)award('ex_tab',1)})))}}
+ draw()})();
+
+/* ---------- Üben 2: Rechnen ---------- */
+(function(){const root=$('#ex_num');
+ const F=['Fahrradhandel Vogt','Buchhandlung Lange','Spielwaren Hahn e. K.','Sporthaus Busch','Möbelhaus Seidel'];
+ function build(){root.innerHTML='';reg('ex_num','Üben: Rechnen',6);
+  const f=F[ri(0,F.length-1)];
+  const L=ri(380,960,5)*1000, K=Math.round(L*ri(88,106)/100/100)*100, nA=ri(6,40)*500, nE=ri(4,50)*500;
+  const A=K+nA,E=L+nE,b=L-K,n=nE-nA,u=E-A;
+  const ue2=ri(30,150)*1000, be2=ue2+ri(5,40)*1000;
+  const T=[
+   {t:'<b>'+f+'</b>: Die GuV weist Aufwendungen von '+fmt(A)+' € aus. Davon sind '+fmt(nA)+' € neutral. Wie hoch sind die Kosten?',ans:K,weg:staffel([['','Aufwendungen',fmt(A)+' €'],['−','neutrale Aufwendungen',fmt(nA)+' €'],['=','Kosten',fmt(K)+' €']]),hint:'Kosten = Aufwendungen ohne die neutralen Aufwendungen.'},
+   {t:'Die Erträge betragen '+fmt(E)+' €, davon sind '+fmt(nE)+' € neutral. Wie hoch sind die Leistungen?',ans:L,weg:staffel([['','Erträge',fmt(E)+' €'],['−','neutrale Erträge',fmt(nE)+' €'],['=','Leistungen',fmt(L)+' €']])},
+   {t:'Wie hoch ist das Betriebsergebnis?',ans:b,gv:true,weg:staffel([['','Leistungen',fmt(L)+' €'],['−','Kosten',fmt(K)+' €'],['=','Betriebsergebnis',gvTxt(b)]]),hint:'Leistungen − Kosten.'},
+   {t:'Wie hoch ist das neutrale Ergebnis?',ans:n,gv:true,weg:staffel([['','neutrale Erträge',fmt(nE)+' €'],['−','neutrale Aufwendungen',fmt(nA)+' €'],['=','neutrales Ergebnis',gvTxt(n)]])},
+   {t:'Wie hoch ist das Unternehmensergebnis?',ans:u,gv:true,weg:staffel([['','Erträge',fmt(E)+' €'],['−','Aufwendungen',fmt(A)+' €'],['=','Unternehmensergebnis',gvTxt(u)]])+'<p>Probe: Betriebsergebnis + neutrales Ergebnis = '+gvTxt(b+n)+' ✔</p>'},
+   {t:'Ein anderer Händler meldet einen Unternehmensgewinn von '+fmt(ue2)+' € und einen Betriebsgewinn von '+fmt(be2)+' €. Wie hoch ist das neutrale Ergebnis?',ans:ue2-be2,gv:true,weg:staffel([['','Unternehmensergebnis',fmt(ue2)+' €'],['−','Betriebsergebnis',fmt(be2)+' €'],['=','neutrales Ergebnis',gvTxt(ue2-be2)]]),hint:'Stelle die Probe um: neutrales Ergebnis = Unternehmensergebnis − Betriebsergebnis.'}];
+  T.forEach(t=>root.appendChild(numField(t,first=>{if(first)award('ex_num',1)})));
+  const nb=document.createElement('button');nb.className='sec';nb.textContent='Neue Zahlen (Punkte dieser Übung starten neu)';nb.onclick=build;root.appendChild(nb)}
+ build()})();
+
+/* ---------- Üben 3: Richtig/Falsch ---------- */
+mkClassify('ex_tf','Üben: Richtig oder falsch',[
+ {t:'Jeder Aufwand ist zugleich Kosten.',a:1,why:'Falsch. Neutrale Aufwendungen, z. B. eine Spende, sind keine Kosten.'},
+ {t:'Das Betriebsergebnis zeigt, was der Betrieb mit seiner eigentlichen Tätigkeit verdient hat.',a:0,why:'Richtig. Es enthält nur Kosten und Leistungen.'},
+ {t:'Das Unternehmensergebnis der Ergebnistabelle stimmt mit dem Gewinn oder Verlust der GuV überein.',a:0,why:'Richtig. Rechnungskreis I übernimmt die GuV vollständig.'},
+ {t:'Eine Gewerbesteuernachzahlung für das Vorjahr gehört zu den Kosten des laufenden Jahres.',a:1,why:'Falsch. Sie ist periodenfremd und damit neutral.'},
+ {t:'Betriebsergebnis plus neutrales Ergebnis ergibt das Unternehmensergebnis.',a:0,why:'Richtig. Das ist die Probe der Ergebnistabelle.'},
+ {t:'Ein Unternehmensgewinn zeigt immer, dass auch das Kerngeschäft Gewinn bringt.',a:1,why:'Falsch. Neutrale Erträge können einen Betriebsverlust verdecken – wie beim Schuhhaus Krause.'},
+ {t:'Der Saldo steht in jedem Bereich auf der Seite mit der kleineren Summe.',a:0,why:'Richtig. So werden beide Spalten gleich groß.'},
+ {t:'Mieterträge aus einer vermieteten Wohnung sind für ein Modehaus Leistungen.',a:1,why:'Falsch. Vermieten ist nicht der Betriebszweck – es sind neutrale Erträge.'}
+],['richtig','falsch']);
+
+/* ---------- Üben 4: Deuten ---------- */
+mkMC('ex_deut','Üben: Ergebnisse deuten',[
+ {q:'Das Schuhhaus Krause hat 10.000 € Unternehmensgewinn, aber 15.100 € Betriebsverlust. Was bedeutet das?',o:['Das Schuhgeschäft selbst arbeitet mit Verlust; nur neutrale Erträge retten das Gesamtergebnis.','Das Schuhgeschäft arbeitet mit Gewinn; nur neutrale Aufwendungen drücken das Gesamtergebnis.','Beide Ergebnisse sagen dasselbe aus, weil sie aus denselben Zahlen der GuV stammen.','Der Betriebsverlust spielt keine Rolle, solange das Unternehmen insgesamt Gewinn macht.'],e:'Der Betrieb verliert Geld. Die neutralen Erträge (vor allem der Grundstücksverkauf) wiederholen sich nicht.'},
+ {q:'Warum sollte sich Frau Winter beim Planen vor allem am Betriebsergebnis orientieren?',o:['Weil es nur die regelmäßigen Erfolge aus dem Modeverkauf enthält und sich mit Vorjahren vergleichen lässt.','Weil es alle Aufwendungen und Erträge des Jahres enthält und so das vollständigste Bild liefert.','Weil es vom Finanzamt vorgeschrieben ist und die Grundlage für die Steuererklärung bildet.','Weil es auch die Gewinne aus Grundstücksverkäufen enthält und so die Zukunft besser zeigt.'],e:'Das Betriebsergebnis ist frei von Sondereffekten. Nur so sind Jahre und Filialen vergleichbar.'},
+ {q:'Ein Möbelhaus hat 40.000 € Betriebsgewinn. Durch einen Brandschaden beträgt das neutrale Ergebnis 55.000 € Verlust. Wie hoch ist das Unternehmensergebnis?',o:['15.000 € Verlust','15.000 € Gewinn','95.000 € Verlust','40.000 € Gewinn'],e:'40.000 € − 55.000 € = −15.000 €, also 15.000 € Verlust.'},
+ {q:'Das neutrale Ergebnis ist ein Gewinn. Was heißt das?',o:['Die neutralen Erträge sind größer als die neutralen Aufwendungen.','Die neutralen Aufwendungen sind größer als die neutralen Erträge.','Die Leistungen des Jahres sind größer als die Kosten des Jahres.','Die Erträge der GuV sind größer als die Aufwendungen der GuV.'],e:'Das neutrale Ergebnis vergleicht nur die beiden Spalten des Abgrenzungsbereichs.'},
+ {q:'Beim Modehaus Winter stieg das Unternehmensergebnis von 90.000 € auf 126.800 €. Das Betriebsergebnis fiel von 98.000 € auf 75.000 €. Was folgt daraus?',o:['Das Kerngeschäft ist schlechter geworden; der Anstieg kommt aus einmaligen neutralen Erträgen.','Das Kerngeschäft ist besser geworden; der Rückgang kommt aus einmaligen neutralen Aufwendungen.','Das Kerngeschäft ist gleich geblieben; nur die Steuern haben sich im Vergleich verändert.','Beide Zahlen zeigen dasselbe, weil das Unternehmensergebnis das Betriebsergebnis enthält.'],e:'Weniger Betriebsgewinn heißt: Mit Mode wurde weniger verdient. Der höhere Gesamtgewinn täuscht.'},
+ {q:'In welcher Spalte steht der Saldo, wenn das Geschäft einen Betriebsgewinn erzielt?',o:['In der Spalte Kosten, weil die Leistungen größer sind.','In der Spalte Leistungen, weil die Leistungen größer sind.','In der Spalte Kosten, weil die Kosten größer sind.','In der Spalte Leistungen, weil die Kosten größer sind.'],e:'Bei Gewinn ist die Kostenseite die kleinere – dort steht der Saldo.'}
+]);
+
+/* ---------- Begriffe ---------- */
+const CARDS=[
+ ['Aufwendungen','Alle Werteverzehre eines Unternehmens in einem Geschäftsjahr, wie sie in der GuV stehen.'],
+ ['Erträge','Alle Wertzuwächse eines Unternehmens in einem Geschäftsjahr, wie sie in der GuV stehen.'],
+ ['Kosten','Betrieblicher, regelmäßiger Werteverzehr, der dem Betriebszweck dient.'],
+ ['Leistungen','Betrieblicher Wertzuwachs aus dem Betriebszweck – im Handel vor allem Umsatzerlöse für Waren.'],
+ ['neutrale Aufwendungen','Aufwendungen, die betriebsfremd, periodenfremd oder außerordentlich sind. Sie sind keine Kosten.'],
+ ['neutrale Erträge','Erträge, die betriebsfremd, periodenfremd oder außerordentlich sind. Sie sind keine Leistungen.'],
+ ['betriebsfremd','Hat mit dem eigentlichen Betriebszweck nichts zu tun, z. B. eine Spende.'],
+ ['periodenfremd','Gehört wirtschaftlich zu einem anderen Geschäftsjahr, z. B. eine Steuernachzahlung für das Vorjahr.'],
+ ['außerordentlich','Ungewöhnlich, selten und nicht planbar, z. B. ein Wasserschaden.'],
+ ['Rechnungskreis I','Finanzbuchhaltung: alle Aufwendungen und Erträge der GuV.'],
+ ['Rechnungskreis II','Kosten- und Leistungsrechnung: nur Kosten und Leistungen.'],
+ ['Abgrenzungsbereich','Teil der Ergebnistabelle für die neutralen Aufwendungen und Erträge.'],
+ ['Unternehmensergebnis','Erträge − Aufwendungen. Entspricht dem Gewinn oder Verlust der GuV.'],
+ ['neutrales Ergebnis','Neutrale Erträge − neutrale Aufwendungen.'],
+ ['Betriebsergebnis','Leistungen − Kosten. Zeigt den Erfolg des eigentlichen Geschäfts.'],
+ ['Saldo','Unterschied zwischen zwei Summen. Er wird auf der kleineren Seite eingetragen.']];
+(function(){const root=$('#cards');root.className='cards';root.innerHTML=CARDS.map(c=>'<div class="fc" data-f="0">'+esc(c[0])+'</div>').join('');
+ $$('.fc',root).forEach((el,i)=>el.onclick=()=>{const f=el.dataset.f==='0';el.dataset.f=f?'1':'0';el.classList.toggle('back',f);el.textContent=f?CARDS[i][1]:CARDS[i][0]})})();
+mkMC('ex_bq','Begriffe-Quiz',[
+ {q:'Was sind Kosten?',o:['Betrieblicher, regelmäßiger Werteverzehr, der dem Betriebszweck dient','Jeder Werteverzehr eines Unternehmens, der in der GuV gebucht wird','Betrieblicher Wertzuwachs, der durch den Verkauf von Waren entsteht','Jeder Geldabfluss vom Bankkonto, der in einem Monat anfällt'],e:'Kosten sind nur der betriebliche Teil der Aufwendungen.'},
+ {q:'Was sind Leistungen?',o:['Betrieblicher Wertzuwachs, der aus dem Betriebszweck entsteht','Jeder Wertzuwachs eines Unternehmens, der in der GuV gebucht wird','Betrieblicher Werteverzehr, der beim Einkauf von Waren entsteht','Jeder Geldeingang auf dem Bankkonto, der in einem Monat anfällt'],e:'Im Einzelhandel sind das vor allem die Umsatzerlöse für Waren.'},
+ {q:'Was sind neutrale Aufwendungen?',o:['Aufwendungen, die betriebsfremd, periodenfremd oder außerordentlich sind','Aufwendungen, die dem Betriebszweck dienen und regelmäßig anfallen','Aufwendungen, die nur in der KLR, aber nicht in der GuV auftauchen','Aufwendungen, die den Gewinn des Unternehmens nicht verändern'],e:'Sie stehen in der GuV, werden aber aus der KLR herausgehalten.'},
+ {q:'Was bedeutet „periodenfremd“?',o:['Gehört wirtschaftlich zu einem anderen Geschäftsjahr','Hat mit dem eigentlichen Betriebszweck nichts zu tun','Tritt unregelmäßig und in ungewöhnlicher Höhe auf','Fällt nur in einem Teil des Geschäftsjahres an'],e:'Beispiel: Steuernachzahlung für das Vorjahr.'},
+ {q:'Was bedeutet „betriebsfremd“?',o:['Hat mit dem eigentlichen Betriebszweck nichts zu tun','Gehört wirtschaftlich zu einem anderen Geschäftsjahr','Tritt unregelmäßig und in ungewöhnlicher Höhe auf','Entsteht in einer anderen Filiale desselben Betriebs'],e:'Beispiel: Spende oder Mieteinnahme aus einer Wohnung.'},
+ {q:'Was bedeutet „außerordentlich“?',o:['Tritt unregelmäßig und in ungewöhnlicher Höhe auf','Gehört wirtschaftlich zu einem anderen Geschäftsjahr','Hat mit dem eigentlichen Betriebszweck nichts zu tun','Fällt jeden Monat zuverlässig in gleicher Höhe an'],e:'Beispiel: Wasserschaden oder Verkauf eines Grundstücks.'},
+ {q:'Wie berechnest du das Betriebsergebnis?',o:['Leistungen minus Kosten','Erträge minus Aufwendungen','Neutrale Erträge minus neutrale Aufwendungen','Leistungen minus neutrale Aufwendungen'],e:'Nur Rechnungskreis II zählt.'},
+ {q:'Wie berechnest du das Unternehmensergebnis?',o:['Erträge minus Aufwendungen','Leistungen minus Kosten','Neutrale Erträge minus neutrale Aufwendungen','Erträge minus Kosten'],e:'Rechnungskreis I, also die komplette GuV.'},
+ {q:'Wie berechnest du das neutrale Ergebnis?',o:['Neutrale Erträge minus neutrale Aufwendungen','Erträge minus Aufwendungen','Leistungen minus Kosten','Neutrale Erträge minus Kosten'],e:'Nur der Abgrenzungsbereich zählt.'},
+ {q:'Was ist die Ergebnistabelle?',o:['Eine Übersicht, die GuV-Posten in neutrale und betriebliche Teile trennt','Eine Übersicht, die alle Kosten auf die Abteilungen eines Betriebs verteilt','Eine Übersicht, die den Verkaufspreis eines Artikels Schritt für Schritt berechnet','Eine Übersicht, die Vermögen und Schulden eines Betriebs am Stichtag zeigt'],e:'Die Kostenverteilung auf Abteilungen ist der BAB, die Preisberechnung die Kalkulation.'},
+ {q:'Was ist ein Saldo?',o:['Der Unterschied zwischen den Summen zweier Spalten','Die Summe aller Beträge in einer Spalte','Der größte Einzelbetrag in einer Spalte','Der Durchschnitt der Beträge zweier Spalten'],e:'Er steht auf der kleineren Seite und gleicht sie aus.'},
+ {q:'Was gehört in den Rechnungskreis II?',o:['Die Kosten und Leistungen der Kosten- und Leistungsrechnung','Alle Aufwendungen und Erträge der Finanzbuchhaltung','Die neutralen Aufwendungen und Erträge des Abgrenzungsbereichs','Das Vermögen und die Schulden am Ende des Geschäftsjahres'],e:'Rechnungskreis I = Finanzbuchhaltung, Rechnungskreis II = KLR.'}
+]);
+
+/* ---------- Ich kann ---------- */
+(function(){const K=['erklären, warum die GuV allein nicht zeigt, was das eigentliche Geschäft verdient.','die drei Bereiche der Ergebnistabelle nennen.','mit drei Prüffragen erkennen, ob ein Posten neutral ist.','eine Ergebnistabelle aufstellen und die Salden richtig eintragen.','Unternehmensergebnis, neutrales Ergebnis und Betriebsergebnis berechnen.','mit der Probe prüfen, ob meine Tabelle stimmt.','erklären, was ein Betriebsverlust trotz Unternehmensgewinn bedeutet.'];
+ let st={};try{st=JSON.parse(localStorage.getItem('et01b_kann')||'{}')}catch(e){}
+ const root=$('#kann');root.innerHTML=K.map((t,i)=>'<div class="kc"><span>Ich kann '+t+'</span><button data-i="'+i+'" data-v="g">🟢 sicher</button><button data-i="'+i+'" data-v="y">🟡 fast</button><button data-i="'+i+'" data-v="r">🔴 noch nicht</button></div>').join('');
+ const paint=()=>$$('.kc button',root).forEach(b=>b.classList.toggle('on',st[b.dataset.i]===b.dataset.v));
+ $$('.kc button',root).forEach(b=>b.onclick=()=>{st[b.dataset.i]=b.dataset.v;try{localStorage.setItem('et01b_kann',JSON.stringify(st))}catch(e){}paint()});paint()})();
+
+/* ---------- Erklärungen zum Antippen ---------- */
+const GL=[
+ ['Gewinn- und Verlustrechnung','Übersicht am Jahresende: alle Aufwendungen und Erträge. Der Unterschied ist der Gewinn oder Verlust.'],
+ ['GuV','Kurz für Gewinn- und Verlustrechnung: Gegenüberstellung aller Aufwendungen und Erträge eines Jahres.'],
+ ['Jahresabschluss','Die Abrechnung am Ende des Geschäftsjahres, vor allem Bilanz und GuV.'],
+ ['Geschäftsjahr','Der Zeitraum von zwölf Monaten, für den ein Betrieb abrechnet – meist das Kalenderjahr.'],
+ ['Controller','Mitarbeiter, der die Zahlen des Betriebs auswertet und die Geschäftsleitung berät.'],
+ ['Aufwendungen','Alles, was im Jahr an Werten verbraucht wurde, z. B. Gehälter, Miete, eingekaufte Ware.'],
+ ['Erträge','Alles, was im Jahr an Werten hinzukam, z. B. Verkaufserlöse oder Zinsen.'],
+ ['Betriebszweck','Die eigentliche Aufgabe des Betriebs, bei einem Modehaus: Mode einkaufen und verkaufen.'],
+ ['betriebsfremd','Hat nichts mit der eigentlichen Aufgabe des Betriebs zu tun.'],
+ ['periodenfremd','Gehört eigentlich zu einem anderen Geschäftsjahr.'],
+ ['außerordentlich','Ungewöhnlich, selten und nicht vorhersehbar.'],
+ ['neutral','Hier: gehört nicht zum eigentlichen Geschäft und wird deshalb herausgerechnet.'],
+ ['Abschreibungen','Der Wertverlust von Gegenständen wie Regalen oder Kassen, weil sie älter und abgenutzt werden.'],
+ ['Gewerbesteuer','Steuer, die Betriebe an die Gemeinde zahlen.'],
+ ['Wertpapiere','Zum Beispiel Aktien: Anteile an Firmen, die man kaufen und verkaufen kann.'],
+ ['Aktien','Anteile an einer Firma. Ihr Preis kann steigen oder fallen.'],
+ ['Zinserträge','Geld, das die Bank für angelegtes Geld zahlt.'],
+ ['Mieterträge','Mieteinnahmen, z. B. für eine vermietete Wohnung.'],
+ ['Umsatzerlöse','Einnahmen aus dem Verkauf der Waren (ohne Umsatzsteuer).'],
+ ['Rechnungskreis','Ein Bereich der Ergebnistabelle mit eigener Rechnung: I = Finanzbuchhaltung, II = Kosten- und Leistungsrechnung.'],
+ ['Finanzbuchhaltung','Die gesetzlich vorgeschriebene Buchführung über alle Geschäftsfälle eines Unternehmens.'],
+ ['Abgrenzungsbereich','Der mittlere Teil der Ergebnistabelle: Hier werden die neutralen Posten abgegrenzt, also aussortiert.'],
+ ['Saldo','Der Unterschied zwischen zwei Summen.'],
+ ['Salden','Mehrzahl von Saldo: die Unterschiede zwischen zwei Summen.'],
+ ['Probe','Eine Kontrollrechnung, mit der du prüfst, ob dein Ergebnis stimmt.'],
+ ['Sachanlagen','Gegenstände, die der Betrieb lange nutzt, z. B. Regale, Kassen, Fahrzeuge.'],
+ ['Vermögensgegenständen','Dinge, die dem Unternehmen gehören, z. B. Grundstücke, Fahrzeuge oder Einrichtung.'],
+ ['Kollektion','Die Auswahl an Kleidungsstücken für eine Saison.'],
+ ['Erstattung','Rückzahlung von Geld, das man zu viel bezahlt hat.'],
+ ['Dividenden','Gewinnanteile, die eine Firma an ihre Aktionäre auszahlt.'],
+ ['Sortiment','Alle Waren, die ein Geschäft anbietet.'],
+ ['Kerngeschäft','Das, womit ein Betrieb hauptsächlich sein Geld verdient.']];
+(function(){const map={};GL.forEach(g=>map[g[0].toLowerCase()]=g[1]);
+ const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+GL.map(g=>g[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÄÖÜäöüß])','g');
+ const skip=n=>{for(let p=n.parentNode;p&&p!==document.body;p=p.parentNode){const t=p.tagName;if(/^(BUTTON|SCRIPT|STYLE|H1|H2|H3|INPUT|SELECT|SUMMARY)$/.test(t)||p.classList.contains('tt')||p.classList.contains('fc')||p.classList.contains('opts')||p.classList.contains('rk')||p.id==='wt'||p.id==='kr_t'||p.classList.contains('hotinfo'))return true}return false};
+ function run(root){$$('section',root).forEach(sec=>{const seen={};$$('.tt',sec).forEach(x=>seen[x.textContent.toLowerCase()]=1);
+  const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{if(!n.nodeValue||n.nodeValue.length<3||skip(n))return;const txt=n.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+   while((m=re.exec(txt))){const term=m[2],k=term.toLowerCase();if(seen[k]||!map[k])continue;seen[k]=1;frag=frag||document.createDocumentFragment();
+    const st=m.index+m[1].length;frag.appendChild(document.createTextNode(txt.slice(last,st)));const s=document.createElement('span');s.className='tt';s.tabIndex=0;s.dataset.tip=map[k];s.textContent=term;frag.appendChild(s);last=st+term.length}
+   if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));n.parentNode.replaceChild(frag,n)}})})}
+ run(document);
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tt');$$('.tt.show').forEach(x=>{if(x!==t)x.classList.remove('show')});if(t)t.classList.toggle('show')});
+ window.__glossRun=run})();
+renderPts();
+</script>
+</body>
+</html>
