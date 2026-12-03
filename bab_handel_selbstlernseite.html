@@ -79,8 +79,8 @@ footer{font-size:.82rem;color:var(--mut);text-align:center;margin-top:24px}
 input.cell{width:92px;padding:4px 6px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--tx);font-size:.9rem;text-align:right}
 input.cell.ok{border:2px solid var(--ok);background:var(--okbg)}input.cell.bad{border:2px solid var(--bad);background:var(--badbg)}
 td.giv{color:var(--mut)}
-#vg td:first-child,#vg th:first-child,#bt td:first-child,#bt th:first-child,#vt td:first-child,#vt th:first-child,#at td:first-child,#at th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:118px;box-shadow:2px 0 3px rgba(0,0,0,.08)}
-#vg tr.sum td:first-child,#bt tr.sum td:first-child,#vt tr.sum td:first-child,#at tr.sum td:first-child{background:var(--hl)}#bt tr.new td:first-child{background:var(--warm)}
+#zt td:first-child,#zt th:first-child,#vg td:first-child,#vg th:first-child,#bt td:first-child,#bt th:first-child,#vt td:first-child,#vt th:first-child,#at td:first-child,#at th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:118px;box-shadow:2px 0 3px rgba(0,0,0,.08)}
+#zt tr.sum td:first-child,#vg tr.sum td:first-child,#bt tr.sum td:first-child,#vt tr.sum td:first-child,#at tr.sum td:first-child{background:var(--hl)}#bt tr.new td:first-child{background:var(--warm)}
 </style>
 </head>
 <body>
@@ -89,11 +89,11 @@ td.giv{color:var(--mut)}
 <p class="meta">Einzelhandel · 3. Ausbildungsjahr · Lernfeld 11 · Kosten- und Leistungsrechnung</p>
 <h1>Der Betriebsabrechnungsbogen (BAB)</h1>
 <p>Welche Abteilung verursacht welche Kosten – und mit welchem Zuschlag muss sie kalkulieren?</p>
-<details><summary>Das kannst du am Ende (ca. 70–85 Minuten)</summary><ul>
+<details><summary>Das kannst du am Ende (ca. 80–90 Minuten)</summary><ul>
 <li>Einzelkosten und Gemeinkosten unterscheiden</li>
 <li>Gemeinkosten mit Verteilungsschlüsseln auf Abteilungen verteilen</li>
 <li>einen BAB aufstellen und den Handlungskostenzuschlagssatz berechnen</li>
-<li>mit dem Zuschlag kalkulieren und das Ergebnis einer Abteilung beurteilen</li></ul></details>
+<li>mit dem Zuschlag kalkulieren und das Ergebnis einer Abteilung beurteilen</li><li>Kosten mit dem Vorjahr vergleichen</li></ul></details>
 </div>
 
 <nav class="tabs">
@@ -107,7 +107,7 @@ td.giv{color:var(--mut)}
 <!-- ===================== LERNEN ===================== -->
 <div class="panel on" id="p_lernen">
 <div class="subtabs" data-group="l">
-<button class="on" data-sp="l0">Einstieg</button><button data-sp="l1">1 Kosten verteilen</button><button data-sp="l2">2 Der BAB</button><button data-sp="l3">3 Der Zuschlagssatz</button><button data-sp="l4">4 Ergebnis der Abteilung</button>
+<button class="on" data-sp="l0">Einstieg</button><button data-sp="l1">1 Kosten verteilen</button><button data-sp="l2">2 Der BAB</button><button data-sp="l3">3 Der Zuschlagssatz</button><button data-sp="l4">4 Ergebnis der Abteilung</button><button data-sp="l5">5 Zeitvergleich</button>
 </div>
 
 <div class="sp on" id="l0"><section>
@@ -204,7 +204,34 @@ td.giv{color:var(--mut)}
 <h3>Was nun mit den Schuhen?</h3>
 <p>Die Schuhabteilung macht 14.000 € Verlust. Herr Lange denkt kurz ans Schließen. Frau Hartmann bremst:</p>
 <div class="bsp"><b>Vorsicht</b>Ein großer Teil der Handlungskosten der Schuhabteilung fällt auch ohne sie an: Die Miete für das Haus bleibt gleich, die Werbung für das Sporthaus läuft weiter. Diese Kosten müssten dann Bekleidung und Ausrüstung tragen. Sinnvoller ist es zuerst, die Schuhe mit dem richtigen Zuschlag von 40 % neu zu kalkulieren und die Kosten der Abteilung zu prüfen. (Wie man genau entscheidet, lernst du bei der Deckungsbeitragsrechnung.)</div>
-<div class="row"><button class="sec" onclick="sp('l','l3')">← 3 Der Zuschlagssatz</button><button onclick="tab('buch')">Weiter: Schulbuch →</button></div>
+<div class="row"><button class="sec" onclick="sp('l','l3')">← 3 Der Zuschlagssatz</button><button onclick="sp('l','l5')">Weiter: 5 Zeitvergleich →</button></div>
+</section></div>
+<div class="sp" id="l5"><section>
+<h2>Zeitvergleich: Was ist teurer geworden?</h2>
+<p>Herr Lange wundert sich: „Im Vorjahr hatten die Schuhe doch noch keinen so hohen Zuschlag!“ Frau Hartmann legt den BAB des Vorjahres neben den aktuellen und vergleicht die Schuhabteilung Kostenart für Kostenart.</p>
+<div class="bsp"><b>Bild dazu</b>Wie beim eigenen Handyvertrag: Wer wissen will, warum die Rechnung höher ist, legt die alte daneben und schaut Zeile für Zeile, wo sich etwas verändert hat.</div>
+<div class="fm"><b>Abweichung in %</b> = <span class="fr"><span>Abweichung × 100</span><span>Vorjahreswert</span></span></div>
+<div class="tw"><table id="zt">
+<tr><th class="l">Schuhe</th><th>Vorjahr</th><th>Berichtsjahr</th><th>Abw. in €</th><th>Abw. in %</th></tr>
+<tr><td class="l">Gehälter</td><td>76.000 €</td><td>84.000 €</td><td>+8.000 €</td><td>+10,53 %</td></tr>
+<tr><td class="l">Miete</td><td>18.000 €</td><td>18.000 €</td><td>0 €</td><td>0,00 %</td></tr>
+<tr><td class="l">Energie</td><td>3.600 €</td><td>4.500 €</td><td>+900 €</td><td>+25,00 %</td></tr>
+<tr><td class="l">Werbung</td><td>8.000 €</td><td>7.500 €</td><td>−500 €</td><td>−6,25 %</td></tr>
+<tr><td class="l">Abschreibungen</td><td>6.000 €</td><td>6.000 €</td><td>0 €</td><td>0,00 %</td></tr>
+<tr><td class="l">Sonstige</td><td>4.400 €</td><td>4.000 €</td><td>−400 €</td><td>−9,09 %</td></tr>
+<tr class="sum"><td class="l">Handlungskosten</td><td>116.000 €</td><td>124.000 €</td><td>+8.000 €</td><td>+6,90 %</td></tr>
+<tr><td class="l">Wareneinsatz</td><td>320.000 €</td><td>310.000 €</td><td>−10.000 €</td><td>−3,13 %</td></tr>
+<tr class="sum"><td class="l">Zuschlagssatz</td><td>36,25 %</td><td>40,00 %</td><td colspan="2" class="l">+3,75 Prozentpunkte</td></tr></table></div>
+<p>Beispiel Gehälter: 8.000 × 100 / 76.000 = 10,53 %.</p>
+<div class="merke"><b>Merke</b>Beim Zeitvergleich vergleichst du die Kosten einer Abrechnungsperiode mit denen einer früheren. Bei großen Abweichungen fragst du nach den <b>Gründen</b> – erst dann kann man gegensteuern.</div>
+<h3>Was steckt hinter den Zahlen?</h3>
+<div class="tw"><table><tr><th class="l">Abweichung</th><th class="l">mögliche Gründe</th></tr>
+<tr><td class="l">Gehälter +10,53 %</td><td class="l">Tariferhöhung, zusätzliche Aushilfe am Samstag, mehr Stunden für Beratung</td></tr>
+<tr><td class="l">Energie +25 %</td><td class="l">höherer Strompreis, neue Beleuchtung der Regale, längere Öffnungszeiten</td></tr>
+<tr><td class="l">Werbung −6,25 %</td><td class="l">weniger Prospektseiten, mehr Werbung über soziale Netzwerke</td></tr>
+</table></div>
+<div class="denk"><b>Die Erklärung für Herrn Lange</b>Die Handlungskosten der Schuhe sind um 6,90 % gestiegen, vor allem durch die Gehälter. Gleichzeitig ist der Wareneinsatz gesunken – es wurden weniger Schuhe verkauft. Beides zusammen treibt den Zuschlagssatz von 36,25 % auf 40 %. Gegensteuern heißt also: Personaleinsatz prüfen <b>und</b> mehr Schuhe verkaufen.</div>
+<div class="row"><button class="sec" onclick="sp('l','l4')">← 4 Ergebnis der Abteilung</button><button onclick="tab('buch')">Weiter: Schulbuch →</button></div>
 </section></div>
 </div>
 
@@ -220,10 +247,12 @@ td.giv{color:var(--mut)}
 <li>Jede Abteilung addieren und prüfen: Summe der Abteilungen = Summe der Kostenarten.</li>
 <li>Handlungskostenzuschlagssatz je Abteilung berechnen.</li>
 <li>Bei Bedarf: Selbstkosten, Gewinn oder Verlust und Gewinnsatz je Abteilung berechnen.</li>
+<li>Zeitvergleich: Kosten mit dem Vorjahr vergleichen, Abweichungen in € und % berechnen und Gründe suchen.</li>
 </ol>
 <h3>Formeln</h3>
 <div class="fm">Handlungskostenzuschlagssatz = <span class="fr"><span>Handlungskosten × 100</span><span>Wareneinsatz</span></span></div>
 <div class="fm">Gewinn-/Verlustsatz = <span class="fr"><span>Gewinn oder Verlust × 100</span><span>Selbstkosten</span></span></div>
+<div class="fm">Abweichung in % = <span class="fr"><span>Abweichung × 100</span><span>Vorjahreswert</span></span></div>
 <h3>Kalkulation mit dem Zuschlag</h3>
 <table class="rs"><tr><td></td><td class="l">Bezugspreis</td><td></td></tr><tr><td class="sg">+</td><td class="l">Handlungskosten (Zuschlagssatz der Abteilung)</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Selbstkosten</td><td></td></tr><tr><td class="sg">+</td><td class="l">Gewinn</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Nettoverkaufspreis</td><td></td></tr><tr><td class="sg">+</td><td class="l">Umsatzsteuer</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Bruttoverkaufspreis</td><td></td></tr></table>
 </section></div>
@@ -237,7 +266,7 @@ td.giv{color:var(--mut)}
 
 <!-- ===================== ÜBEN ===================== -->
 <div class="panel" id="p_ueben">
-<div class="subtabs" data-group="u"><button class="on" data-sp="u1">1 Schlüssel</button><button data-sp="u2">2 BAB ausfüllen</button><button data-sp="u3">3 Zuschlag und Ergebnis</button><button data-sp="u4">4 Richtig oder falsch?</button><button data-sp="u5">5 Beurteilen</button></div>
+<div class="subtabs" data-group="u"><button class="on" data-sp="u1">1 Schlüssel</button><button data-sp="u2">2 BAB ausfüllen</button><button data-sp="u3">3 Zuschlag und Ergebnis</button><button data-sp="u6">4 Zeitvergleich</button><button data-sp="u4">5 Richtig oder falsch?</button><button data-sp="u5">6 Beurteilen</button></div>
 <div class="sp on" id="u1"><section>
 <h2>Kosten mit Schlüsseln verteilen</h2>
 <p>Beträge ohne €-Zeichen eingeben, Tausenderpunkte sind erlaubt.</p>
@@ -254,6 +283,11 @@ td.giv{color:var(--mut)}
 <h2>Zuschlag, Kalkulation und Ergebnis</h2>
 <p>Immer neue Zahlen. Prozentsätze auf zwei Stellen runden, Beträge auf Cent.</p>
 <div id="ex_num"></div>
+</section></div>
+<div class="sp" id="u6"><section>
+<h2>Kosten mit dem Vorjahr vergleichen</h2>
+<p>Immer neue Zahlen. Prozentsätze auf zwei Stellen runden. Bei Abweichungen tippst du Zunahme oder Abnahme an.</p>
+<div id="ex_zv"></div>
 </section></div>
 <div class="sp" id="u4"><section>
 <h2>Richtig oder falsch?</h2>
@@ -343,15 +377,15 @@ function mkMC(id,label,items){
 function numField(t,onOk){
   const unit=t.unit||'€';const tol=t.tol!=null?t.tol:(unit==='%'?0.011:0.011);
   const d=document.createElement('div');d.className='item';
-  d.innerHTML='<div class="q">'+t.t+'</div><div class="row"><input class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(unit==='%'?'Prozentsatz':'Betrag')+'"> <span>'+unit+'</span>'+(t.gv?'<span class="gv"><button data-v="G">Gewinn</button><button data-v="V">Verlust</button></span>':'')+'<button class="chk">Prüfen</button></div><span class="fb"></span><div class="why"></div>';
+  d.innerHTML='<div class="q">'+t.t+'</div><div class="row"><input class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(unit==='%'?'Prozentsatz':'Betrag')+'"> <span>'+unit+'</span>'+(t.gv?'<span class="gv"><button data-v="G">'+(t.gvl?t.gvl[0]:'Gewinn')+'</button><button data-v="V">'+(t.gvl?t.gvl[1]:'Verlust')+'</button></span>':'')+'<button class="chk">Prüfen</button></div><span class="fb"></span><div class="why"></div>';
   const inp=$('input',d),fb=$('.fb',d),w=$('.why',d);let gv='',first=true,ok=false;
   $$('.gv button',d).forEach(b=>b.onclick=()=>{gv=b.dataset.v;$$('.gv button',d).forEach(x=>x.classList.toggle('on',x===b))});
-  const show=v=>unit==='%'?fmt(v,2)+' %':fmt(v,Math.abs(v)>=1000&&Number.isInteger(v)?0:2)+' €';
+  const show=v=>unit==='%'?fmt(v,2)+' %':fmt(v,Number.isInteger(t.ans)?0:2)+' €';
   const chk=()=>{if(ok)return;const v=parseDE(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Bitte eine Zahl eingeben.';return}
-    if(t.gv&&!gv){fb.className='fb bad';fb.textContent='Tippe noch an: Gewinn oder Verlust?';return}
+    if(t.gv&&!gv){fb.className='fb bad';fb.textContent='Tippe noch an: '+(t.gvl?t.gvl.join(' oder '):'Gewinn oder Verlust')+'?';return}
     const want=t.gv?(t.ans>=0?'G':'V'):'';const numOk=Math.abs((t.gv?Math.abs(v):v)-(t.gv?Math.abs(t.ans):t.ans))<=tol;
-    if(numOk&&gv===want){ok=true;fb.className='fb ok';fb.textContent='✔ richtig: '+show(Math.abs(t.ans)*(t.gv?1:Math.sign(t.ans)||1))+(t.gv?(t.ans>=0?' Gewinn':' Verlust'):'');inp.disabled=true;$$('button',d).forEach(b=>b.disabled=true);if(t.weg){w.innerHTML=t.weg;w.classList.add('show')}onOk&&onOk(first)}
-    else{first=false;fb.className='fb bad';fb.textContent=numOk?'✘ Der Betrag stimmt, aber ist es Gewinn oder Verlust?':'✘ Noch nicht. '+(t.hint||'Prüfe deinen Rechenweg.')}};
+    if(numOk&&gv===want){ok=true;fb.className='fb ok';fb.textContent='✔ richtig: '+show(Math.abs(t.ans)*(t.gv?1:Math.sign(t.ans)||1))+(t.gv?' '+(t.ans>=0?(t.gvl?t.gvl[0]:'Gewinn'):(t.gvl?t.gvl[1]:'Verlust')):'');inp.disabled=true;$$('button',d).forEach(b=>b.disabled=true);if(t.weg){w.innerHTML=t.weg;w.classList.add('show')}onOk&&onOk(first)}
+    else{first=false;fb.className='fb bad';fb.textContent=numOk?'✘ Der Wert stimmt, aber ist es '+(t.gvl?t.gvl.join(' oder '):'Gewinn oder Verlust')+'?':'✘ Noch nicht. '+(t.hint||'Prüfe deinen Rechenweg.')}};
   $('.chk',d).onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});return d}
 function staffel(rows){return '<table class="rs">'+rows.map(r=>'<tr'+(r[0]==='='?' class="sum"':'')+'><td class="sg">'+r[0]+'</td><td class="l">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table>'}
 function frac(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
@@ -483,6 +517,27 @@ $('#bt_next').onclick=()=>{bstep++;drawB()};$('#bt_all').onclick=()=>{bstep=BR.l
   const nb=document.createElement('button');nb.className='sec';nb.textContent='Neue Zahlen (Punkte dieser Übung starten neu)';nb.onclick=build;root.appendChild(nb)}
  build()})();
 
+
+/* ---------- Üben: Zeitvergleich ---------- */
+(function(){const root=$('#ex_zv');
+ function build(){root.innerHTML='';reg('ex_zv','Üben: Zeitvergleich',4);
+  const dep=pick(['Damenmode','Spielwaren','Elektro','Haushaltswaren','Sportschuhe']);
+  const ka=pick(['Gehälter','Energie','Werbung','Miete']);
+  const vj=ri(20,90)*500;let bj=vj+ri(-30,40)*100;if(bj===vj)bj+=300;const ab=bj-vj;const abp=r2(ab*100/vj);
+  const hv=ri(60,160)*1000,wv=ri(250,500)*1000,hb=hv+ri(-10,20)*1000,wb=wv+ri(-40,40)*1000;const zv=r2(hv*100/wv),zb=r2(hb*100/wb);
+  const T=[
+   {t:'Abteilung <b>'+dep+'</b>: Die Kostenart '+ka+' betrug im Vorjahr '+e0(vj)+', im Berichtsjahr '+e0(bj)+'. Wie hoch ist die Abweichung in €?',ans:ab,gv:true,gvl:['Zunahme','Abnahme'],tol:0.5,
+    weg:staffel([['','Berichtsjahr',e0(bj)],['−','Vorjahr',e0(vj)],['=','Abweichung',e0(Math.abs(ab))+(ab>=0?' Zunahme':' Abnahme')]]),hint:'Berichtsjahr minus Vorjahr.'},
+   {t:'Wie hoch ist die Abweichung in %?',ans:abp,unit:'%',gv:true,gvl:['Zunahme','Abnahme'],
+    weg:'<div class="fm">'+frac(e0(Math.abs(ab))+' × 100',e0(vj))+' = '+p2(Math.abs(abp))+'</div>',hint:'Abweichung × 100 / Wert des Vorjahres.'},
+   {t:'Die Abteilung hatte im Vorjahr '+e0(hv)+' Handlungskosten bei '+e0(wv)+' Wareneinsatz, im Berichtsjahr '+e0(hb)+' Handlungskosten bei '+e0(wb)+' Wareneinsatz. Wie hoch war der Zuschlagssatz im <b>Vorjahr</b>?',ans:zv,unit:'%',
+    weg:'<div class="fm">'+frac(e0(hv)+' × 100',e0(wv))+' = '+p2(zv)+'</div>'},
+   {t:'Wie hoch ist der Zuschlagssatz im <b>Berichtsjahr</b>?',ans:zb,unit:'%',
+    weg:'<div class="fm">'+frac(e0(hb)+' × 100',e0(wb))+' = '+p2(zb)+'</div><p>Veränderung: '+(zb>=zv?'+':'−')+fmt(Math.abs(r2(zb-zv)),2)+' Prozentpunkte.</p>'}];
+  T.forEach(x=>root.appendChild(numField(x,f=>{if(f)award('ex_zv',1)})));
+  const nb=document.createElement('button');nb.className='sec';nb.textContent='Neue Zahlen (Punkte dieser Übung starten neu)';nb.onclick=build;root.appendChild(nb)}
+ build()})();
+
 /* ---------- Üben 4: Richtig/Falsch ---------- */
 mkClassify('ex_tf','Üben: Richtig oder falsch',[
  {t:'Gemeinkosten lassen sich einer Abteilung direkt zurechnen.',a:1,why:'Falsch. Das gilt für Einzelkosten. Gemeinkosten werden mit Schlüsseln verteilt.'},
@@ -492,6 +547,7 @@ mkClassify('ex_tf','Üben: Richtig oder falsch',[
  {t:'Die Summe aller Abteilungen im BAB muss der Summe der Kostenarten entsprechen.',a:0,why:'Richtig. Das ist die Probe beim BAB.'},
  {t:'Die Aufwendungen für Waren gehören zu den Gemeinkosten.',a:1,why:'Falsch. Die Ware lässt sich der Abteilung direkt zuordnen: Einzelkosten.'},
  {t:'Der Gewinnsatz einer Abteilung wird auf ihre Selbstkosten bezogen.',a:0,why:'Richtig. Gewinn × 100 / Selbstkosten.'},
+ {t:'Steigt der Zuschlagssatz einer Abteilung, können auch ein gesunkener Wareneinsatz oder gestiegene Handlungskosten die Ursache sein.',a:0,why:'Richtig. Der Satz hängt von beiden Größen ab – wie bei der Schuhabteilung des Sporthauses Lange.'},
  {t:'Schließt man eine Abteilung mit Verlust, fallen alle ihr zugerechneten Handlungskosten weg.',a:1,why:'Falsch. Miete oder Werbung für das ganze Haus bleiben und müssen von den anderen Abteilungen getragen werden.'}
 ],['richtig','falsch']);
 
@@ -518,7 +574,8 @@ const CARDS=[
  ['Handlungskostenzuschlagssatz','Handlungskosten × 100 / Wareneinsatz. Er wird in der Kalkulation auf den Bezugspreis aufgeschlagen.'],
  ['Bezugspreis','Einstandspreis einer Ware: Einkaufspreis nach Rabatt und Skonto plus Bezugskosten.'],
  ['Selbstkosten','Bezugspreis bzw. Wareneinsatz plus Handlungskosten.'],
- ['Gewinn-/Verlustsatz','Gewinn oder Verlust × 100 / Selbstkosten.']];
+ ['Gewinn-/Verlustsatz','Gewinn oder Verlust × 100 / Selbstkosten.'],
+ ['Zeitvergleich','Vergleich der Kosten einer Abrechnungsperiode mit früheren Perioden, um Abweichungen und ihre Gründe zu erkennen.']];
 (function(){const root=$('#cards');root.className='cards';root.innerHTML=CARDS.map(c=>'<div class="fc" data-f="0">'+esc(c[0])+'</div>').join('');
  $$('.fc',root).forEach((el,i)=>el.onclick=()=>{const f=el.dataset.f==='0';el.dataset.f=f?'1':'0';el.classList.toggle('back',f);el.textContent=f?CARDS[i][1]:CARDS[i][0]})})();
 mkMC('ex_bq','Begriffe-Quiz',[
@@ -531,11 +588,12 @@ mkMC('ex_bq','Begriffe-Quiz',[
  {q:'Was ist ein Verteilungsschlüssel?',o:['Eine Größe, nach der Gemeinkosten auf Kostenstellen verteilt werden','Ein fester Prozentsatz, der auf den Bezugspreis aufgeschlagen wird','Eine Liste, in der alle Einzelkosten einer Abteilung stehen','Ein Code, mit dem die Kasse Waren einer Abteilung zuordnet'],e:'Zum Beispiel Fläche, Verbrauch oder ein Verhältnis.'},
  {q:'Was zeigt der Betriebsabrechnungsbogen?',o:['Wie sich die Gemeinkosten auf die Kostenstellen verteilen','Wie sich der Umsatz auf die einzelnen Monate verteilt','Wie sich die Einzelkosten auf die Lieferanten verteilen','Wie sich der Gewinn auf die Gesellschafter verteilt'],e:'Daraus ergeben sich die Zuschlagssätze.'},
  {q:'Worauf wird der Gewinnsatz einer Abteilung bezogen?',o:['Auf die Selbstkosten','Auf die Umsatzerlöse','Auf den Wareneinsatz','Auf die Handlungskosten'],e:'Gewinn × 100 / Selbstkosten.'},
+ {q:'Worauf wird beim Zeitvergleich die Abweichung in % bezogen?',o:['Auf den Wert des Vorjahres','Auf den Wert des Berichtsjahres','Auf die Summe beider Jahre','Auf den Wareneinsatz des Berichtsjahres'],e:'Abweichung × 100 / Wert des Vorjahres.'},
  {q:'Was gehört im Einzelhandel typischerweise zu den Handlungskosten?',o:['Gehälter, Miete, Energie und Werbung','Aufwendungen für Waren und Bezugskosten','Umsatzerlöse und Zinserträge','Umsatzsteuer und Vorsteuer'],e:'Handlungskosten sind die Gemeinkosten des Handels.'}
 ]);
 
 /* ---------- Ich kann ---------- */
-(function(){const K=['Einzelkosten und Gemeinkosten unterscheiden.','für eine Kostenart einen passenden Verteilungsschlüssel auswählen.','Gemeinkosten nach Fläche, Verhältnis oder Prozentsätzen verteilen.','einen BAB aufstellen und mit der Probe prüfen.','den Handlungskostenzuschlagssatz berechnen.','mit dem Zuschlagssatz einen Verkaufspreis kalkulieren.','das Ergebnis und den Gewinnsatz einer Abteilung berechnen und beurteilen.'];
+(function(){const K=['Einzelkosten und Gemeinkosten unterscheiden.','für eine Kostenart einen passenden Verteilungsschlüssel auswählen.','Gemeinkosten nach Fläche, Verhältnis oder Prozentsätzen verteilen.','einen BAB aufstellen und mit der Probe prüfen.','den Handlungskostenzuschlagssatz berechnen.','mit dem Zuschlagssatz einen Verkaufspreis kalkulieren.','das Ergebnis und den Gewinnsatz einer Abteilung berechnen und beurteilen.','Kosten mit dem Vorjahr vergleichen, Abweichungen in € und % berechnen und Gründe nennen.'];
  let st={};try{st=JSON.parse(localStorage.getItem('bab_v3_kann')||'{}')}catch(e){}
  const root=$('#kann');root.innerHTML=K.map((t,i)=>'<div class="kc"><span>Ich kann '+t+'</span><button data-i="'+i+'" data-v="g">🟢 sicher</button><button data-i="'+i+'" data-v="y">🟡 fast</button><button data-i="'+i+'" data-v="r">🔴 noch nicht</button></div>').join('');
  const paint=()=>$$('.kc button',root).forEach(b=>b.classList.toggle('on',st[b.dataset.i]===b.dataset.v));
@@ -572,7 +630,13 @@ const GL=[
  ['Probe','Eine Kontrollrechnung, mit der du prüfst, ob dein Ergebnis stimmt.'],
  ['Folgefehler','Ein Fehler, der nur entsteht, weil ein früheres Ergebnis falsch war. Rechnest du damit richtig weiter, zählt der Schritt.'],
  ['Deckungsbeitragsrechnung','Ein Verfahren, mit dem man prüft, ob sich ein Produkt oder eine Abteilung trotz Verlust noch lohnt.'],
- ['Einrichtung','Regale, Theken, Kassen und Möbel in einem Geschäft.']];
+ ['Einrichtung','Regale, Theken, Kassen und Möbel in einem Geschäft.'],
+ ['Berichtsjahr','Das Jahr, über das gerade berichtet und abgerechnet wird.'],
+ ['Vorjahr','Das Jahr davor.'],
+ ['Abweichung','Der Unterschied zwischen zwei Werten.'],
+ ['Tariferhöhung','Lohnerhöhung, die Gewerkschaft und Arbeitgeber gemeinsam vereinbart haben.'],
+ ['Prozentpunkte','Unterschied zwischen zwei Prozentsätzen: von 36,25 % auf 40 % sind es 3,75 Prozentpunkte.'],
+ ['Abrechnungsperiode','Der Zeitraum, für den abgerechnet wird, z. B. ein Monat oder ein Jahr.']];
 (function(){const map={};GL.forEach(g=>map[g[0].toLowerCase()]=g[1]);
  const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+GL.map(g=>g[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÄÖÜäöüß])','gi');
  const skip=n=>{for(let p=n.parentNode;p&&p!==document.body;p=p.parentNode){const t=p.tagName;if(/^(BUTTON|SCRIPT|STYLE|H1|H2|H3|INPUT|SELECT|SUMMARY|TABLE)$/.test(t)||p.classList.contains('tt')||p.classList.contains('fc')||p.classList.contains('opts')||p.classList.contains('hotinfo')||p.classList.contains('fm'))return true}return false};
