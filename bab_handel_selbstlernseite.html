@@ -1,646 +1,589 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BAB im Handel</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAB im Handel – Einzelhandel</title>
 <style>
-:root{
-  --paper:#f2ead8; --paper-2:#fbf7ec; --paper-3:#efe5cf;
-  --ink:#2a2620; --muted:#6b6254; --line:#d6c8aa; --line-2:#c2b28f;
-  --head:#1e3a5f; --head-2:#2b4f7c; --head-ink:#f6f1e4;
-  --bestand:#3b7a37; --aufwand:#7b3e88; --erloes:#256f9e; --ust:#a8452e; --neutral:#4d4a44;
-  --ok:#2e7a38; --ok-bg:#e3efd9; --bad:#ae2f28; --bad-bg:#f6e0dc; --part:#9a6a12; --part-bg:#f5ead0;
-  --merke:#e7eed2; --merke-line:#9fb46a; --bsp:#e1eaf3; --bsp-line:#8fb0d1;
-  --focus:#d08a1a;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --paper:#1a1916; --paper-2:#24221e; --paper-3:#2c2924;
-    --ink:#ece5d5; --muted:#a79e8c; --line:#3c382f; --line-2:#565044;
-    --head:#1c3556; --head-2:#28496f; --head-ink:#f1ecdf;
-    --bestand:#86c57e; --aufwand:#cc9fd8; --erloes:#7cb9e2; --ust:#e8907a; --neutral:#c9c2b3;
-    --ok:#8fd08f; --ok-bg:#1f3322; --bad:#f08c82; --bad-bg:#3a2220; --part:#e6b85c; --part-bg:#372d18;
-    --merke:#262d1c; --merke-line:#6f8445; --bsp:#1c2632; --bsp-line:#44678c; --focus:#f0b048;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#1a1916; --paper-2:#24221e; --paper-3:#2c2924;
-  --ink:#ece5d5; --muted:#a79e8c; --line:#3c382f; --line-2:#565044;
-  --head:#1c3556; --head-2:#28496f; --head-ink:#f1ecdf;
-  --bestand:#86c57e; --aufwand:#cc9fd8; --erloes:#7cb9e2; --ust:#e8907a; --neutral:#c9c2b3;
-  --ok:#8fd08f; --ok-bg:#1f3322; --bad:#f08c82; --bad-bg:#3a2220; --part:#e6b85c; --part-bg:#372d18;
-  --merke:#262d1c; --merke-line:#6f8445; --bsp:#1c2632; --bsp-line:#44678c; --focus:#f0b048;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-text-size-adjust:100%}
-.wrap{max-width:980px;margin:0 auto;padding-inline:16px}
-h1,h2,h3,h4{font-family:var(--serif);line-height:1.2;text-wrap:balance;margin:0}
-h2{font-size:1.65rem;margin-block:28px 10px}
-h3{font-size:1.25rem;margin-block:26px 8px;color:var(--head-2)}
-:root[data-theme="dark"] h3{color:var(--erloes)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h3{color:var(--erloes)}}
-p{margin:0 0 12px;max-width:68ch}
-ul{margin:0 0 12px;padding-left:1.2em;max-width:68ch}
-li{margin-bottom:4px}
-.num,.tk,td.n{font-variant-numeric:tabular-nums}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-
-/* Header */
-.masthead{background:var(--head);color:var(--head-ink);padding-block:26px 22px;border-bottom:4px solid var(--line-2)}
-.masthead .eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
-.masthead h1{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-top:6px}
-.masthead p{margin:8px 0 0;opacity:.88;max-width:60ch}
-
-/* Nav */
-.navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper-3);border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding-block:8px 0;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;border:1px solid var(--line);border-bottom:none;background:transparent;padding:8px 14px 9px;border-radius:8px 8px 0 0;cursor:pointer;color:var(--muted);font-weight:600;font-size:.92rem;display:flex;gap:8px;align-items:center}
-.tab[aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--line-2)}
-.tab .badge{font-size:.74rem;font-weight:600;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;padding:0 7px;font-variant-numeric:tabular-nums}
-.tab .badge.full{background:var(--ok-bg);color:var(--ok);border-color:transparent}
-.progress{display:flex;align-items:center;gap:12px;padding-block:7px;font-size:.85rem;color:var(--muted)}
-.bar{flex:1;height:8px;background:var(--paper-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--head-2);transition:width .4s}
-.progress b{color:var(--ink);font-variant-numeric:tabular-nums}
-
-main{padding-block:8px 60px}
-.panel[hidden]{display:none!important}
-
-/* Boxes */
-.merke,.bsp,.situation{border-radius:6px;padding:14px 16px;margin-block:14px;max-width:100%}
-.merke{background:var(--merke);border-left:5px solid var(--merke-line)}
-.merke::before{content:"Merke";display:block;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bestand);margin-bottom:4px}
-.bsp{background:var(--bsp);border-left:5px solid var(--bsp-line)}
-.bsp .lbl{font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--erloes);margin-bottom:4px;display:block}
-.merke p:last-child,.bsp p:last-child,.merke ul:last-child{margin-bottom:0}
-.situation{background:var(--paper-2);border:1px solid var(--line)}
-.dialog{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
-.dialog dt{font-weight:700;white-space:nowrap}
-.dialog dd{margin:0;font-style:italic;max-width:64ch}
-.formula{font-family:var(--serif);font-size:1.12rem;background:var(--paper-2);border:1px dashed var(--line-2);border-radius:6px;padding:10px 14px;margin-block:10px;display:inline-block;max-width:100%}
-.formula b{font-weight:700}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-block:14px}
-.card{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
-.card h4{font-size:1.05rem;margin-bottom:6px}
-.acc-b{color:var(--bestand);font-weight:600}.acc-a{color:var(--aufwand);font-weight:600}.acc-e{color:var(--erloes);font-weight:600}.acc-u{color:var(--ust);font-weight:600}
-
-/* Tables */
-.tbl-wrap{overflow-x:auto;margin-block:12px}
-table{border-collapse:collapse;width:100%;min-width:520px;background:var(--paper-2)}
-th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:var(--paper-3);font-size:.85rem;letter-spacing:.02em}
-td.n,th.n{text-align:right;white-space:nowrap}
-tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
-
-/* T-Konten */
-.tks{display:flex;flex-wrap:wrap;gap:18px 26px;margin-block:14px}
-.tk{flex:1 1 230px;max-width:340px;font-size:.9rem}
-.tk-h{display:grid;grid-template-columns:auto 1fr auto;border-bottom:2px solid var(--ink);padding-bottom:2px;font-weight:700}
-.tk-h .t{text-align:center;font-family:var(--serif);font-size:1rem}
-.tk-b{display:grid;grid-template-columns:1fr 1fr}
-.tk-b>div{padding:3px 6px 4px;min-height:1.6em}
-.tk-b>div+div{border-left:2px solid var(--ink)}
-.tk-r{display:flex;justify-content:space-between;gap:6px;padding:1px 0}
-.tk-r span:first-child{color:var(--muted)}
-.tk-r.hi{background:color-mix(in srgb,var(--part) 18%,transparent);border-radius:3px;padding-inline:3px;margin-inline:-3px}
-.tk-r.hi span:first-child{color:var(--ink);font-weight:600}
-.tk-s{display:grid;grid-template-columns:1fr 1fr}
-.tk-s>div{border-top:1px solid var(--ink);border-bottom:3px double var(--ink);text-align:right;padding:1px 6px;font-weight:700}
-.tk-s>div+div{border-left:2px solid var(--ink)}
-.tk.c-b .t{color:var(--bestand)}.tk.c-a .t{color:var(--aufwand)}.tk.c-e .t{color:var(--erloes)}.tk.c-u .t{color:var(--ust)}
-.tk.schema .tk-r{justify-content:center;text-align:center;padding:6px 2px;border-radius:4px;margin:3px 0}
-.tk.schema .tk-r span{color:var(--ink)!important}
-.sch-b{background:color-mix(in srgb,var(--bestand) 16%,transparent)}
-.sch-a{background:color-mix(in srgb,var(--aufwand) 16%,transparent)}
-.sch-x{background:color-mix(in srgb,var(--part) 22%,transparent)}
-
-/* Widgets */
-.widget{background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;padding:16px;margin-block:18px;box-shadow:0 1px 0 var(--line)}
-.widget>.wt{font-family:var(--serif);font-size:1.15rem;font-weight:700;margin-bottom:4px}
-.widget>.ws{color:var(--muted);font-size:.9rem;margin-bottom:12px}
-.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin-bottom:12px}
-.field{display:flex;flex-direction:column;gap:3px;font-size:.85rem;color:var(--muted)}
-.field input,.field select{min-width:0;width:130px}
-input[type=text],select{background:var(--paper);border:1px solid var(--line-2);border-radius:6px;padding:7px 9px;font-variant-numeric:tabular-nums}
-input[type=text]{text-align:right}
-.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:6px;overflow:hidden}
-.seg button{border:none;background:var(--paper);padding:7px 12px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--head);color:var(--head-ink)}
-.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat3>div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
-.stat3 small{display:block;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
-.stat3 b{font-size:1.2rem;font-variant-numeric:tabular-nums}
-.split{display:flex;height:26px;border-radius:5px;overflow:hidden;margin-top:10px;border:1px solid var(--line)}
-.split div{display:flex;align-items:center;justify-content:center;font-size:.76rem;color:#fff;white-space:nowrap;overflow:hidden;transition:flex-basis .3s}
-.split .sn{background:var(--head-2)}.split .su{background:#a8452e}
-.presets{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1px solid var(--line-2);background:var(--paper);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:.85rem}
-.chip:hover{border-color:var(--head-2)}
-.result{border-radius:8px;padding:10px 14px;margin-block:10px;font-weight:600}
-.result.zl{background:var(--bad-bg);color:var(--bad)}
-.result.vu{background:var(--ok-bg);color:var(--ok)}
-.result.neu{background:var(--paper-3)}
-.bs{font-family:var(--mono);font-size:.86rem;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:6px 0;overflow-x:auto;white-space:pre-wrap}
-.calc{width:100%;max-width:560px;min-width:0;border:none;background:none}
-.calc td{border:none;padding:3px 6px}
-.calc tr.eq td{border-top:1.5px solid var(--ink);font-weight:700}
-.calc tr.res td{border-bottom:3px double var(--ink)}
-.err{color:var(--bad);font-weight:600}
-
-/* Tasks */
-.tasks-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-block:30px 6px;border-bottom:2px solid var(--head);padding-bottom:4px}
-.tasks-h h3{margin:0;color:var(--ink)}
-.tasks-h span{color:var(--muted);font-size:.9rem}
-.task{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-block:12px}
-.task.s-ok{border-color:var(--ok)}.task.s-bad{border-color:var(--bad)}.task.s-part{border-color:var(--part)}
-.th{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:.82rem;color:var(--muted);font-weight:600}
-.th .no{color:var(--head-2);letter-spacing:.04em}
-:root[data-theme="dark"] .th .no{color:var(--erloes)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .th .no{color:var(--erloes)}}
-.q{margin-bottom:10px}
-.q p{margin-bottom:6px}
-.opts{display:grid;gap:6px}
-.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);cursor:pointer}
-.opt input{margin-top:4px;accent-color:var(--head-2)}
-.opt.right{border-color:var(--ok);background:var(--ok-bg)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.numrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.numrow input{width:160px}
-input.right,select.right{border-color:var(--ok);background:var(--ok-bg)}
-input.wrong,select.wrong{border-color:var(--bad);background:var(--bad-bg)}
-input.part,select.part{border-color:var(--part);background:var(--part-bg)}
-.bk{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start}
-.bk .side h5{margin:0 0 6px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.bk .an{align-self:center;font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--muted);padding-top:18px}
-.bk .row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:6px;margin-bottom:6px}
-.bk .row select{width:100%;min-width:0}
-.bk .row input{width:100%}
-.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
-.btn{border:1px solid var(--head);background:var(--head);color:var(--head-ink);border-radius:6px;padding:8px 16px;cursor:pointer;font-weight:600}
-.btn:hover{background:var(--head-2)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
-.btn:disabled{opacity:.5;cursor:default}
-.fb{margin-top:12px;border-radius:6px;padding:10px 12px;font-size:.95rem}
-.fb.ok{background:var(--ok-bg)}.fb.bad{background:var(--bad-bg)}.fb.part{background:var(--part-bg)}
-.fb .v{font-weight:700;display:block;margin-bottom:3px}
-.fb.ok .v{color:var(--ok)}.fb.bad .v{color:var(--bad)}.fb.part .v{color:var(--part)}
-.fb p{margin:4px 0 0}
-.sol{display:inline-grid;grid-template-columns:auto auto;gap:0 16px;font-variant-numeric:tabular-nums;margin-top:6px;font-size:.92rem}
-.sol .an2{grid-column:1/-1;font-style:italic;color:var(--muted)}
-.sol .r{text-align:right}
-details.tip{margin-top:8px;font-size:.9rem}
-details.tip summary{cursor:pointer;color:var(--muted)}
-
-/* Start */
-.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-block:16px}
-.goal{background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;cursor:pointer;text-align:left}
-.goal:hover{border-color:var(--head-2)}
-.goal b{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:3px}
-.goal span{color:var(--muted);font-size:.88rem}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;margin-block:8px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-
-/* Ergebnis */
-.score{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;padding:18px}
-.note{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:var(--head);color:var(--head-ink);font-family:var(--serif);font-size:2.6rem;font-weight:700}
-.score .big{font-size:1.5rem;font-weight:700;font-variant-numeric:tabular-nums}
-.foot{color:var(--muted);font-size:.85rem;margin-top:30px;border-top:1px solid var(--line);padding-top:10px}
-
-@media (max-width:640px){
-  .bk{grid-template-columns:1fr}
-  .bk .an{padding-top:0;text-align:center}
-  .stat3{grid-template-columns:1fr}
-  .dialog{grid-template-columns:1fr}
-  .dialog dt{margin-top:6px}
-  .score{grid-template-columns:1fr;justify-items:start}
-  .field input,.field select{width:118px}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--ac:#16507a;--ac2:#2a8bd0;--bg:#eef3f8;--card:#fff;--tx:#18222e;--mut:#5b6877;--ok:#1b7f3b;--okbg:#e5f5ea;--bad:#b3261e;--badbg:#fdeceb;--hl:#e6f0f9;--warm:#fff3dc;--wb:#d98a00;--line:#cfd9e4;--g1:#2a8bd0;--g2:#e0a030;--g4:#2aa37a}
+@media(prefers-color-scheme:dark){:root{--ac:#7db8ea;--ac2:#5aa4de;--bg:#111820;--card:#1a232d;--tx:#e6ecf3;--mut:#98a6b5;--ok:#5ccf86;--okbg:#17301f;--bad:#ff8f86;--badbg:#3a1d1b;--hl:#203245;--warm:#38301c;--wb:#e6a73a;--line:#34424f}}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .15em}h2{font-size:1.25rem;margin:0 0 .5em;color:var(--ac)}h3{font-size:1.05rem;margin:1em 0 .3em;color:var(--ac)}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 12px}
+.hero p{margin:.15em 0;font-size:.95rem}.hero .meta{opacity:.85;font-size:.85rem}
+.hero details{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;margin-top:8px;font-size:.92rem}.hero summary{cursor:pointer;font-weight:600}.hero ul{margin:.4em 0 .2em;padding-left:1.1em}
+.tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--hl)}
+.tabs button{flex:1 1 90px;margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);font-weight:700;padding:9px 6px}
+.tabs button.on{background:var(--ac);color:var(--card)}
+.panel{display:none}.panel.on{display:block}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.subtabs button{margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:6px 13px;font-size:.9rem}
+.subtabs button.on{background:var(--ac);color:var(--card)}
+.sp{display:none}.sp.on{display:block}
+section{background:var(--card);border-radius:16px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+.merke,.bsp,.denk,.fall{border-radius:10px;padding:11px 15px;margin:14px 0;border-left:5px solid}
+.merke{background:var(--hl);border-color:var(--ac)}.bsp{background:var(--warm);border-color:var(--wb)}.denk{background:var(--okbg);border-color:var(--ok)}.fall{background:var(--hl);border-color:var(--g4)}
+.merke>b:first-child,.bsp>b:first-child,.denk>b:first-child,.fall>b:first-child{display:block;margin-bottom:2px}
+.talk{margin:10px 0}.talk p{margin:8px 0;padding:9px 13px;border-radius:12px;max-width:92%}
+.talk .a{background:var(--hl)}.talk .b{background:var(--warm);margin-left:auto}
+.talk b{display:block;font-size:.85rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}th,td{border:1px solid var(--line);padding:4px 7px;text-align:right;white-space:nowrap}th{background:var(--hl)}td.l,th.l{text-align:left;white-space:normal}
+.tw{overflow-x:auto}
+tr.sum td{font-weight:700;background:var(--hl)}tr.sal td{font-style:italic;color:var(--ac);font-weight:700}tr.tot td{font-weight:700;border-top:3px double var(--tx)}
+tr.new td{background:var(--warm)}tr.good td{background:var(--okbg)}
+.rs{width:auto;min-width:290px}.rs td{border:0;border-bottom:1px solid var(--line)}.rs td.sg{width:1.6em;text-align:center;font-weight:700;color:var(--ac)}.rs tr.sum td{border-top:2px solid var(--tx)}
+button{background:var(--ac);color:var(--card);border:0;border-radius:9px;padding:8px 15px;font-size:.95rem;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.6;cursor:default}
+input.num{padding:7px 9px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--tx);font-size:1rem;width:140px}
+.fb{display:block;margin:6px 0 2px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border-top:0}.item .q{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opts button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;margin:0}
+.opts button.right,.mcopt.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.opts button.wrong,.mcopt.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.gv button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}.gv button.on{background:var(--hl);border:2px solid var(--ac);font-weight:700}
+.why{display:none;margin-top:4px;font-size:.93rem;color:var(--mut)}.why.show{display:block}
+.mcopt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--mut);border-radius:9px;padding:9px 12px;margin:6px 0;font-weight:500}
+.pts{font-weight:700;color:var(--ac)}
+.rk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;text-align:center;font-size:.82rem}
+.rk div{padding:8px 3px;border-radius:8px;cursor:pointer;border:2px solid transparent;font-weight:600;hyphens:auto;overflow-wrap:anywhere}
+.rk .h{grid-column:span 2;color:#fff}.rk .h1{background:var(--g1)}.rk .h2{background:var(--g2)}.rk .h3{background:var(--g4)}
+.rk .c{background:var(--hl)}.rk .e{grid-column:span 2;background:var(--card);border:1px dashed var(--mut);font-weight:500}.rk .sel{border-color:var(--tx)}
+.hotinfo{background:var(--hl);border-radius:10px;padding:10px 14px;min-height:3.2em;font-size:.95rem}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0;background:var(--hl);font-size:.82rem;font-weight:700;color:#fff}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;white-space:nowrap;overflow:hidden}
+.bar .c1{background:var(--g4)}.bar .c2{background:var(--g2)}.bar .c0{background:var(--g1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.fc{min-height:92px;background:var(--hl);border:1px solid var(--ac);border-radius:12px;padding:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--ac);user-select:none}
+.fc.back{background:var(--card);color:var(--tx);font-weight:400;font-size:.88rem;text-align:left}
+.kc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.kc span{flex:1 1 60%}
+.kc button{margin:0;padding:5px 10px;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500}.kc button.on{border-width:3px;font-weight:700}
+.prog{height:10px;background:var(--hl);border-radius:5px;overflow:hidden;margin:6px 0}.prog>div{height:100%;background:var(--ok);width:0;transition:width .4s}
+.note{font-size:1.5rem;font-weight:800;color:var(--ac);margin:.3em 0}
+.small{font-size:.86rem;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.place{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.place .t{flex:1 1 55%}
+.place button{margin:0;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}
+.place.done{opacity:.75}.place button.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.place button.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.tt{border-bottom:2px dotted var(--ac2);cursor:help;position:relative}
+.tt:hover:after,.tt.show:after{content:attr(data-tip);position:absolute;left:0;top:1.6em;z-index:60;width:max-content;max-width:min(280px,78vw);background:#222;color:#fff;padding:7px 10px;border-radius:8px;font-size:.85rem;font-weight:400;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:normal;text-align:left;font-style:normal}
+#wt td:first-child,#wt th:first-child,#kr_t td:first-child,#kr_t th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:128px;max-width:150px;box-shadow:2px 0 3px rgba(0,0,0,.08)}#wt tr.sum td:first-child,#kr_t tr.sum td:first-child{background:var(--hl)}#wt tr.new td:first-child{background:var(--warm)}
+footer{font-size:.82rem;color:var(--mut);text-align:center;margin-top:24px}
+@media(max-width:520px){.rk{font-size:.72rem}table{font-size:.8rem}th,td{padding:3px 4px}}
+@media print{.tabs,.subtabs,button{display:none!important}.panel,.sp{display:block!important}section{box-shadow:none;break-inside:avoid}}
 </style>
 <style>
-.confirm{margin-top:12px;border:2px solid var(--part);background:var(--part-bg);border-radius:6px;padding:10px 12px}
-.confirm p{margin:0;font-weight:600}
-/* Tabellen-Aufgaben */
-.gwrap{overflow-x:auto;margin-block:6px}
-table.gtab{min-width:520px}
-table.gtab td,table.gtab th{padding:5px 7px;vertical-align:middle}
-table.gtab td.n{white-space:nowrap}
-table.gtab input[type=text]{width:100%;min-width:86px}
-table.gtab select{width:100%;min-width:110px}
-table.gtab tr.sumrow td{border-top:2px solid var(--ink);font-weight:600}
-table.gtab td.right-c{background:var(--ok-bg)}
-.solt{min-width:420px}
-/* Widgets */
-.wtab{min-width:560px}
-.wtab input[type=text]{width:100%;min-width:76px}
-.wtab td.out{font-weight:600;text-align:right;white-space:nowrap}
-.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
-.kpi>div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
-.kpi small{display:block;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
-.kpi b{font-size:1.15rem;font-variant-numeric:tabular-nums}
-.kpi span{display:block;font-size:.8rem;color:var(--muted)}
-.chart{width:100%;max-width:560px;height:auto;display:block;margin-top:8px}
-.chart text{fill:var(--muted);font-size:15px;font-family:var(--sans)}
-.devbar{height:12px;border-radius:3px;display:inline-block;vertical-align:middle}
-.pos{color:var(--ok)}.neg{color:var(--bad)}
-/* Test */
-.startbox{display:grid;gap:14px;max-width:560px}
-.startbox .field input{width:100%}
-.grp{display:flex;gap:10px;flex-wrap:wrap}
-.grp button{flex:1 1 140px;border:2px solid var(--line-2);background:var(--paper-2);border-radius:8px;padding:12px;cursor:pointer;font-family:var(--serif);font-size:1.1rem;font-weight:700}
-.grp button[aria-pressed="true"]{border-color:var(--head);background:var(--head);color:var(--head-ink)}
-.who{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.92rem;color:var(--muted);margin-top:10px}
-.who b{color:var(--ink)}
-.aufg{margin-block:34px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--head);padding-bottom:4px}
-.aufg h2{margin:0;font-size:1.4rem}
-.aufg span{color:var(--muted);font-size:.9rem}
-.submitbox{margin-top:30px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:10px;padding:16px}
-.submitbox p{margin:0 0 10px}
-.warn{color:var(--part);font-weight:600}
-.task.unans{border-style:dashed}
-#e-tbl{min-width:0}
-table.gtab td:first-child,table.gtab th:first-child{position:sticky;left:0;z-index:1;background:var(--paper-2);box-shadow:1px 0 0 var(--line)}
-table.gtab th:first-child{background:var(--paper-3)}
-@media (max-width:640px){table.gtab td:first-child{max-width:132px;white-space:normal;font-size:.86rem}}
+.fm{background:var(--hl);border-radius:10px;padding:8px 13px;margin:9px 0;overflow-x:auto;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.3}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 5px 1px}.fr>span:last-child{padding:1px 5px 0}
+input.cell{width:92px;padding:4px 6px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--tx);font-size:.9rem;text-align:right}
+input.cell.ok{border:2px solid var(--ok);background:var(--okbg)}input.cell.bad{border:2px solid var(--bad);background:var(--badbg)}
+td.giv{color:var(--mut)}
+#vg td:first-child,#vg th:first-child,#bt td:first-child,#bt th:first-child,#vt td:first-child,#vt th:first-child,#at td:first-child,#at th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:118px;box-shadow:2px 0 3px rgba(0,0,0,.08)}
+#vg tr.sum td:first-child,#bt tr.sum td:first-child,#vt tr.sum td:first-child,#at tr.sum td:first-child{background:var(--hl)}#bt tr.new td:first-child{background:var(--warm)}
 </style>
-
 </head>
 <body>
-<header class="masthead"><div class="wrap">
-<div class="eyebrow">Selbstlernseite · Lernfeld 11 · Kosten- und Leistungsrechnung</div><h1>BAB im Handel</h1><p>Handlungskosten auf Warengruppen verteilen, Wareneinsatz und Handlungskostenzuschlag berechnen und in der Kalkulation anwenden.</p></div></header>
-<nav class="navbar" aria-label="Kapitel"><div class="wrap">
-<div class="tabs" role="tablist"><button class="tab" role="tab" data-tab="start" aria-selected="true">Start</button><button class="tab" role="tab" data-tab="k1">1 · Handlungskosten <span class="badge" data-badge="k1"></span></button><button class="tab" role="tab" data-tab="k2">2 · BAB aufstellen <span class="badge" data-badge="k2"></span></button><button class="tab" role="tab" data-tab="k3">3 · Zuschlagssätze <span class="badge" data-badge="k3"></span></button><button class="tab" role="tab" data-tab="k4">4 · Anwendung <span class="badge" data-badge="k4"></span></button><button class="tab" role="tab" data-tab="k5">5 · Komplexaufgabe <span class="badge" data-badge="k5"></span></button><button class="tab" role="tab" data-tab="ergebnis">Ergebnis</button></div>
-<div class="progress"><span>Fortschritt</span><div class="bar"><i id="barFill"></i></div><b id="barTxt">0 / 0 P</b></div>
-</div></nav>
-<main class="wrap">
-<section class="panel" id="p-start"><h2>Handlungssituation</h2>
-<div class="situation">
-<p>Die <b>Schuhhandel Meier GmbH</b> führt drei Warengruppen: Damen-, Herren- und Kinderschuhe. Die Auszubildende Lena Hofmann soll für Filialleiter Herrn Brandt herausfinden, welchen Zuschlag sie auf den Bezugspreis rechnen muss, damit die Preise alle Kosten decken.</p>
-<dl class="dialog">
-<dt>Herr Brandt:</dt><dd>„Bisher rechnen wir überall pauschal 27 % Handlungskosten auf den Bezugspreis. Ich habe den Verdacht, dass die Kinderschuhe damit viel zu billig sind.“</dd>
-<dt>Lena:</dt><dd>„Woher soll ich wissen, welche Kosten zu den Kinderschuhen gehören? Die Miete und die Gehälter zahlen wir doch für den ganzen Laden.“</dd>
-<dt>Herr Brandt:</dt><dd>„Genau dafür gibt es den Betriebsabrechnungsbogen. Wir verteilen jede Kostenart mit einem passenden Schlüssel auf die Warengruppen. Dann sehen wir, wie viel Handlungskosten jede Warengruppe im Verhältnis zu ihrem Wareneinsatz verursacht.“</dd>
-</dl></div>
-<h3>Das lernst du auf dieser Seite</h3>
-<div class="goals">
-<button class="goal" data-go="k1"><b>1 · Handlungskosten</b><span>Was zählt dazu, was ist eine Kostenstelle, welcher Schlüssel passt?</span></button>
-<button class="goal" data-go="k2"><b>2 · BAB aufstellen</b><span>Kosten mit Schlüsseln auf die Warengruppen verteilen</span></button>
-<button class="goal" data-go="k3"><b>3 · Zuschlagssätze</b><span>Wareneinsatz und Handlungskostenzuschlag berechnen</span></button>
-<button class="goal" data-go="k4"><b>4 · Anwendung</b><span>Selbstkostenpreis kalkulieren, Abteilungsergebnis deuten</span></button>
-<button class="goal" data-go="k5"><b>5 · Komplexaufgabe</b><span>Ein Quartal komplett vom BAB bis zum Abteilungsergebnis</span></button>
+<main>
+<div class="hero">
+<p class="meta">Einzelhandel · 3. Ausbildungsjahr · Lernfeld 11 · Kosten- und Leistungsrechnung</p>
+<h1>Der Betriebsabrechnungsbogen (BAB)</h1>
+<p>Welche Abteilung verursacht welche Kosten – und mit welchem Zuschlag muss sie kalkulieren?</p>
+<details><summary>Das kannst du am Ende (ca. 70–85 Minuten)</summary><ul>
+<li>Einzelkosten und Gemeinkosten unterscheiden</li>
+<li>Gemeinkosten mit Verteilungsschlüsseln auf Abteilungen verteilen</li>
+<li>einen BAB aufstellen und den Handlungskostenzuschlagssatz berechnen</li>
+<li>mit dem Zuschlag kalkulieren und das Ergebnis einer Abteilung beurteilen</li></ul></details>
 </div>
-<h3>So arbeitest du</h3>
-<ul>
-<li>Lies in jedem Kapitel zuerst die Erklärung und probiere den <b>BAB-Rechner</b> in Kapitel 3 aus.</li>
-<li>Nach <b>Prüfen</b> fragt die Seite noch einmal nach. Erst mit <b>Ja, prüfen</b> bekommst du die Rückmeldung, danach ist die Aufgabe gesperrt. Mit <b>Abbrechen</b> kannst du weiter ändern.</li>
-<li>Beträge kannst du so eingeben: <span class="num">4800</span>, <span class="num">4.800</span> oder <span class="num">4.800,00</span>. Prozentsätze mit zwei Nachkommastellen, z. B. <span class="num">25,40</span>.</li>
-<li>Folgefehler werden berücksichtigt: Rechnest du mit deinem eigenen falschen Zwischenergebnis richtig weiter, bekommst du die Punkte.</li>
-<li>Bei Tabellen gibt es Teilpunkte für jedes richtige Feld.</li>
-</ul></section>
 
-<section class="panel" id="p-k1" hidden>
-<h2>1 · Handlungskosten und Kostenstellen</h2>
-<p>Ein Einzelhändler kauft Ware ein und verkauft sie mit Aufschlag weiter. Der Aufschlag muss zwei Dinge abdecken: die <b>Handlungskosten</b> und den <b>Gewinn</b>.</p>
-<div class="grid2">
-<div class="card"><h4>Handlungskosten</h4><p>Alle Kosten, die im Handelsbetrieb für Einkauf, Lagerung, Verkauf und Verwaltung entstehen: Personal, Miete, Energie, Werbung, Abschreibungen, Versicherungen, Kommunikation …</p></div>
-<div class="card"><h4>Nicht dazu gehört</h4><p>Der <b>Bezugspreis</b> der Ware. Er ist die Grundlage, auf die der Zuschlag gerechnet wird. Für die verkaufte Ware einer Periode heißt er <b>Wareneinsatz</b>.</p></div>
+<nav class="tabs">
+<button id="t_lernen" class="on" onclick="tab('lernen')">🧭 Lernen</button>
+<button id="t_buch" onclick="tab('buch')">📚 Schulbuch</button>
+<button id="t_ueben" onclick="tab('ueben')">✏️ Üben</button>
+<button id="t_begriffe" onclick="tab('begriffe')">🔤 Begriffe</button>
+<button id="t_ergebnis" onclick="tab('ergebnis')">🏁 Ergebnis</button>
+</nav>
+
+<!-- ===================== LERNEN ===================== -->
+<div class="panel on" id="p_lernen">
+<div class="subtabs" data-group="l">
+<button class="on" data-sp="l0">Einstieg</button><button data-sp="l1">1 Kosten verteilen</button><button data-sp="l2">2 Der BAB</button><button data-sp="l3">3 Der Zuschlagssatz</button><button data-sp="l4">4 Ergebnis der Abteilung</button>
 </div>
-<p>Die meisten Handlungskosten sind <b>Gemeinkosten</b>: Die Miete zahlt Meier für den ganzen Laden, nicht für ein bestimmtes Paar Schuhe. Um trotzdem zu wissen, welche Warengruppe welche Kosten verursacht, bildet man <b>Kostenstellen</b>. Im Einzelhandel sind das meist die Warengruppen oder Abteilungen.</p>
-<h3>Verteilungsschlüssel</h3>
-<p>Für jede Kostenart wählt man einen Schlüssel, der möglichst gut abbildet, wer die Kosten verursacht.</p>
-<div class="tbl-wrap"><table>
-<tr><th>Kostenart</th><th>typischer Schlüssel</th></tr>
-<tr><td>Personalkosten</td><td>Gehaltsliste, Anzahl der Mitarbeiter je Abteilung</td></tr>
-<tr><td>Miete, Reinigung, Heizung</td><td>Fläche in m² (Heizung auch beheizte Fläche oder Raum in m³)</td></tr>
-<tr><td>Energie</td><td>Zählerstände, Anzahl und Leistung der Geräte, Verhältniszahlen</td></tr>
-<tr><td>Werbung</td><td>Umsatz oder Anteil an der Werbefläche</td></tr>
-<tr><td>Abschreibungen</td><td>Wert der Ladeneinrichtung je Abteilung</td></tr>
-<tr><td>Allgemeine Kosten</td><td>gleichmäßig oder nach Wareneinsatz</td></tr>
+
+<div class="sp on" id="l0"><section>
+<h2>Ein Zuschlag für alles?</h2>
+<p>Sporthaus Lange GmbH, drei Abteilungen: Bekleidung, Schuhe und Ausrüstung. Geschäftsführer Thomas Lange bespricht mit der Controllerin Julia Hartmann die Preise für die neue Saison.</p>
+<div class="talk">
+<p class="a"><b>Herr Lange</b>Wir machen es wie immer: Auf den Bezugspreis kommen 31 % für unsere Handlungskosten, dann der Gewinn. Das hat doch immer gepasst.</p>
+<p class="b"><b>Frau Hartmann</b>Im Durchschnitt passt es. Aber schauen Sie sich die Schuhabteilung an: Jede Kundin will drei Paar anprobieren, wir brauchen dort viel Personal und viel Fläche für die Regale. Bei der Ausrüstung greift man ein Paket Tennisbälle und geht zur Kasse.</p>
+<p class="a"><b>Herr Lange</b>Und was heißt das?</p>
+<p class="b"><b>Frau Hartmann</b>Dass die Schuhe vermutlich mehr Kosten verursachen, als die 31 % abdecken. Und dass wir Bekleidung vielleicht teurer anbieten, als nötig wäre. Außerdem weiß ich nicht, ob die Schuhabteilung überhaupt Gewinn bringt.</p>
+<p class="a"><b>Herr Lange</b>Gehälter, Miete, Strom – das zahlen wir doch für das ganze Haus. Wie wollen Sie das auf die Abteilungen aufteilen?</p>
+<p class="b"><b>Frau Hartmann</b>Mit einem Betriebsabrechnungsbogen.</p>
+</div>
+<div class="merke"><b>Leitfrage</b>Wie viele Handlungskosten verursacht jede Abteilung des Sporthauses Lange – und mit welchem Zuschlag muss sie ihre Waren kalkulieren?</div>
+<div class="denk"><b>Schätze zuerst</b>Welche Abteilung braucht den höchsten Zuschlag?
+<div class="opts" id="guess"><button>Bekleidung</button><button>Schuhe</button><button>Ausrüstung</button></div>
+<div class="why" id="guess_fb"></div></div>
+<div class="row"><button onclick="sp('l','l1')">Weiter: 1 Kosten verteilen →</button></div>
+</section></div>
+
+<div class="sp" id="l1"><section>
+<h2>Einzelkosten und Gemeinkosten</h2>
+<p>Manche Kosten lassen sich ganz leicht zuordnen: Die Laufschuhe, die das Sporthaus einkauft, gehören eindeutig zur Schuhabteilung. Das sind <b>Einzelkosten</b> – im Handel vor allem der Wareneinsatz.</p>
+<p>Die Miete für das ganze Gebäude oder der Strom für alle Etagen gehören dagegen allen Abteilungen gemeinsam. Das sind <b>Gemeinkosten</b>. Im Handel heißen sie <b>Handlungskosten</b>.</p>
+<div class="bsp"><b>Bild dazu</b>Stell dir eine WG mit drei Leuten vor. Das eigene Essen kauft jeder selbst – das sind Einzelkosten. Die Miete und den Strom zahlen alle gemeinsam. Gerecht wird es erst, wenn man überlegt, wer wie viel nutzt: Wer das größte Zimmer hat, zahlt mehr Miete. Genau so verteilt der BAB die Handlungskosten.</div>
+<h3>Der Verteilungsschlüssel</h3>
+<p>Für jede Kostenart suchst du eine Größe, die möglichst gut zeigt, wer die Kosten verursacht (<b>Verursachungsprinzip</b>):</p>
+<div class="tw"><table>
+<tr><th class="l">Kostenart</th><th class="l">passender Schlüssel</th></tr>
+<tr><td class="l">Gehälter</td><td class="l">direkt nach den Gehaltslisten der Abteilungen</td></tr>
+<tr><td class="l">Miete, Heizung</td><td class="l">Fläche in m²</td></tr>
+<tr><td class="l">Strom</td><td class="l">Verbrauch laut Zähler (kWh) oder Verhältnis</td></tr>
+<tr><td class="l">Abschreibungen</td><td class="l">Wert der Einrichtung in der Abteilung</td></tr>
+<tr><td class="l">Werbung</td><td class="l">direkt nach Belegen oder Verhältnis</td></tr>
+<tr><td class="l">kleine Posten ohne erkennbare Ursache</td><td class="l">gleichmäßig, z. B. 1 : 1 : 1</td></tr>
 </table></div>
-<div class="grid2">
-<div class="card"><h4>Einzelkosten</h4><p>Lassen sich einer Warengruppe direkt zurechnen: Aufwendungen für Waren, Provision für einen bestimmten Auftrag, Zustellkosten für eine Kundenlieferung.</p></div>
-<div class="card"><h4>Gemeinkosten</h4><p>Entstehen für mehrere Warengruppen gemeinsam: Miete, Gehälter, Steuern, Abschreibungen. Sie werden im BAB verteilt.</p></div>
-</div>
-<div class="merke"><ul><li>Handlungskosten = alle Kosten des Handelsbetriebs <b>außer</b> dem Bezugspreis (Einstandspreis) der Ware.</li><li>Kostenstellen im Einzelhandel = Warengruppen bzw. Abteilungen.</li><li>Der Verteilungsschlüssel soll die Kosten <b>verursachungsgerecht</b> zuordnen.</li></ul></div>
-<div class="tasks-h"><h3>Aufgaben zu Kapitel 1</h3><span data-secpts="k1"></span></div><div data-task="a1"></div><div data-task="a2"></div><div data-task="a3"></div><div data-task="a4"></div><div data-task="a5"></div><div data-task="a6"></div>
-</section>
+<h3>So rechnest du mit einem Schlüssel</h3>
+<p>Die Miete von 72.000 € wird nach Fläche verteilt: Bekleidung 500 m², Schuhe 300 m², Ausrüstung 400 m².</p>
+<table class="rs"><tr><td></td><td class="l">Fläche gesamt</td><td>1.200 m²</td></tr><tr><td></td><td class="l">72.000 € : 1.200 m² = 1 m² kostet</td><td>60 €</td></tr><tr><td></td><td class="l">Bekleidung 500 × 60 €</td><td>30.000 €</td></tr><tr><td></td><td class="l">Schuhe 300 × 60 €</td><td>18.000 €</td></tr><tr><td></td><td class="l">Ausrüstung 400 × 60 €</td><td>24.000 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Probe</td><td>72.000 €</td></tr></table>
+<div class="merke"><b>Merke</b>Erst alle Teile zusammenzählen, dann den Wert für <b>einen</b> Teil ausrechnen, dann mit den Teilen jeder Abteilung malnehmen. Die Probe: Die Anteile ergeben wieder den Gesamtbetrag.</div>
+<h3>Probier es aus: Einzel- oder Gemeinkosten?</h3>
+<p class="small">Je Posten 1 Punkt, wenn der erste Versuch stimmt.</p>
+<div id="ex_eg"></div>
+<div class="row"><button class="sec" onclick="sp('l','l0')">← Einstieg</button><button onclick="sp('l','l2')">Weiter: 2 Der BAB →</button></div>
+</section></div>
 
-<section class="panel" id="p-k2" hidden>
-<h2>2 · Den BAB aufstellen</h2>
-<p>Der Betriebsabrechnungsbogen ist eine Tabelle. In den Zeilen stehen die Kostenarten, in den Spalten die Warengruppen. So gehst du vor:</p>
+<div class="sp" id="l2"><section>
+<h2>Der BAB des Sporthauses Lange</h2>
+<p>Im BAB stehen die Kostenarten untereinander, die Abteilungen (Kostenstellen) nebeneinander. Frau Hartmann verteilt die Handlungskosten des letzten Geschäftsjahres Zeile für Zeile. Drücke auf <b>Nächster Schritt</b>.</p>
+<div class="row"><button id="bt_next">Nächster Schritt</button><button class="sec" id="bt_all">Alles auf einmal</button><button class="sec" id="bt_reset">Von vorn</button></div>
+<div class="hotinfo" id="btinfo">Noch ist der BAB leer.</div>
+<p class="small">Am Handy kannst du die Tabelle seitlich wischen.</p>
+<div class="tw"><table id="bt"></table></div>
+<div class="merke"><b>Merke</b>Die Summe aller Abteilungen muss genau so groß sein wie die Summe der Kostenarten (hier 396.000 €). So prüfst du, ob beim Verteilen nichts verloren ging.</div>
+<div class="row"><button class="sec" onclick="sp('l','l1')">← 1 Kosten verteilen</button><button onclick="sp('l','l3')">Weiter: 3 Der Zuschlagssatz →</button></div>
+</section></div>
+
+<div class="sp" id="l3"><section>
+<h2>Der Handlungskostenzuschlagssatz</h2>
+<p>Jetzt weiß Frau Hartmann, wie viele Handlungskosten jede Abteilung verursacht. Damit diese Kosten über die Verkaufspreise wieder hereinkommen, rechnet sie aus, wie viel Prozent vom Wareneinsatz sie ausmachen.</p>
+<div class="fm"><b>Handlungskostenzuschlagssatz</b> = <span class="fr"><span>Handlungskosten × 100</span><span>Wareneinsatz</span></span></div>
+<div class="tw"><table id="at">
+<tr><th class="l"></th><th>Bekleidung</th><th>Schuhe</th><th>Ausrüstung</th></tr>
+<tr><td class="l">Handlungskosten</td><td>161.500 €</td><td>124.000 €</td><td>110.500 €</td></tr>
+<tr><td class="l">Wareneinsatz</td><td>646.000 €</td><td>310.000 €</td><td>325.000 €</td></tr>
+<tr class="sum"><td class="l">Zuschlagssatz</td><td>25 %</td><td>40 %</td><td>34 %</td></tr></table></div>
+<p>Beispiel Schuhe: 124.000 × 100 / 310.000 = 40 %. Auf jeden Euro Wareneinsatz kommen in der Schuhabteilung 40 Cent Handlungskosten.</p>
+<div class="denk"><b>Zurück zur Leitfrage</b>Die Schuhabteilung braucht 40 %, Ausrüstung 34 %, Bekleidung nur 25 %. Der alte Einheitszuschlag von 31 % war für Schuhe und Ausrüstung zu niedrig und für Bekleidung zu hoch.<div id="guess_back" class="small"></div></div>
+<h3>Mit dem Zuschlag kalkulieren</h3>
+<p>Ein Laufschuh hat einen Bezugspreis von 80 €. Das Sporthaus rechnet mit 10 % Gewinn.</p>
+<div class="row" style="align-items:flex-start;gap:18px">
+<div><b>richtig: 40 %</b>
+<table class="rs"><tr><td></td><td class="l">Bezugspreis</td><td>80,00 €</td></tr><tr><td class="sg">+</td><td class="l">40 % Handlungskosten</td><td>32,00 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Selbstkosten</td><td>112,00 €</td></tr><tr><td class="sg">+</td><td class="l">10 % Gewinn</td><td>11,20 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Nettoverkaufspreis</td><td>123,20 €</td></tr><tr><td class="sg">+</td><td class="l">19 % Umsatzsteuer</td><td>23,41 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Bruttoverkaufspreis</td><td>146,61 €</td></tr></table></div>
+<div><b>bisher: 31 %</b>
+<table class="rs"><tr><td></td><td class="l">Bezugspreis</td><td>80,00 €</td></tr><tr><td class="sg">+</td><td class="l">31 % Handlungskosten</td><td>24,80 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Selbstkosten</td><td>104,80 €</td></tr></table>
+<p class="small">Je Paar fehlen 7,20 € Handlungskosten. Bei 4.000 verkauften Paaren sind das 28.800 €, die der Gewinn auffangen muss.</p></div></div>
+<div class="row"><button class="sec" onclick="sp('l','l2')">← 2 Der BAB</button><button onclick="sp('l','l4')">Weiter: 4 Ergebnis der Abteilung →</button></div>
+</section></div>
+
+<div class="sp" id="l4"><section>
+<h2>Lohnt sich jede Abteilung?</h2>
+<p>Mit dem BAB kann Frau Hartmann auch das Ergebnis jeder Abteilung berechnen. Sie stellt den Umsatzerlösen die Selbstkosten gegenüber – gerechnet von oben nach unten:</p>
+<div class="tw"><table id="vt">
+<tr><th class="l"></th><th>Bekleidung</th><th>Schuhe</th><th>Ausrüstung</th></tr>
+<tr><td class="l">Wareneinsatz</td><td>646.000 €</td><td>310.000 €</td><td>325.000 €</td></tr>
+<tr><td class="l">+ Handlungskosten</td><td>161.500 €</td><td>124.000 €</td><td>110.500 €</td></tr>
+<tr class="sum"><td class="l">= Selbstkosten</td><td>807.500 €</td><td>434.000 €</td><td>435.500 €</td></tr>
+<tr><td class="l">Umsatzerlöse (netto)</td><td>870.000 €</td><td>420.000 €</td><td>450.000 €</td></tr>
+<tr><td class="l">− Selbstkosten</td><td>807.500 €</td><td>434.000 €</td><td>435.500 €</td></tr>
+<tr class="sum"><td class="l">= Gewinn / Verlust</td><td>62.500 €</td><td class="bad">−14.000 €</td><td>14.500 €</td></tr>
+<tr><td class="l">Gewinn-/Verlustsatz</td><td>7,74 %</td><td class="bad">−3,23 %</td><td>3,33 %</td></tr></table></div>
+<div class="fm"><b>Gewinn-/Verlustsatz</b> = <span class="fr"><span>Gewinn oder Verlust × 100</span><span>Selbstkosten</span></span></div>
+<div class="merke"><b>Merke</b>Der Gewinnsatz zeigt, wie viel Euro Gewinn auf 100 € Selbstkosten kommen. Bekleidung: 62.500 × 100 / 807.500 = 7,74 %.</div>
+<h3>Was nun mit den Schuhen?</h3>
+<p>Die Schuhabteilung macht 14.000 € Verlust. Herr Lange denkt kurz ans Schließen. Frau Hartmann bremst:</p>
+<div class="bsp"><b>Vorsicht</b>Ein großer Teil der Handlungskosten der Schuhabteilung fällt auch ohne sie an: Die Miete für das Haus bleibt gleich, die Werbung für das Sporthaus läuft weiter. Diese Kosten müssten dann Bekleidung und Ausrüstung tragen. Sinnvoller ist es zuerst, die Schuhe mit dem richtigen Zuschlag von 40 % neu zu kalkulieren und die Kosten der Abteilung zu prüfen. (Wie man genau entscheidet, lernst du bei der Deckungsbeitragsrechnung.)</div>
+<div class="row"><button class="sec" onclick="sp('l','l3')">← 3 Der Zuschlagssatz</button><button onclick="tab('buch')">Weiter: Schulbuch →</button></div>
+</section></div>
+</div>
+
+<!-- ===================== SCHULBUCH ===================== -->
+<div class="panel" id="p_buch">
+<div class="subtabs" data-group="b"><button class="on" data-sp="b1">Das Wichtigste</button><button data-sp="b2">Aufgaben im Buch</button></div>
+<div class="sp on" id="b1"><section>
+<h2>Das Wichtigste auf einen Blick</h2>
+<h3>Vorgehen beim BAB</h3>
 <ol>
-<li><b>Schlüssel addieren:</b> z. B. 5 : 3 : 2 ergibt 10 Anteile.</li>
-<li><b>Wert eines Anteils:</b> Betrag ÷ Summe der Anteile, z. B. 180.000 € ÷ 10 = 18.000 €.</li>
-<li><b>Anteile verteilen:</b> Damen 5 × 18.000 € = 90.000 €, Herren 3 × 18.000 € = 54.000 €, Kinder 2 × 18.000 € = 36.000 €.</li>
-<li><b>Spalten addieren:</b> Summe der Handlungskosten je Warengruppe.</li>
+<li>Kostenarten untereinander, Abteilungen (Kostenstellen) nebeneinander eintragen.</li>
+<li>Jede Kostenart mit ihrem Schlüssel verteilen: Teile zählen, Wert für einen Teil ausrechnen, mit den Teilen jeder Abteilung malnehmen.</li>
+<li>Jede Abteilung addieren und prüfen: Summe der Abteilungen = Summe der Kostenarten.</li>
+<li>Handlungskostenzuschlagssatz je Abteilung berechnen.</li>
+<li>Bei Bedarf: Selbstkosten, Gewinn oder Verlust und Gewinnsatz je Abteilung berechnen.</li>
 </ol>
-<p>Prozent-Schlüssel (50 % : 25 % : 25 %) rechnest du direkt. Bei Flächen oder Umsätzen gilt dasselbe wie bei Verhältniszahlen: Flächen 250 : 150 : 100 m² sind 500 m² zusammen.</p>
-<div class="bsp"><span class="lbl">Beispiel: BAB der Schuhhandel Meier GmbH (Geschäftsjahr)</span>
-<div class="tbl-wrap"><table><tr><th>Kostenart</th><th class="n">Gesamt €</th><th>Schlüssel</th><th class="n">Damen</th><th class="n">Herren</th><th class="n">Kinder</th></tr><tr><td>Personalkosten</td><td class="n">180.000,00</td><td>Mitarbeiter 5 : 3 : 2</td><td class="n">90.000,00</td><td class="n">54.000,00</td><td class="n">36.000,00</td></tr><tr><td>Miete</td><td class="n">60.000,00</td><td>Fläche 250 : 150 : 100 m²</td><td class="n">30.000,00</td><td class="n">18.000,00</td><td class="n">12.000,00</td></tr><tr><td>Energie</td><td class="n">12.000,00</td><td>2 : 1 : 1</td><td class="n">6.000,00</td><td class="n">3.000,00</td><td class="n">3.000,00</td></tr><tr><td>Werbung</td><td class="n">24.000,00</td><td>50 % : 25 % : 25 %</td><td class="n">12.000,00</td><td class="n">6.000,00</td><td class="n">6.000,00</td></tr><tr><td>Abschreibungen</td><td class="n">20.000,00</td><td>2 : 1 : 1</td><td class="n">10.000,00</td><td class="n">5.000,00</td><td class="n">5.000,00</td></tr><tr><td>Sonstige Kosten</td><td class="n">15.000,00</td><td>1 : 1 : 1</td><td class="n">5.000,00</td><td class="n">5.000,00</td><td class="n">5.000,00</td></tr><tr class="sum"><td>Summe Handlungskosten</td><td class="n">311.000,00</td><td></td><td class="n">153.000,00</td><td class="n">91.000,00</td><td class="n">67.000,00</td></tr><tr><td>Wareneinsatz</td><td></td><td></td><td class="n">510.000,00</td><td class="n">364.000,00</td><td class="n">335.000,00</td></tr><tr class="sum"><td>Handlungskostenzuschlagssatz</td><td></td><td></td><td class="n">30,00 %</td><td class="n">25,00 %</td><td class="n">20,00 %</td></tr></table></div>
-<p>Der Zuschlag wird in Kapitel 3 erklärt.</p></div>
-<div class="merke"><ul><li>Probe: Die Summe aller verteilten Beträge muss den Gesamtkosten entsprechen.</li><li>Kosten einer allgemeinen Kostenstelle (z. B. Verwaltung) werden zuerst gesammelt und dann auf die Warengruppen umgelegt.</li></ul></div>
-<div class="tasks-h"><h3>Aufgaben zu Kapitel 2</h3><span data-secpts="k2"></span></div><div data-task="b1"></div><div data-task="b2"></div><div data-task="b3"></div><div data-task="b4"></div><div data-task="b5"></div>
-</section>
-
-<section class="panel" id="p-k3" hidden>
-<h2>3 · Wareneinsatz und Handlungskostenzuschlag</h2>
-<p>Die Handlungskosten einer Warengruppe werden ins Verhältnis zu ihrem <b>Wareneinsatz</b> gesetzt. Der Wareneinsatz ist der Wert der verkauften Ware zu Bezugspreisen.</p>
-<div class="formula">Wareneinsatz = Anfangsbestand + Wareneinkäufe − Schlussbestand<br>Handlungskostenzuschlagssatz (HKZ) = Handlungskosten × 100 ÷ Wareneinsatz</div>
-<p>Im Schulbuch heißt er <b>Handlungskostenzuschlagssatz</b>, in manchen Kalkulationen auch „Zuschlag für allgemeine Handlungskosten“. Gemeint ist immer dasselbe.</p>
-<p>Ein HKZ von 30 % bedeutet: Auf je 100 € Wareneinsatz entfallen 30 € Handlungskosten. Dieser Zuschlag wird in der Kalkulation auf den Bezugspreis jedes Artikels gerechnet.</p>
-<div class="widget" id="w-bab">
-<div class="wt">BAB-Rechner</div>
-<div class="ws">Ändere Beträge, Schlüssel oder Wareneinsatz. Schlüssel schreibst du so: <span class="num">5:3:2</span> oder <span class="num">50:25:25</span>. Voreingestellt ist das Beispiel aus Kapitel 2.</div>
-<div class="tbl-wrap"><table class="wtab" id="babsim"></table></div>
-<p id="babmsg" style="margin-top:8px"></p>
+<h3>Formeln</h3>
+<div class="fm">Handlungskostenzuschlagssatz = <span class="fr"><span>Handlungskosten × 100</span><span>Wareneinsatz</span></span></div>
+<div class="fm">Gewinn-/Verlustsatz = <span class="fr"><span>Gewinn oder Verlust × 100</span><span>Selbstkosten</span></span></div>
+<h3>Kalkulation mit dem Zuschlag</h3>
+<table class="rs"><tr><td></td><td class="l">Bezugspreis</td><td></td></tr><tr><td class="sg">+</td><td class="l">Handlungskosten (Zuschlagssatz der Abteilung)</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Selbstkosten</td><td></td></tr><tr><td class="sg">+</td><td class="l">Gewinn</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Nettoverkaufspreis</td><td></td></tr><tr><td class="sg">+</td><td class="l">Umsatzsteuer</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Bruttoverkaufspreis</td><td></td></tr></table>
+</section></div>
+<div class="sp" id="b2"><section>
+<h2>Aufgaben im Schulbuch</h2>
+<p><b>Blickfeld Einzelhandel 3</b> (Merkur), Lernfeld 11, <b>Übungsaufgaben 30 bis 32</b>. Rechne zuerst im Heft und prüfe dann hier. Prozentsätze auf zwei Stellen runden, Beträge ohne €-Zeichen.</p>
+<div id="ex_buch"></div>
+<p class="small">Für diese Kontrolle gibt es keine Punkte.</p>
+</section></div>
 </div>
-<div class="merke"><ul><li>Jede Warengruppe bekommt ihren eigenen Zuschlag.</li><li>Den Prozentsatz rundest du auf zwei Nachkommastellen.</li></ul></div>
-<div class="tasks-h"><h3>Aufgaben zu Kapitel 3</h3><span data-secpts="k3"></span></div><div data-task="c1"></div><div data-task="c2"></div><div data-task="c3"></div><div data-task="c4"></div>
-</section>
 
-<section class="panel" id="p-k4" hidden>
-<h2>4 · Den Zuschlag anwenden</h2>
-<p>Mit dem Handlungskostenzuschlag berechnet der Einzelhändler den <b>Selbstkostenpreis</b> eines Artikels. Darauf kommen Gewinnzuschlag und Umsatzsteuer.</p>
-<div class="tbl-wrap"><table class="calc">
-<tr><td>Bezugspreis</td><td class="n">80,00 €</td></tr>
-<tr><td>+ Handlungskosten (30 %)</td><td class="n">24,00 €</td></tr>
-<tr class="eq"><td>= Selbstkostenpreis</td><td class="n">104,00 €</td></tr>
-<tr><td>+ Gewinnzuschlag (10 %)</td><td class="n">10,40 €</td></tr>
-<tr class="eq"><td>= Nettoverkaufspreis</td><td class="n">114,40 €</td></tr>
-<tr><td>+ Umsatzsteuer (19 %)</td><td class="n">21,74 €</td></tr>
-<tr class="eq res"><td>= Bruttoverkaufspreis</td><td class="n">136,14 €</td></tr>
-</table></div>
-<p>Für eine ganze Warengruppe zeigt das <b>Abteilungsergebnis</b>, ob sie ihre Kosten deckt:</p>
-<div class="formula">Selbstkosten der Abteilung = Wareneinsatz + Handlungskosten<br>Abteilungsergebnis (Gewinn/Verlust) = Umsatzerlöse − Selbstkosten<br>Gewinn-/Verlustsatz = Abteilungsergebnis × 100 ÷ Selbstkosten</div>
-<h3>Zeitvergleich und Nachkalkulation</h3>
-<p>Der BAB wird jedes Jahr neu aufgestellt. Beim <b>Zeitvergleich</b> vergleicht man die Kosten einer Abteilung mit dem Vorjahr. Bei der <b>Nachkalkulation</b> prüft man, ob die geplanten Kosten (Soll) mit den tatsächlichen (Ist) übereinstimmen. Weichen sie stark ab, muss der Zuschlagssatz angepasst werden.</p>
-<div class="formula">Abweichung in % = (Berichtsjahr − Vorjahr) × 100 ÷ Vorjahr</div>
-<div class="merke"><ul><li>Ohne den richtigen Zuschlag deckt der Preis die Handlungskosten nicht.</li><li>Ein negatives Abteilungsergebnis ist ein Warnsignal. Ob man die Warengruppe aufgibt, entscheidet man aber erst mit der Deckungsbeitragsrechnung.</li></ul></div>
-<div class="tasks-h"><h3>Aufgaben zu Kapitel 4</h3><span data-secpts="k4"></span></div><div data-task="d1"></div><div data-task="d2"></div><div data-task="d3"></div><div data-task="d4"></div><div data-task="d5"></div><div data-task="d6"></div><div data-task="d7"></div>
-</section>
+<!-- ===================== ÜBEN ===================== -->
+<div class="panel" id="p_ueben">
+<div class="subtabs" data-group="u"><button class="on" data-sp="u1">1 Schlüssel</button><button data-sp="u2">2 BAB ausfüllen</button><button data-sp="u3">3 Zuschlag und Ergebnis</button><button data-sp="u4">4 Richtig oder falsch?</button><button data-sp="u5">5 Beurteilen</button></div>
+<div class="sp on" id="u1"><section>
+<h2>Kosten mit Schlüsseln verteilen</h2>
+<p>Beträge ohne €-Zeichen eingeben, Tausenderpunkte sind erlaubt.</p>
+<div id="ex_key"></div>
+</section></div>
+<div class="sp" id="u2"><section>
+<h2>Den BAB der Haushaltswaren Vogel KG ausfüllen</h2>
+<p>Die Vogel KG hat drei Abteilungen: Küche, Wohnen und Garten. Fülle die leeren Felder aus. Zuschlagssätze auf zwei Stellen runden. Folgefehler werden anerkannt: Rechnest du mit einem eigenen falschen Betrag richtig weiter, zählt der Folgeschritt.</p>
+<p class="small">Je Feld 1 Punkt beim ersten Prüfen.</p>
+<div class="tw"><table id="vg"></table></div>
+<button id="vg_chk">Prüfen</button><span class="fb" id="vg_fb"></span><div class="why" id="vg_why"></div>
+</section></div>
+<div class="sp" id="u3"><section>
+<h2>Zuschlag, Kalkulation und Ergebnis</h2>
+<p>Immer neue Zahlen. Prozentsätze auf zwei Stellen runden, Beträge auf Cent.</p>
+<div id="ex_num"></div>
+</section></div>
+<div class="sp" id="u4"><section>
+<h2>Richtig oder falsch?</h2>
+<p class="small">Je Aussage 1 Punkt beim ersten Versuch. Falsche Antworten kosten keine Punkte.</p>
+<div id="ex_tf"></div>
+</section></div>
+<div class="sp" id="u5"><section>
+<h2>Beurteilen</h2>
+<div id="ex_deut"></div>
+</section></div>
+</div>
 
-<section class="panel" id="p-k5" hidden>
-<h2>5 · Komplexaufgabe: Filiale Neustadt, 1. Quartal</h2>
-<div class="bsp"><span class="lbl">Ausgangsdaten</span>
-<div class="tbl-wrap"><table><tr><th>Kostenart</th><th class="n">Betrag €</th><th>Verteilung Damen : Herren : Kinder</th></tr>
-<tr><td>Gehälter</td><td class="n">45.000,00</td><td>4 : 3 : 2</td></tr><tr><td>Miete</td><td class="n">18.000,00</td><td>200 : 150 : 100 m²</td></tr><tr><td>Werbung</td><td class="n">6.000,00</td><td>50 % : 30 % : 20 %</td></tr><tr><td>Energie</td><td class="n">3.000,00</td><td>1 : 1 : 1</td></tr><tr><td>Abschreibungen</td><td class="n">4.500,00</td><td>2 : 2 : 1</td></tr></table></div>
-<div class="tbl-wrap"><table><tr><th>Warenbewegungen €</th><th class="n">Damen</th><th class="n">Herren</th><th class="n">Kinder</th></tr>
-<tr><td>Anfangsbestand</td><td class="n">50.000,00</td><td class="n">30.000,00</td><td class="n">20.000,00</td></tr>
-<tr><td>Wareneinkäufe</td><td class="n">140.200,00</td><td class="n">78.000,00</td><td class="n">45.500,00</td></tr>
-<tr><td>Schlussbestand lt. Inventur</td><td class="n">55.000,00</td><td class="n">28.000,00</td><td class="n">18.000,00</td></tr></table></div></div>
-<div class="tasks-h"><h3>Aufgaben</h3><span data-secpts="k5"></span></div><div data-task="k1"></div><div data-task="k2"></div><div data-task="k3"></div><div data-task="k4"></div><div data-task="k5"></div><div data-task="k5b"></div><div data-task="k6"></div>
+<!-- ===================== BEGRIFFE ===================== -->
+<div class="panel" id="p_begriffe">
+<div class="subtabs" data-group="g"><button class="on" data-sp="g1">Karteikarten</button><button data-sp="g2">Begriffe-Quiz</button></div>
+<div class="sp on" id="g1"><section><h2>Karteikarten</h2><p class="small">Tippe auf eine Karte, um sie umzudrehen.</p><div id="cards"></div></section></div>
+<div class="sp" id="g2"><section><h2>Begriffe-Quiz</h2><div id="ex_bq"></div></section></div>
+</div>
+
+<!-- ===================== ERGEBNIS ===================== -->
+<div class="panel" id="p_ergebnis">
+<section>
+<h2>Deine Punkte</h2>
+<div class="prog"><div id="gprog"></div></div>
+<div id="ptsbox"></div>
+<div class="note" id="note"></div>
+<p class="small">Note nach dem IHK-Schlüssel: ab 92 % sehr gut, ab 81 % gut, ab 67 % befriedigend, ab 50 % ausreichend, ab 30 % mangelhaft. Punkte gibt es nur für richtige erste Versuche.</p>
 </section>
-<section class="panel" id="p-ergebnis" hidden>
-<h2>Dein Ergebnis</h2>
-<div class="score"><div class="note" id="e-note">–</div><div><div class="big" id="e-pts"></div><div id="e-pct" style="color:var(--muted)"></div><p id="e-msg" style="margin:8px 0 0"></p></div></div>
-<div class="tbl-wrap"><table id="e-tbl"></table></div>
-<p style="font-size:.88rem;color:var(--muted)">Notenschlüssel der IHK: ab 92 % = 1 · ab 81 % = 2 · ab 67 % = 3 · ab 50 % = 4 · ab 30 % = 5 · unter 30 % = 6</p>
-<div id="e-open"></div>
-<div class="actions"><button class="btn ghost" id="resetBtn">Alle Antworten zurücksetzen</button><span id="resetHint" style="font-size:.88rem;color:var(--muted)"></span></div>
+<section>
+<h2>Ich kann …</h2>
+<p class="small">Schätze dich selbst ein.</p>
+<div id="kann"></div>
+<button onclick="window.print()">Seite drucken oder als PDF sichern</button>
 </section>
-<div class="foot">Selbstlernseite · Kosten- und Leistungsrechnung · Kaufleute im Einzelhandel, 3. Lehrjahr · Schuhhandel Meier GmbH (Modellunternehmen)</div>
+</div>
+
+<footer>Grundlage: Blickfeld Einzelhandel 3 (Merkur), Lernfeld 11, Übungsaufgaben 27–32 · eigene Fälle und Zahlen · KLR-Reihe Einzelhandel</footer>
 </main>
+
 <script>
-(function(){
-"use strict";
-/* ===== Gemeinsamer Kern: Hilfsfunktionen und Aufgabentypen ===== */
-const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-function parseDE(s){
-  if(s==null) return NaN;
-  s=String(s).trim().replace(/[\s€%]/g,'').replace(/−/g,'-');
-  if(!s) return NaN;
-  if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
-  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,'');
-  if(!/^-?\d*\.?\d+$/.test(s)) return NaN;
-  return parseFloat(s);
-}
-const fmtN=(n,d=2)=>isFinite(n)?n.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
-const fmt=n=>fmtN(n,2);
-const eur=n=>fmt(n)+' €';
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const fmt=(n,d)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+const eur=n=>fmt(n,Number.isInteger(Math.round(n*100)/100)&&Math.abs(n)>=1000?0:2)+' €';
 const r2=n=>Math.round(n*100)/100;
-const eq=(a,b,tol=0.005)=>isFinite(a)&&isFinite(b)&&Math.abs(a-b)<=tol+1e-9;
-const f1=n=>String(n).replace('.',',');
-function showVal(v,unit,dec){
-  const d=dec==null?2:dec;
-  if(unit==='%') return fmtN(v,d)+' %';
-  if(unit==='€') return fmtN(v,d)+' €';
-  return fmtN(v,d)+(unit?' '+unit:'');
-}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*((b-a)/s+1))}
+function pick(a){return a[ri(0,a.length-1)]}
+function parseDE(s){s=String(s).replace(/\s|€|eur|%/gi,'');if(!s)return NaN;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return parseFloat(s)}
+function tab(n){$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+n));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.id==='t_'+n));window.scrollTo({top:0});if(n==='ergebnis')renderPts()}
+function sp(g,id){const grp=$('.subtabs[data-group="'+g+'"]');$$('button',grp).forEach(b=>b.classList.toggle('on',b.dataset.sp===id));
+  const panel=grp.parentElement;$$('.sp',panel).forEach(d=>d.classList.toggle('on',d.id===id));window.scrollTo({top:0})}
+$$('.subtabs').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>sp(g.dataset.group,b.dataset.sp)));
 
-/* Antworten der Lernenden (nach dem Einlesen) – für Folgefehler */
-const ANS={};
-const num=id=>ANS[id]&&isFinite(ANS[id].v)?ANS[id].v:null;
-const cell=(id,k)=>{const a=ANS[id];if(!a||!a.cells)return null;const v=a.cells[k];return isFinite(v)?v:null;};
-const ffDiv=(a,b,m=1)=>(a==null||b==null||b===0)?null:a/b*m;
-const ffSum=(...xs)=>xs.some(x=>x==null)?null:xs.reduce((s,x)=>s+x,0);
+/* ---------- Punkte ---------- */
+const SC={};
+function reg(id,label,max){SC[id]={label,got:0,max};renderPts()}
+function award(id,n){SC[id].got+=n;renderPts()}
+function note(p){return p>=92?'1 – sehr gut':p>=81?'2 – gut':p>=67?'3 – befriedigend':p>=50?'4 – ausreichend':p>=30?'5 – mangelhaft':'6 – ungenügend'}
+function renderPts(){const el=$('#ptsbox');if(!el)return;let g=0,m=0,h='<table><tr><th class="l">Übung</th><th>Punkte</th></tr>';
+  for(const k in SC){g+=SC[k].got;m+=SC[k].max;h+='<tr><td class="l">'+esc(SC[k].label)+'</td><td>'+SC[k].got+' von '+SC[k].max+'</td></tr>'}
+  const p=m?Math.round(100*g/m):0;h+='<tr class="sum"><td class="l">Gesamt</td><td>'+g+' von '+m+' ('+p+' %)</td></tr></table>';el.innerHTML=h;
+  $('#gprog').style.width=p+'%';$('#note').textContent='Note '+note(p)}
 
-function pfx(id){return 'q'+id.replace(/[^A-Za-z0-9]/g,'_');}
+/* ---------- Bausteine ---------- */
+function mkClassify(id,label,items,opts){
+  const root=document.getElementById(id);reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((it,i)=>'<div class="item" data-i="'+i+'"><div class="q">'+it.t+'</div><div class="opts">'+opts.map((o,j)=>'<button data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="why"></div></div>').join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(it=>{it.first=true;it.ok=false});
+  $$('.item',root).forEach(el=>{const it=items[+el.dataset.i];$$('.opts button',el).forEach(b=>b.onclick=()=>{
+    if(it.ok)return;const w=$('.why',el);
+    if(+b.dataset.j===it.a){b.classList.add('right');it.ok=true;if(it.first)award(id,1);done++;w.innerHTML='✔ '+it.why;w.classList.add('show');$$('.opts button',el).forEach(x=>x.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' erledigt'}
+    else{b.classList.add('wrong');b.disabled=true;it.first=false;w.innerHTML='Noch nicht. '+(it.hint||'Lies die Aussage noch einmal genau.');w.classList.add('show')}})});
+}
+function mkMC(id,label,items){
+  const root=document.getElementById(id);reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((q,i)=>{q._o=shuffle(q.o.map((t,k)=>({t,r:k===0})));return '<div class="item" data-i="'+i+'"><div class="q">'+(i+1)+'. '+q.q+'</div>'+q._o.map((x,k)=>'<button class="mcopt" data-k="'+k+'">'+esc(x.t)+'</button>').join('')+'<div class="why"></div></div>'}).join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(q=>{q.first=true;q.ok=false});
+  $$('.item',root).forEach(el=>{const q=items[+el.dataset.i];$$('.mcopt',el).forEach(b=>b.onclick=()=>{if(q.ok)return;const x=q._o[+b.dataset.k];const w=$('.why',el);
+    if(x.r){b.classList.add('right');q.ok=true;if(q.first)award(id,1);done++;w.innerHTML='✔ '+q.e;w.classList.add('show');$$('.mcopt',el).forEach(y=>y.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' richtig'}
+    else{b.classList.add('wrong');b.disabled=true;q.first=false;w.innerHTML='Noch nicht, versuche es noch einmal.';w.classList.add('show')}})});
+}
+/* t:{t,ans,unit,tol,gv,weg,hint} */
+function numField(t,onOk){
+  const unit=t.unit||'€';const tol=t.tol!=null?t.tol:(unit==='%'?0.011:0.011);
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="q">'+t.t+'</div><div class="row"><input class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(unit==='%'?'Prozentsatz':'Betrag')+'"> <span>'+unit+'</span>'+(t.gv?'<span class="gv"><button data-v="G">Gewinn</button><button data-v="V">Verlust</button></span>':'')+'<button class="chk">Prüfen</button></div><span class="fb"></span><div class="why"></div>';
+  const inp=$('input',d),fb=$('.fb',d),w=$('.why',d);let gv='',first=true,ok=false;
+  $$('.gv button',d).forEach(b=>b.onclick=()=>{gv=b.dataset.v;$$('.gv button',d).forEach(x=>x.classList.toggle('on',x===b))});
+  const show=v=>unit==='%'?fmt(v,2)+' %':fmt(v,Math.abs(v)>=1000&&Number.isInteger(v)?0:2)+' €';
+  const chk=()=>{if(ok)return;const v=parseDE(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Bitte eine Zahl eingeben.';return}
+    if(t.gv&&!gv){fb.className='fb bad';fb.textContent='Tippe noch an: Gewinn oder Verlust?';return}
+    const want=t.gv?(t.ans>=0?'G':'V'):'';const numOk=Math.abs((t.gv?Math.abs(v):v)-(t.gv?Math.abs(t.ans):t.ans))<=tol;
+    if(numOk&&gv===want){ok=true;fb.className='fb ok';fb.textContent='✔ richtig: '+show(Math.abs(t.ans)*(t.gv?1:Math.sign(t.ans)||1))+(t.gv?(t.ans>=0?' Gewinn':' Verlust'):'');inp.disabled=true;$$('button',d).forEach(b=>b.disabled=true);if(t.weg){w.innerHTML=t.weg;w.classList.add('show')}onOk&&onOk(first)}
+    else{first=false;fb.className='fb bad';fb.textContent=numOk?'✘ Der Betrag stimmt, aber ist es Gewinn oder Verlust?':'✘ Noch nicht. '+(t.hint||'Prüfe deinen Rechenweg.')}};
+  $('.chk',d).onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});return d}
+function staffel(rows){return '<table class="rs">'+rows.map(r=>'<tr'+(r[0]==='='?' class="sum"':'')+'><td class="sg">'+r[0]+'</td><td class="l">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table>'}
+function frac(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+const c2=n=>fmt(n,2)+' €', e0=n=>fmt(n)+' €', p2=n=>fmt(n,2)+' %';
 
-function taskBody(id,t){
-  const p=pfx(id);
-  if(t.type==='mc') return `<div class="opts" role="radiogroup">${t.o.map((o,i)=>`<label class="opt"><input type="radio" name="${p}" id="${p}-o${i}" value="${i}"><span>${o}</span></label>`).join('')}</div>`;
-  if(t.type==='num') return `<div class="numrow"><input type="text" id="${p}-in" inputmode="decimal" autocomplete="off" aria-label="Antwort"><span>${t.unit||''}</span></div>`;
-  /* grid */
-  let h=`<div class="gwrap"><table class="gtab"><tr>${t.head.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('')}</tr>`;
-  t.rows.forEach(r=>{
-    const cls=r.sum?' class="sumrow"':'';
-    h+=`<tr${cls}>`+r.c.map((c,i)=>{
-      if(c==null) return '<td></td>';
-      if(typeof c==='object'){
-        if(c.sel) return `<td><select id="${p}-${c.k}" aria-label="${r.c[0]}"><option value="-1">– wählen –</option>${c.sel.map((o,j)=>`<option value="${j}">${o}</option>`).join('')}</select></td>`;
-        return `<td><input type="text" id="${p}-${c.k}" inputmode="decimal" autocomplete="off" aria-label="${(r.c[0]+' '+(t.head[i]||'')).replace(/<[^>]+>/g,'')}" placeholder="${c.unit||''}"></td>`;
-      }
-      if(typeof c==='number') return `<td class="n">${fmtN(c,t.dec==null?2:t.dec)}</td>`;
-      return `<td${i?' class="n"':''}>${c}</td>`;
-    }).join('')+'</tr>';
-  });
-  return h+'</table></div>';
-}
-function gridCells(t){const out=[];t.rows.forEach(r=>r.c.forEach(c=>{if(c&&typeof c==='object')out.push(c);}));return out;}
+/* ---------- Einstieg ---------- */
+$$('#guess button').forEach((b,i)=>b.onclick=()=>{$$('#guess button').forEach(x=>x.classList.toggle('right',x===b));$('#guess_fb').innerHTML='Gespeichert. Die Antwort findest du in Schritt 3.';$('#guess_fb').classList.add('show');
+  $('#guess_back').textContent=i===1?'Deine Schätzung „Schuhe“ war richtig.':'Du hattest „'+b.textContent+'“ geschätzt. Entscheidend ist nicht, wer die meisten Kosten hat, sondern wie viele Kosten auf einen Euro Wareneinsatz kommen.'});
 
-function readTask(id,t){
-  const p=pfx(id);
-  if(t.type==='mc'){const s=$(`input[name="${p}"]:checked`);ANS[id]={v:s?+s.value:null};}
-  else if(t.type==='num'){ANS[id]={v:parseDE($(`#${p}-in`).value),raw:$(`#${p}-in`).value};}
-  else{const cells={};gridCells(t).forEach(c=>{const el=$(`#${p}-${c.k}`);cells[c.k]=c.sel?(+el.value>=0?+el.value:NaN):parseDE(el.value);});ANS[id]={cells};}
-}
-function isAnswered(id,t){
-  const p=pfx(id);
-  if(t.type==='mc') return !!$(`input[name="${p}"]:checked`);
-  if(t.type==='num') return $(`#${p}-in`).value.trim()!=='';
-  return gridCells(t).some(c=>{const el=$(`#${p}-${c.k}`);return c.sel?+el.value>=0:el.value.trim()!=='';});
-}
-function emptyMsg(id,t){
-  const p=pfx(id);
-  if(t.type==='mc') return $(`input[name="${p}"]:checked`)?'':'Bitte wähle eine Antwort aus.';
-  if(t.type==='num') return isFinite(parseDE($(`#${p}-in`).value))?'':'Bitte gib eine Zahl ein, z. B. 1.250,00.';
-  return isAnswered(id,t)?'':'Bitte fülle die Tabelle aus.';
-}
+/* ---------- 1 Einzel/Gemein ---------- */
+mkClassify('ex_eg','Lernen: Einzel- oder Gemeinkosten',[
+ {t:'Einkauf von 200 Fußbällen für die Abteilung Ausrüstung',a:0,why:'Die Ware lässt sich genau einer Abteilung zuordnen: Einzelkosten.'},
+ {t:'Miete für das gesamte Geschäftsgebäude',a:1,why:'Alle Abteilungen nutzen das Gebäude gemeinsam: Gemeinkosten.'},
+ {t:'Gehalt der Buchhalterin, die für das ganze Haus arbeitet',a:1,why:'Ihre Arbeit lässt sich keiner Abteilung direkt zuordnen: Gemeinkosten.'},
+ {t:'Zustellkosten für ein Fahrrad, das an einen Kunden geliefert wird',a:0,why:'Die Kosten gehören zu genau diesem Verkauf: Einzelkosten.'},
+ {t:'Stromrechnung für das gesamte Gebäude',a:1,why:'Ohne eigene Zähler je Abteilung: Gemeinkosten.'},
+ {t:'Gewerbesteuer',a:1,why:'Die Steuer betrifft den ganzen Betrieb: Gemeinkosten.'},
+ {t:'Provision für einen Vermittler bei einem einzelnen Großauftrag',a:0,why:'Sie gehört genau zu diesem Auftrag: Einzelkosten.'},
+ {t:'Abschreibungen auf die Kassensysteme im Eingangsbereich',a:1,why:'Die Kassen werden von allen Abteilungen genutzt: Gemeinkosten.'}
+],['Einzelkosten','Gemeinkosten']);
 
-/* Bewerten: markiert Felder, liefert {got, ff, empty} */
-function gradeTask(id,t){
-  const p=pfx(id),A=ANS[id];let got=0,ff=false,empty=false;
-  if(t.type==='mc'){
-    empty=A.v==null;
-    $$(`input[name="${p}"]`).forEach((inp,i)=>{const o=inp.closest('.opt');if(i===t.a)o.classList.add('right');else if(i===A.v)o.classList.add('wrong');});
-    got=A.v===t.a?t.pts:0;
-  }else if(t.type==='num'){
-    const inp=$(`#${p}-in`);empty=!String(A.raw||'').trim();const tol=t.tol==null?0.005:t.tol;
-    if(eq(A.v,t.a,tol)) got=t.pts;
-    else if(t.ff){let f=null;try{f=t.ff();}catch(e){}if(f!=null&&isFinite(f)&&!eq(f,t.a,tol)&&eq(A.v,f,tol)){got=t.pts;ff=true;}}
-    if(!empty) inp.classList.add(got?'right':'wrong');
-  }else{
-    const cs=gridCells(t);let ok=0,any=false;
-    cs.forEach(c=>{
-      const el=$(`#${p}-${c.k}`),v=A.cells[c.k],tol=c.tol==null?(t.tol==null?0.005:t.tol):c.tol;
-      if(isFinite(v)) any=true;
-      let good=c.sel?v===c.a:eq(v,c.a,tol);
-      if(!good&&!c.sel&&c.ff){let f=null;try{f=c.ff();}catch(e){}if(f!=null&&isFinite(f)&&!eq(f,c.a,tol)&&eq(v,f,tol)){good=true;ff=true;}}
-      if(isFinite(v)) el.classList.add(good?'right':'wrong');
-      if(good) ok++;
-    });
-    empty=!any;
-    got=Math.round(ok/cs.length*t.pts*2)/2;
-  }
-  return {got,ff,empty};
-}
-function solutionHTML(t){
-  if(t.type==='num') return `<p><b>Musterlösung:</b> ${showVal(t.a,t.unit,t.dec)}</p>`;
-  if(t.type==='mc') return '';
-  let h=`<p><b>Musterlösung:</b></p><div class="gwrap"><table class="gtab solt"><tr>${t.head.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('')}</tr>`;
-  t.rows.forEach(r=>{h+=`<tr${r.sum?' class="sumrow"':''}>`+r.c.map((c,i)=>{
-    if(c==null) return '<td></td>';
-    if(typeof c==='object') return `<td class="n right-c">${c.sel?c.sel[c.a]:showVal(c.a,c.unit==='€'?'':c.unit,c.dec==null?(t.dec==null?2:t.dec):c.dec)}</td>`;
-    if(typeof c==='number') return `<td class="n">${fmtN(c,t.dec==null?2:t.dec)}</td>`;
-    return `<td${i?' class="n"':''}>${c}</td>`;}).join('')+'</tr>';});
-  return h+'</table></div>';
-}
-function noteOf(p){return p>=92?1:p>=81?2:p>=67?3:p>=50?4:p>=30?5:6;}
-const NOTE_TXT={1:'sehr gut',2:'gut',3:'befriedigend',4:'ausreichend',5:'mangelhaft',6:'ungenügend'};
+/* ---------- 2 BAB Schritt für Schritt ---------- */
+const AB=['Bekleidung','Schuhe','Ausrüstung'];
+const BR=[
+ ['Gehälter',240000,'direkt',[96000,84000,60000],'Die Gehälter stehen in den Gehaltslisten der Abteilungen und werden <b>direkt</b> übernommen. Die Schuhabteilung braucht für weniger Umsatz fast so viel Personal wie die Bekleidung – Beratung kostet.'],
+ ['Miete',72000,'500 : 300 : 400 m²',[30000,18000,24000],'Nach Fläche: 1.200 m² gesamt, 72.000 € : 1.200 = 60 € je m². Bekleidung 500 × 60, Schuhe 300 × 60, Ausrüstung 400 × 60.'],
+ ['Energie',18000,'5 : 3 : 4',[7500,4500,6000],'Laut Zählerständen im Verhältnis 5 : 3 : 4. 12 Teile, 18.000 € : 12 = 1.500 € je Teil.'],
+ ['Werbung',30000,'2 : 1 : 1',[15000,7500,7500],'Die Bekleidung hatte doppelt so viele Prospektseiten: 4 Teile, 30.000 € : 4 = 7.500 € je Teil.'],
+ ['Abschreibungen',24000,'3 : 2 : 3',[9000,6000,9000],'Nach dem Wert der Einrichtung in den Abteilungen: 8 Teile, 24.000 € : 8 = 3.000 € je Teil.'],
+ ['Sonstige Handlungskosten',12000,'1 : 1 : 1',[4000,4000,4000],'Keine erkennbare Ursache – gleichmäßig verteilt: 12.000 € : 3 = 4.000 €.']];
+let bstep=0;
+function drawB(){let h='<tr><th class="l">Kostenart</th><th>Betrag</th><th class="l">Schlüssel</th>'+AB.map(a=>'<th>'+a+'</th>').join('')+'</tr>';
+  BR.forEach((r,i)=>{const on=i<bstep;h+='<tr'+(i===bstep-1?' class="new"':'')+'><td class="l">'+r[0]+'</td><td>'+e0(r[1])+'</td><td class="l">'+r[2]+'</td>'+r[3].map(v=>'<td>'+(on?e0(v):'')+'</td>').join('')+'</tr>'});
+  const S=[161500,124000,110500],W=[646000,310000,325000],Z=[25,40,34];
+  if(bstep>BR.length)h+='<tr class="sum"><td class="l">Summe Handlungskosten</td><td>396.000 €</td><td></td>'+S.map(v=>'<td>'+e0(v)+'</td>').join('')+'</tr>';
+  if(bstep>BR.length+1)h+='<tr><td class="l">Wareneinsatz</td><td>1.281.000 €</td><td></td>'+W.map(v=>'<td>'+e0(v)+'</td>').join('')+'</tr><tr class="sum"><td class="l">Handlungskosten&shy;zuschlagssatz</td><td></td><td></td>'+Z.map(v=>'<td>'+v+' %</td>').join('')+'</tr>';
+  $('#bt').innerHTML=h;
+  let info;if(bstep===0)info='Noch ist der BAB leer.';else if(bstep<=BR.length){const r=BR[bstep-1];info='<b>'+r[0]+' ('+e0(r[1])+'):</b> '+r[4]}
+  else if(bstep===BR.length+1)info='<b>Summen:</b> Jede Abteilung wird addiert. Probe: 161.500 + 124.000 + 110.500 = 396.000 € ✔';
+  else info='<b>Zuschlagssätze:</b> Handlungskosten × 100 / Wareneinsatz – mehr dazu in Schritt 3.';
+  $('#btinfo').innerHTML=info;$('#bt_next').disabled=bstep>BR.length+1}
+$('#bt_next').onclick=()=>{bstep++;drawB()};$('#bt_all').onclick=()=>{bstep=BR.length+2;drawB()};$('#bt_reset').onclick=()=>{bstep=0;drawB()};drawB();
 
-const TABS=["start","k1","k2","k3","k4","k5","ergebnis"];
-const SECS={"k1":"1 · Handlungskosten","k2":"2 · BAB aufstellen","k3":"3 · Zuschlagssätze","k4":"4 · Anwendung","k5":"5 · Komplexaufgabe"};
-const T={"a1":{"sec":"k1","no":"1.1","pts":1,"type":"mc","q":"Was versteht man im Einzelhandel unter <b>Handlungskosten</b>?","o":["Den Bezugspreis der eingekauften Waren","Alle Kosten, die im Handelsbetrieb für Einkauf, Lagerung, Verkauf und Verwaltung der Waren entstehen – ohne den Bezugspreis der Waren","Nur die Personalkosten des Verkaufspersonals","Alle Aufwendungen laut GuV-Konto einschließlich der neutralen Aufwendungen"],"a":1,"ex":"Handlungskosten sind z. B. Personal-, Raum-, Energie-, Werbe- und Verwaltungskosten sowie Abschreibungen. Der Bezugspreis der Ware gehört nicht dazu, er ist die Bezugsgröße."},"a2":{"sec":"k1","no":"1.2","pts":1,"type":"mc","q":"Welche Kosten gehören <b>nicht</b> zu den Handlungskosten?","o":["Miete für das Ladenlokal","Gehalt der Filialleiterin","Bezugspreis der verkauften Sneaker","Kosten für Prospektwerbung"],"a":2,"ex":"Der Bezugspreis (Wareneinsatz) ist kein Handlungskostenbestandteil. Auf ihn wird der Handlungskostenzuschlag gerechnet."},"a3":{"sec":"k1","no":"1.3","pts":1,"type":"mc","q":"Wozu dient der Betriebsabrechnungsbogen (BAB) im Einzelhandel?","o":["Er ersetzt die Inventur.","Er verteilt die Handlungskosten verursachungsgerecht auf die Warengruppen (Kostenstellen) und ermittelt je Warengruppe einen Handlungskostenzuschlag.","Er berechnet die Umsatzsteuer-Zahllast.","Er listet alle Lieferanten mit ihren Konditionen auf."],"a":1,"ex":"Im BAB werden die Handlungskosten mit Verteilungsschlüsseln auf die Warengruppen verteilt. Je Warengruppe wird dann der Zuschlagssatz auf den Wareneinsatz berechnet."},"a4":{"sec":"k1","no":"1.4","pts":1,"type":"mc","q":"Welcher Verteilungsschlüssel ist für die <b>Ladenmiete</b> am besten geeignet?","o":["Anzahl der Mitarbeiter","Verkaufsfläche in m²","Anzahl der Lieferanten","Gleichmäßig auf alle Warengruppen"],"a":1,"ex":"Die Miete wird für Fläche bezahlt. Wer mehr Fläche belegt, verursacht mehr Mietkosten."},"a5":{"sec":"k1","no":"1.5","pts":1,"type":"mc","q":"Welcher Verteilungsschlüssel passt am besten für die <b>Gehälter des Verkaufspersonals</b>?","o":["Anzahl der Mitarbeiter bzw. Gehaltsliste je Abteilung","Anzahl der Steckdosen","Wareneinsatz","Anzahl der Schaufenster"],"a":0,"ex":"Gehälter lassen sich über die Gehaltsliste oder die Zahl der Beschäftigten einer Abteilung zuordnen."},"a6":{"sec":"k1","no":"1.6","pts":1,"type":"mc","q":"Welche Kosten sind im Einzelhandel <b>Einzelkosten</b>, lassen sich also einer Warengruppe direkt zurechnen?","o":["Miete für den Verkaufsraum","Gewerbesteuer","Aufwendungen für Waren und die Provision für einen bestimmten Auftrag","Gehälter der Verwaltung"],"a":2,"ex":"Einzelkosten (z. B. Aufwendungen für Waren, Provision, Zustellkosten für eine Kundenlieferung) werden direkt zugerechnet. Gemeinkosten (Miete, Gehälter, Steuern, Abschreibungen) entstehen für mehrere Warengruppen und werden im BAB verteilt."},"b1":{"sec":"k2","no":"2.1","pts":1,"type":"num","unit":"€","q":"Die Miete von 7.200,00 € wird nach der Verkaufsfläche verteilt: Damen 300 m², Herren 200 m², Kinder 100 m². Wie viel Miete trägt die Abteilung <b>Herrenschuhe</b>?","a":2400,"ex":"7.200 € ÷ 600 m² = 12 € je m². Herren: 200 m² × 12 € = 2.400 €."},"b2":{"sec":"k2","no":"2.2","pts":1,"type":"num","unit":"€","q":"Energiekosten von 4.500,00 € werden im Verhältnis 3 : 1 : 1 verteilt (Damen : Herren : Kinder). Anteil der Abteilung <b>Damenschuhe</b>?","a":2700,"ex":"3 + 1 + 1 = 5 Anteile. 4.500 € ÷ 5 = 900 € je Anteil. Damen: 3 × 900 € = 2.700 €."},"b3":{"sec":"k2","no":"2.3","pts":1,"type":"num","unit":"€","q":"Werbekosten von 9.000,00 € werden nach dem Umsatz verteilt: Damen 400.000 €, Herren 200.000 €, Kinder 150.000 €. Anteil der Abteilung <b>Kinderschuhe</b>?","a":1800,"ex":"Gesamtumsatz 750.000 €. Kinder: 9.000 € × 150.000 ÷ 750.000 = 1.800 €."},"b4":{"sec":"k2","no":"2.4","pts":5,"type":"grid","head":["Kostenart","Gesamt €","Schlüssel","Damen","Herren","Kinder"],"rows":[{"c":["Personalkosten",24000,"3 : 2 : 1",{"k":"r1D","a":12000},{"k":"r1H","a":8000},{"k":"r1K","a":4000}]},{"c":["Miete",6000,"250 : 150 : 100 m²",{"k":"r2D","a":3000},{"k":"r2H","a":1800},{"k":"r2K","a":1200}]},{"c":["Energie",1800,"2 : 1 : 1",{"k":"r3D","a":900},{"k":"r3H","a":450},{"k":"r3K","a":450}]},{"c":["Sonstige Kosten",2400,"1 : 1 : 1",{"k":"r4D","a":800},{"k":"r4H","a":800},{"k":"r4K","a":800}]},{"c":["Summe Handlungskosten",34200,"",{"k":"sD","a":16700,"ff":()=>ffSum(cell('b4','r1D'),cell('b4','r2D'),cell('b4','r3D'),cell('b4','r4D'))},{"k":"sH","a":11050,"ff":()=>ffSum(cell('b4','r1H'),cell('b4','r2H'),cell('b4','r3H'),cell('b4','r4H'))},{"k":"sK","a":6450,"ff":()=>ffSum(cell('b4','r1K'),cell('b4','r2K'),cell('b4','r3K'),cell('b4','r4K'))}],"sum":true}],"q":"Vervollständige den BAB der Schuhhandel Meier GmbH für den Monat März. Verteile die Kosten nach den angegebenen Schlüsseln und bilde die Summen.","ex":"Je Kostenart: Betrag ÷ Summe der Schlüsselteile × Anteil der Abteilung. Beispiel Personal: 24.000 ÷ 6 = 4.000; Damen 3 × 4.000 = 12.000 €. Die Summen ergeben die Handlungskosten je Warengruppe."},"b5":{"sec":"k2","no":"2.5","pts":1,"type":"mc","q":"Viele Einzelhändler führen eine <b>allgemeine Kostenstelle Verwaltung</b> (Hilfskostenstelle). Wie wird sie im BAB behandelt?","o":["Ihre Kosten bleiben dort stehen und werden nie verteilt.","Ihre Kosten werden gesammelt und anschließend nach einem Schlüssel auf die Warengruppen (Hauptkostenstellen) umgelegt.","Ihre Kosten werden vom Umsatz abgezogen.","Ihre Kosten werden als neutraler Aufwand behandelt."],"a":1,"ex":"Die Verwaltung arbeitet für alle Warengruppen. Ihre Kosten werden deshalb umgelegt, bevor die Zuschlagssätze berechnet werden."},"c1":{"sec":"k3","no":"3.1","pts":1,"type":"mc","q":"Was ist der <b>Wareneinsatz</b>?","o":["Der Wert der eingekauften Waren zu Bezugspreisen","Der Wert der verkauften Waren zu Bezugspreisen","Der Wert der verkauften Waren zu Verkaufspreisen","Der Inventurbestand am Jahresende"],"a":1,"ex":"Wareneinsatz = Anfangsbestand + Einkäufe − Schlussbestand. Er zeigt, was die verkaufte Ware im Einkauf gekostet hat."},"c2":{"sec":"k3","no":"3.2","pts":3,"type":"grid","head":["","Damenschuhe","Herrenschuhe","Kinderschuhe"],"rows":[{"c":["Anfangsbestand",34000,22000,12000]},{"c":["+ Wareneinkäufe",62800,39500,20500]},{"c":["− Schlussbestand",30000,19000,11000]},{"c":["= Wareneinsatz",{"k":"D","a":66800},{"k":"H","a":42500},{"k":"K","a":21500}],"sum":true}],"q":"Berechne den Wareneinsatz der drei Warengruppen im März.","ex":"Wareneinsatz = Anfangsbestand + Wareneinkäufe − Schlussbestand."},"c3":{"sec":"k3","no":"3.3","pts":3,"type":"grid","head":["","Damenschuhe","Herrenschuhe","Kinderschuhe"],"rows":[{"c":["Handlungskostenzuschlagssatz in %",{"k":"D","a":25,"ff":()=>{const h=cell('b4','sD'),w=cell('c2','D');return (h==null||!w)?null:Math.round(h/w*10000)/100;},"unit":"%","tol":0.01},{"k":"H","a":26,"ff":()=>{const h=cell('b4','sH'),w=cell('c2','H');return (h==null||!w)?null:Math.round(h/w*10000)/100;},"unit":"%","tol":0.01},{"k":"K","a":30,"ff":()=>{const h=cell('b4','sK'),w=cell('c2','K');return (h==null||!w)?null:Math.round(h/w*10000)/100;},"unit":"%","tol":0.01}]}],"q":"Berechne die Handlungskostenzuschlagssätze (zwei Nachkommastellen). Verwende deine Handlungskosten aus Aufgabe 2.4 und deinen Wareneinsatz aus Aufgabe 3.2.","ex":"HKZ = Handlungskosten × 100 ÷ Wareneinsatz. Damen: 16.700,00 × 100 ÷ 66.800,00 = 25,00 %. Herren: 26,00 %. Kinder: 30,00 %."},"c4":{"sec":"k3","no":"3.4","pts":1,"type":"mc","q":"Warum hat jede Warengruppe einen eigenen Handlungskostenzuschlag?","o":["Weil das Finanzamt das vorschreibt.","Weil die Warengruppen im Verhältnis zu ihrem Wareneinsatz unterschiedlich hohe Handlungskosten verursachen (z. B. mehr Beratung bei Kinderschuhen).","Weil die Umsatzsteuersätze unterschiedlich sind.","Weil die Lieferanten unterschiedliche Rabatte geben."],"a":1,"ex":"Ein einheitlicher Zuschlag würde Kosten falsch zurechnen: beratungsintensive Ware würde zu billig, andere zu teuer kalkuliert."},"d1":{"sec":"k4","no":"4.1","pts":1,"type":"num","unit":"€","q":"Ein Paar Kinderschuhe hat einen Bezugspreis von 40,00 €. Der Handlungskostenzuschlag beträgt 30 %. Berechne den <b>Selbstkostenpreis</b>.","a":52,"ex":"Selbstkostenpreis = Bezugspreis + Handlungskosten = 40,00 + 30 % von 40,00 = 40,00 + 12,00 = 52,00 €."},"d2":{"sec":"k4","no":"4.2","pts":1,"type":"num","unit":"€","q":"Damenstiefel: Bezugspreis 86,00 €, Handlungskostenzuschlag 25 %. Selbstkostenpreis?","a":107.5,"ex":"86,00 × 1,25 = 107,50 €."},"d3":{"sec":"k4","no":"4.3","pts":1,"type":"num","unit":"€","q":"Abteilung Herrenschuhe im März: Umsatzerlöse 61.300,00 €, Wareneinsatz 42.500,00 €, Handlungskosten 11.050,00 €. Berechne das <b>Abteilungsergebnis</b>.","a":7750,"ex":"Abteilungsergebnis = Umsatzerlöse − Wareneinsatz − Handlungskosten = 61.300 − 42.500 − 11.050 = 7.750 €."},"d4":{"sec":"k4","no":"4.4","pts":1,"type":"mc","q":"Die Kinderschuhe haben mit 30 % den höchsten Handlungskostenzuschlag. Was folgt daraus für die Kalkulation?","o":["Kinderschuhe müssen mit dem höheren Zuschlag kalkuliert werden, sonst decken ihre Preise die Handlungskosten nicht.","Kinderschuhe sollten sofort aus dem Sortiment genommen werden.","Der Zuschlag spielt für die Preise keine Rolle.","Man sollte für alle Warengruppen 30 % nehmen."],"a":0,"ex":"Der Zuschlag gibt an, welcher Anteil auf den Bezugspreis für die Handlungskosten aufgeschlagen werden muss. Über eine Sortimentsbereinigung entscheidet man erst mit der Deckungsbeitragsrechnung."},"d5":{"sec":"k4","no":"4.5","pts":1,"type":"mc","q":"Was passiert, wenn Meier für alle Warengruppen einen <b>einheitlichen</b> Zuschlag von 27 % verwendet (Damen eigentlich 25 %, Kinder 30 %)?","o":["Nichts, das Ergebnis ist gleich.","Damenschuhe werden zu teuer, Kinderschuhe zu billig kalkuliert.","Damenschuhe werden zu billig, Kinderschuhe zu teuer kalkuliert.","Alle Preise werden zu niedrig."],"a":1,"ex":"Damen bekämen 2 Prozentpunkte zu viel, Kinder 3 Prozentpunkte zu wenig Zuschlag."},"d6":{"sec":"k4","no":"4.6","pts":3,"type":"grid","head":["Kostenart","Vorjahr €","Berichtsjahr €","Abweichung in %"],"rows":[{"c":["Personalkosten",36000,39600,{"k":"z0","a":10,"unit":"%","tol":0.01}]},{"c":["Miete",12000,12600,{"k":"z1","a":5,"unit":"%","tol":0.01}]},{"c":["Energie",3000,2850,{"k":"z2","a":-5,"unit":"%","tol":0.01}]},{"c":["Summe",51000,55050,{"k":"zs","a":7.94,"unit":"%","tol":0.01}],"sum":true}],"q":"Zeitvergleich: Vergleiche die Handlungskosten der Abteilung Kinderschuhe mit dem Vorjahr. Berechne die Abweichungen in % vom Vorjahr (zwei Nachkommastellen, Minuszeichen bei Rückgang).","ex":"Abweichung in % = (Berichtsjahr − Vorjahr) × 100 ÷ Vorjahr. Personal +10,00 %, Miete +5,00 %, Energie −5,00 %, Summe 7,94 %."},"d7":{"sec":"k4","no":"4.7","pts":1,"type":"mc","q":"Was zeigt der Zeitvergleich der Abteilung Kinderschuhe?","o":["Die Kosten sind überall gesunken.","Die Personalkosten sind am stärksten gestiegen. Meier sollte die Ursachen prüfen (z. B. Tariferhöhung, Neueinstellung, mehr Stunden) und den Zuschlagssatz anpassen.","Die Energiekosten sind das größte Problem.","Ein Zeitvergleich ist im Einzelhandel nicht üblich."],"a":1,"ex":"Beim Zeitvergleich werden die Kosten zweier Perioden verglichen. Größere Abweichungen müssen analysiert werden."},"k1":{"sec":"k5","no":"5.1","pts":6,"type":"grid","head":["Kostenart","Gesamt €","Schlüssel","Damen","Herren","Kinder"],"rows":[{"c":["Gehälter",45000,"4 : 3 : 2",{"k":"r1D","a":20000},{"k":"r1H","a":15000},{"k":"r1K","a":10000}]},{"c":["Miete",18000,"200 : 150 : 100 m²",{"k":"r2D","a":8000},{"k":"r2H","a":6000},{"k":"r2K","a":4000}]},{"c":["Werbung",6000,"50 % : 30 % : 20 %",{"k":"r3D","a":3000},{"k":"r3H","a":1800},{"k":"r3K","a":1200}]},{"c":["Energie",3000,"1 : 1 : 1",{"k":"r4D","a":1000},{"k":"r4H","a":1000},{"k":"r4K","a":1000}]},{"c":["Abschreibungen",4500,"2 : 2 : 1",{"k":"r5D","a":1800},{"k":"r5H","a":1800},{"k":"r5K","a":900}]},{"c":["Summe Handlungskosten",76500,"",{"k":"sD","a":33800,"ff":()=>ffSum(cell('k1','r1D'),cell('k1','r2D'),cell('k1','r3D'),cell('k1','r4D'),cell('k1','r5D'))},{"k":"sH","a":25600,"ff":()=>ffSum(cell('k1','r1H'),cell('k1','r2H'),cell('k1','r3H'),cell('k1','r4H'),cell('k1','r5H'))},{"k":"sK","a":17100,"ff":()=>ffSum(cell('k1','r1K'),cell('k1','r2K'),cell('k1','r3K'),cell('k1','r4K'),cell('k1','r5K'))}],"sum":true}],"q":"Erstelle den BAB für das 1. Quartal: Verteile die Handlungskosten und bilde die Summen je Warengruppe.","ex":"Jede Kostenart nach ihrem Schlüssel verteilen, dann spaltenweise addieren."},"k2":{"sec":"k5","no":"5.2","pts":3,"type":"grid","head":["","Damenschuhe","Herrenschuhe","Kinderschuhe"],"rows":[{"c":["Anfangsbestand",50000,30000,20000]},{"c":["+ Wareneinkäufe",140200,78000,45500]},{"c":["− Schlussbestand",55000,28000,18000]},{"c":["= Wareneinsatz",{"k":"D","a":135200},{"k":"H","a":80000},{"k":"K","a":47500}],"sum":true}],"q":"Berechne den Wareneinsatz je Warengruppe.","ex":"Wareneinsatz = Anfangsbestand + Wareneinkäufe − Schlussbestand."},"k3":{"sec":"k5","no":"5.3","pts":3,"type":"grid","head":["","Damenschuhe","Herrenschuhe","Kinderschuhe"],"rows":[{"c":["Handlungskostenzuschlagssatz in %",{"k":"D","a":25,"ff":()=>{const h=cell('k1','sD'),w=cell('k2','D');return (h==null||!w)?null:Math.round(h/w*10000)/100;},"unit":"%","tol":0.01},{"k":"H","a":32,"ff":()=>{const h=cell('k1','sH'),w=cell('k2','H');return (h==null||!w)?null:Math.round(h/w*10000)/100;},"unit":"%","tol":0.01},{"k":"K","a":36,"ff":()=>{const h=cell('k1','sK'),w=cell('k2','K');return (h==null||!w)?null:Math.round(h/w*10000)/100;},"unit":"%","tol":0.01}]}],"q":"Berechne die Handlungskostenzuschlagssätze (zwei Nachkommastellen).","ex":"Damen 33.800,00 × 100 ÷ 135.200,00 = 25,00 %; Herren 32,00 %; Kinder 36,00 %."},"k4":{"sec":"k5","no":"5.4","pts":1,"type":"num","unit":"€","q":"Ein Herren-Sneaker hat einen Bezugspreis von 75,00 €. Berechne mit dem Zuschlag der Herrenschuhe den Selbstkostenpreis.","a":99,"ff":()=>{const z=cell('k3','H');return z==null?null:Math.round(75*(1+z/100)*100)/100;},"ex":"75,00 × (1 + 32,00 %) = 99,00 €."},"k5":{"sec":"k5","no":"5.5","pts":1,"type":"num","unit":"€","q":"Die Abteilung Kinderschuhe erzielte im Quartal Umsatzerlöse von 62.000,00 €. Berechne das Abteilungsergebnis (Verlust mit Minuszeichen).","a":-2600,"ff":()=>{const w=cell('k2','K'),h=cell('k1','sK');return (w==null||h==null)?null:62000-w-h;},"ex":"62.000,00 − Wareneinsatz 47.500,00 − Handlungskosten 17.100,00 = -2.600,00 €."},"k5b":{"sec":"k5","no":"5.6","pts":1,"type":"num","unit":"%","tol":0.01,"a":-4.02,"ff":()=>{const w=cell('k2','K'),h=cell('k1','sK'),e=num('k5');if(w==null||h==null)return null;const sk=w+h;return Math.round(((e!=null?e:62000-sk))/sk*10000)/100;},"q":"Berechne den <b>Verlustsatz</b> der Kinderschuhe in % der Selbstkosten (Selbstkosten = Wareneinsatz + Handlungskosten; Minuszeichen, zwei Nachkommastellen).","ex":"Selbstkosten = 47.500,00 + 17.100,00 = 64.600,00 €. Verlustsatz = -2.600,00 × 100 ÷ 64.600,00 = -4,02 %."},"k6":{"sec":"k5","no":"5.7","pts":1,"type":"mc","q":"Wie ist das Ergebnis der Kinderschuhe zu deuten?","o":["Die Verkaufspreise der Kinderschuhe decken Wareneinsatz und Handlungskosten nicht. Meier sollte die Preise mit dem richtigen Zuschlag kalkulieren oder Kosten senken. Ob die Warengruppe bleibt, klärt die Deckungsbeitragsrechnung.","Die Kinderschuhe müssen sofort aus dem Sortiment.","Das Ergebnis ist ohne Bedeutung, weil der Gesamtbetrieb Gewinn macht.","Der Verlust entsteht durch die Umsatzsteuer."],"a":0,"ex":"Ein Verlust nach Vollkosten heißt nicht automatisch „aufgeben“: Fixe Kosten wie Miete fallen weiter an. Das prüft man mit dem Deckungsbeitrag."}};
+/* ---------- Schulbuch ---------- */
+(function(){const root=$('#ex_buch');const T=[
+ ['Ü 30 – Handlungskostenzuschlagssatz Weine',64,'%',0.06],['Ü 30 – Handlungskostenzuschlagssatz Biere',68,'%',0.06],['Ü 30 – Handlungskostenzuschlagssatz Mineralwasser',45,'%',0.06],
+ ['Ü 30 – Ergebnis Weine',-16622,'€',0.5,true],['Ü 30 – Ergebnis Biere',26525,'€',0.5,true],['Ü 30 – Ergebnis Mineralwasser',43964,'€',0.5,true],
+ ['Ü 31 – Handlungskostenzuschlagssatz Weine',68,'%',0.06],['Ü 31 – Handlungskostenzuschlagssatz Biere',72,'%',0.06],['Ü 31 – Handlungskostenzuschlagssatz Mineralwasser',59,'%',0.06],
+ ['Ü 31 – Bruttoverkaufspreis',233.68,'€',0.02],
+ ['Ü 32 – Handlungskostenzuschlagssatz Heimtextilien',35,'%',0.06],['Ü 32 – Handlungskostenzuschlagssatz Bekleidung',40,'%',0.06],['Ü 32 – Ladenverkaufspreis',276.90,'€',0.02]];
+ T.forEach(x=>root.appendChild(numField({t:x[0],ans:x[1],unit:x[2],tol:x[3],gv:!!x[4],hint:'Prüfe Verteilung, Summen und Rundung noch einmal im Heft.'})))})();
 
-(function(){
-  const rows=[['Personalkosten',180000,'5:3:2'],['Miete',60000,'250:150:100'],['Energie',12000,'2:1:1'],['Werbung',24000,'50:25:25'],['Abschreibungen',20000,'2:1:1'],['Sonstige Kosten',15000,'1:1:1']];
-  const we=[510000,364000,335000];
-  const tb=$('#babsim');
-  let h='<tr><th>Kostenart</th><th>Betrag €</th><th>Schlüssel</th><th class="n">Damen</th><th class="n">Herren</th><th class="n">Kinder</th></tr>';
-  rows.forEach((r,i)=>{h+=`<tr><td>${r[0]}</td><td><input type="text" id="bs-a${i}" value="${fmt(r[1])}" inputmode="decimal" aria-label="${r[0]} Betrag"></td><td><input type="text" id="bs-k${i}" value="${r[2]}" style="text-align:left" aria-label="${r[0]} Schlüssel"></td><td class="out" id="bs-o${i}0"></td><td class="out" id="bs-o${i}1"></td><td class="out" id="bs-o${i}2"></td></tr>`;});
-  h+='<tr class="sum"><td>Summe Handlungskosten</td><td class="out" id="bs-tot"></td><td></td><td class="out" id="bs-s0"></td><td class="out" id="bs-s1"></td><td class="out" id="bs-s2"></td></tr>';
-  h+='<tr><td>Wareneinsatz</td><td></td><td></td>'+we.map((w,j)=>`<td><input type="text" id="bs-w${j}" value="${fmt(w)}" inputmode="decimal" aria-label="Wareneinsatz ${j+1}"></td>`).join('')+'</tr>';
-  h+='<tr class="sum"><td>Handlungskostenzuschlagssatz</td><td></td><td></td><td class="out" id="bs-z0"></td><td class="out" id="bs-z1"></td><td class="out" id="bs-z2"></td></tr>';
-  tb.innerHTML=h;
-  function calc(){
-    const s=[0,0,0];let tot=0,err='';
-    rows.forEach((r,i)=>{const a=parseDE($('#bs-a'+i).value),ks=$('#bs-k'+i).value.split(':').map(parseDE);
-      const ok=isFinite(a)&&ks.length===3&&ks.every(k=>isFinite(k)&&k>=0)&&ks.reduce((x,y)=>x+y,0)>0;
-      if(!ok){err=`Bitte prüfe Betrag und Schlüssel bei „${r[0]}“ (drei Zahlen mit Doppelpunkt).`;[0,1,2].forEach(j=>$(`#bs-o${i}${j}`).textContent='–');return;}
-      const sum=ks.reduce((x,y)=>x+y,0);tot+=a;
-      ks.forEach((k,j)=>{const v=a*k/sum;s[j]+=v;$(`#bs-o${i}${j}`).textContent=fmt(v);});});
-    $('#bs-tot').textContent=fmt(tot);
-    s.forEach((v,j)=>{$('#bs-s'+j).textContent=fmt(v);const w=parseDE($('#bs-w'+j).value);$('#bs-z'+j).textContent=isFinite(w)&&w>0?fmt(v/w*100)+' %':'–';});
-    $('#babmsg').innerHTML=err?`<span class="err">${err}</span>`:'Probe: Die drei Summen ergeben zusammen <b>'+eur(s[0]+s[1]+s[2])+'</b> und damit genau die Gesamtkosten.';
-  }
-  tb.addEventListener('input',calc);calc();
+/* ---------- Üben 1: Schlüssel ---------- */
+(function(){const root=$('#ex_key');
+ function build(){root.innerHTML='';reg('ex_key','Üben: Schlüssel',4);
+  const deps=pick([['Damen','Herren','Kinder'],['Lebensmittel','Getränke','Drogerie'],['Möbel','Leuchten','Teppiche'],['Spielwaren','Bücher','Schreibwaren']]);
+  // Fläche
+  const q=[ri(2,8)*50,ri(2,8)*50,ri(2,8)*50];const Q=q[0]+q[1]+q[2];const pq=ri(4,12)*5;const M=Q*pq;const ia=ri(0,2);
+  // Verhältnis
+  const t=[ri(1,5),ri(1,5),ri(1,5)];const T=t[0]+t[1]+t[2];const pt=ri(6,40)*100;const K=T*pt;const ib=ri(0,2);
+  // Personen
+  const m=[ri(2,9),ri(2,9),ri(2,9)];const Mm=m[0]+m[1]+m[2];const pm=ri(3,9)*100;const H=Mm*pm;const ic=ri(0,2);
+  // Prozent
+  const pc=pick([[50,30,20],[40,35,25],[45,30,25],[60,25,15]]);const R=ri(4,30)*1000;const id=ri(0,2);
+  const tasks=[
+   {t:'Die Miete von '+e0(M)+' wird nach Fläche verteilt: '+deps.map((d,i)=>d+' '+q[i]+' m²').join(', ')+'. Wie viel Miete trägt die Abteilung <b>'+deps[ia]+'</b>?',ans:q[ia]*pq,
+    weg:staffel([['','Fläche gesamt',fmt(Q)+' m²'],['',e0(M)+' : '+fmt(Q)+' m² = je m²',e0(pq)],['=',deps[ia]+': '+q[ia]+' × '+e0(pq),e0(q[ia]*pq)]]),hint:'Erst den Preis für einen m² ausrechnen.'},
+   {t:'Die Energiekosten von '+e0(K)+' werden im Verhältnis '+t.join(' : ')+' verteilt ('+deps.join(' : ')+'). Wie viel trägt <b>'+deps[ib]+'</b>?',ans:t[ib]*pt,
+    weg:staffel([['','Teile gesamt',T],['',e0(K)+' : '+T+' = 1 Teil',e0(pt)],['=',deps[ib]+': '+t[ib]+' × '+e0(pt),e0(t[ib]*pt)]]),hint:'Teile addieren, Wert für einen Teil ausrechnen.'},
+   {t:'Die Kosten für die Personalkantine von '+e0(H)+' werden nach der Zahl der Beschäftigten verteilt: '+deps.map((d,i)=>d+' '+m[i]).join(', ')+'. Wie viel trägt <b>'+deps[ic]+'</b>?',ans:m[ic]*pm,
+    weg:staffel([['','Beschäftigte gesamt',Mm],['',e0(H)+' : '+Mm+' = je Person',e0(pm)],['=',deps[ic]+': '+m[ic]+' × '+e0(pm),e0(m[ic]*pm)]])},
+   {t:'Die Werbekosten von '+e0(R)+' werden nach Prozentsätzen verteilt: '+deps.map((d,i)=>d+' '+pc[i]+' %').join(', ')+'. Wie viel trägt <b>'+deps[id]+'</b>?',ans:R*pc[id]/100,
+    weg:staffel([['',e0(R)+' × '+pc[id]+' / 100','' ],['=',deps[id],e0(R*pc[id]/100)]])}];
+  tasks.forEach(x=>root.appendChild(numField(x,f=>{if(f)award('ex_key',1)})));
+  const nb=document.createElement('button');nb.className='sec';nb.textContent='Neue Zahlen (Punkte dieser Übung starten neu)';nb.onclick=build;root.appendChild(nb)}
+ build()})();
+
+/* ---------- Üben 2: BAB Vogel ---------- */
+(function(){const D=['Küche','Wohnen','Garten'];
+ const R=[['Gehälter',150000,'direkt',[60000,50000,40000],[0,0,0]],['Miete',48000,'400 : 200 : 200 m²',[24000,12000,12000],[1,1,1]],['Energie',9000,'4 : 3 : 2',[4000,3000,2000],[1,1,1]],['Werbung',12000,'1 : 1 : 1',[4000,4000,4000],[0,0,0]],['Abschreibungen',21000,'3 : 2 : 2',[9000,6000,6000],[1,1,1]]];
+ const WE=[404000,250000,320000];
+ const inp=(id)=>'<input class="cell" type="text" inputmode="decimal" id="'+id+'">';
+ let h='<tr><th class="l">Kostenart</th><th>Betrag</th><th class="l">Schlüssel</th>'+D.map(d=>'<th>'+d+'</th>').join('')+'</tr>';
+ R.forEach((r,i)=>{h+='<tr><td class="l">'+r[0]+'</td><td>'+e0(r[1])+'</td><td class="l">'+r[2]+'</td>'+r[3].map((v,j)=>'<td'+(r[4][j]?'':' class="giv"')+'>'+(r[4][j]?inp('v'+i+'_'+j):e0(v))+'</td>').join('')+'</tr>'});
+ h+='<tr class="sum"><td class="l">Summe</td><td>240.000 €</td><td></td>'+D.map((d,j)=>'<td>'+inp('s'+j)+'</td>').join('')+'</tr>';
+ h+='<tr><td class="l">Wareneinsatz</td><td></td><td></td>'+WE.map(v=>'<td>'+e0(v)+'</td>').join('')+'</tr>';
+ h+='<tr class="sum"><td class="l">Zuschlagssatz in %</td><td></td><td></td>'+D.map((d,j)=>'<td>'+inp('z'+j)+'</td>').join('')+'</tr>';
+ $('#vg').innerHTML=h;
+ const ids=[];R.forEach((r,i)=>r[4].forEach((f,j)=>{if(f)ids.push('v'+i+'_'+j)}));D.forEach((d,j)=>{ids.push('s'+j)});D.forEach((d,j)=>ids.push('z'+j));
+ reg('ex_vg','Üben: BAB ausfüllen',ids.length);const done={};let first=true;
+ $('#vg_chk').onclick=()=>{let bad=0,empty=0;
+  const val=id=>parseDE($('#'+id).value);
+  // Spaltensummen aus eigenen Werten (Folgefehler)
+  const own=[0,1,2].map(j=>R.reduce((a,r,i)=>a+(r[4][j]?(isNaN(val('v'+i+'_'+j))?0:val('v'+i+'_'+j)):r[3][j]),0));
+  ids.forEach(id=>{const el=$('#'+id);if(done[id])return;const v=val(id);if(isNaN(v)){empty++;return}
+   let ok=false;
+   if(id[0]==='v'){const [i,j]=id.slice(1).split('_').map(Number);ok=Math.abs(v-R[i][3][j])<=0.5}
+   else if(id[0]==='s'){const j=+id[1];const right=R.reduce((a,r)=>a+r[3][j],0);ok=Math.abs(v-right)<=0.5||Math.abs(v-own[j])<=0.5}
+   else{const j=+id[1];const sv=val('s'+j);const right=R.reduce((a,r)=>a+r[3][j],0);ok=Math.abs(v-r2(right*100/WE[j]))<=0.011||(!isNaN(sv)&&Math.abs(v-r2(sv*100/WE[j]))<=0.011)}
+   el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok);
+   if(ok){done[id]=1;el.disabled=true;if(first)award('ex_vg',1)}else bad++});
+  first=false;const fb=$('#vg_fb');const n=Object.keys(done).length;
+  if(n===ids.length){fb.className='fb ok';fb.textContent='✔ Alles richtig ausgefüllt.'}
+  else{fb.className='fb bad';fb.textContent=(bad?bad+' Feld(er) falsch':'')+(bad&&empty?', ':'')+(empty?empty+' Feld(er) leer':'')+'. Korrigiere und prüfe noch einmal (ohne Punkte).'}
+  const w=$('#vg_why');w.innerHTML='<b>Lösungsweg:</b> Miete 48.000 : 800 m² = 60 € je m² → 24.000 / 12.000 / 12.000 €. Energie 9.000 : 9 Teile = 1.000 € → 4.000 / 3.000 / 2.000 €. Abschreibungen 21.000 : 7 Teile = 3.000 € → 9.000 / 6.000 / 6.000 €. Summen 101.000 / 75.000 / 64.000 €. Zuschlagssätze: 101.000 × 100 / 404.000 = 25 %, 75.000 × 100 / 250.000 = 30 %, 64.000 × 100 / 320.000 = 20 %.';
+  if(n===ids.length||!first)w.classList.add('show')};
 })();
 
-/* ===== Übungsmodus: Reiter, Prüfen mit Sicherheitsabfrage, Fortschritt, Ergebnis ===== */
-const RES={};
-function show(tab){
-  if(!TABS.includes(tab)) tab=TABS[0];
-  $$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab?'true':'false'));
-  TABS.forEach(x=>$('#p-'+x).hidden=x!==tab);
-  if(tab==='ergebnis') renderResult();
-  try{history.replaceState(null,'','#'+tab);}catch(e){}
-}
-$$('.tab').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);window.scrollTo({top:$('.masthead').offsetHeight,behavior:'smooth'});}));
-$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);window.scrollTo({top:$('.masthead').offsetHeight});}));
+/* ---------- Üben 3: Zuschlag, Kalkulation, Ergebnis ---------- */
+(function(){const root=$('#ex_num');
+ function build(){root.innerHTML='';reg('ex_num','Üben: Zuschlag und Ergebnis',5);
+  const dep=pick(['Spielwaren','Haushaltswaren','Damenmode','Elektro','Gartenbedarf']);
+  const WE=ri(120,480)*1000;const z=ri(18,45);const HK=Math.round(WE*z/100+ri(-40,40)*100);const Z=r2(HK*100/WE);
+  const bp=ri(1500,12000)/100;const zz=ri(20,45);const g=pick([5,8,10,12,15]);
+  const hk=r2(bp*zz/100),sk=r2(bp+hk),gw=r2(sk*g/100),nv=r2(sk+gw),us=r2(nv*0.19),bv=r2(nv+us);
+  const U=Math.round((WE+HK)*ri(920,1120)/1000/100)*100;const E=U-(WE+HK);const GS=r2(E*100/(WE+HK));
+  const T=[
+   {t:'Die Abteilung <b>'+dep+'</b> hat Handlungskosten von '+e0(HK)+' und einen Wareneinsatz von '+e0(WE)+'. Berechne den Handlungskostenzuschlagssatz.',ans:Z,unit:'%',
+    weg:'<div class="fm">'+frac(e0(HK)+' × 100',e0(WE))+' = '+p2(Z)+'</div>',hint:'Handlungskosten × 100 / Wareneinsatz.'},
+   {t:'Ein Artikel einer anderen Abteilung hat einen Bezugspreis von '+c2(bp)+'. Der Zuschlagssatz beträgt '+zz+' %. Wie hoch sind die Selbstkosten?',ans:sk,
+    weg:staffel([['','Bezugspreis',c2(bp)],['+',zz+' % Handlungskosten',c2(hk)],['=','Selbstkosten',c2(sk)]])},
+   {t:'Kalkuliere weiter mit '+g+' % Gewinn und 19 % Umsatzsteuer. Wie hoch ist der Bruttoverkaufspreis?',ans:bv,tol:0.021,
+    weg:staffel([['','Selbstkosten',c2(sk)],['+',g+' % Gewinn',c2(gw)],['=','Nettoverkaufspreis',c2(nv)],['+','19 % Umsatzsteuer',c2(us)],['=','Bruttoverkaufspreis',c2(bv)]]),hint:'Gewinn auf die Selbstkosten, Umsatzsteuer auf den Nettoverkaufspreis.'},
+   {t:'Die Abteilung <b>'+dep+'</b> (Zahlen aus Aufgabe 1) erzielte Umsatzerlöse von '+e0(U)+'. Wie hoch ist ihr Ergebnis?',ans:E,gv:true,tol:0.5,
+    weg:staffel([['','Wareneinsatz',e0(WE)],['+','Handlungskosten',e0(HK)],['=','Selbstkosten',e0(WE+HK)]])+staffel([['','Umsatzerlöse',e0(U)],['−','Selbstkosten',e0(WE+HK)],['=','Ergebnis',e0(Math.abs(E))+(E>=0?' Gewinn':' Verlust')]])},
+   {t:'Berechne den '+(E>=0?'Gewinnsatz':'Verlustsatz')+' der Abteilung (bezogen auf die Selbstkosten).',ans:Math.abs(GS),unit:'%',
+    weg:'<div class="fm">'+frac(e0(Math.abs(E))+' × 100',e0(WE+HK))+' = '+p2(Math.abs(GS))+'</div>',hint:'Gewinn oder Verlust × 100 / Selbstkosten.'}];
+  T.forEach(x=>root.appendChild(numField(x,f=>{if(f)award('ex_num',1)})));
+  const nb=document.createElement('button');nb.className='sec';nb.textContent='Neue Zahlen (Punkte dieser Übung starten neu)';nb.onclick=build;root.appendChild(nb)}
+ build()})();
 
-function renderTask(el){
-  const id=el.dataset.task,t=T[id];
-  el.className='task';
-  el.innerHTML=`<div class="th"><span class="no">Aufgabe ${t.no}</span><span>${t.pts} ${t.pts===1?'Punkt':'Punkte'}</span></div>
-  <div class="q">${t.q}</div>${taskBody(id,t)}
-  ${t.tip?`<details class="tip"><summary>Tipp anzeigen</summary>${t.tip}</details>`:''}
-  <div class="actions"><button class="btn" data-check="${id}">Prüfen</button></div>
-  <div class="confirm" hidden><p>Antwort wirklich prüfen lassen? Danach kannst du bei dieser Aufgabe nichts mehr ändern.</p><div class="actions" style="margin-top:8px"><button class="btn" data-confirm="${id}">Ja, prüfen</button><button class="btn ghost" data-cancel="${id}">Abbrechen, weiter bearbeiten</button></div></div>
-  <div class="fb" hidden></div>`;
-}
-const taskEl=id=>$(`[data-task="${id}"]`);
-function flash(fb,txt){fb.className='fb part';fb.hidden=false;fb.innerHTML=`<span class="v">${txt}</span>`;}
-function ask(id){const el=taskEl(id),fb=$('.fb',el),m=emptyMsg(id,T[id]);if(m){flash(fb,m);return;}
-  fb.hidden=true;$('[data-check]',el).hidden=true;const c=$('.confirm',el);c.hidden=false;$('[data-confirm]',c).focus();}
-function cancelAsk(id){const el=taskEl(id);$('.confirm',el).hidden=true;const b=$('[data-check]',el);b.hidden=false;b.focus();}
-function check(id){
-  const t=T[id],el=taskEl(id),fb=$('.fb',el);
-  readTask(id,t);const r=gradeTask(id,t);
-  RES[id]={got:r.got,max:t.pts};
-  const v=r.got===t.pts?'ok':r.got>0?'part':'bad';
-  el.classList.add('s-'+v);
-  const head={ok:r.ff?'Richtig – Folgefehler berücksichtigt.':'Richtig!',part:`Teilweise richtig (${f1(r.got)} von ${t.pts} P).`,bad:'Leider falsch.'}[v];
-  let msg='';
-  if(v!=='ok'||r.ff){msg=(r.ff?'<p>Du hast mit deinem eigenen Zwischenergebnis richtig weitergerechnet.</p>':'')+solutionHTML(t)+`<p>${t.ex}</p>`;}
-  else if(t.exOk) msg=`<p>${t.exOk}</p>`;
-  fb.className='fb '+v;fb.hidden=false;fb.innerHTML=`<span class="v">${head}</span>${msg}`;
-  $$('input,select',el).forEach(x=>x.disabled=true);
-  const b=$('[data-check]',el);b.disabled=true;b.textContent='Geprüft';
-  update();
-}
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-check]');if(b&&!b.disabled){ask(b.dataset.check);return;}
-  const y=e.target.closest('[data-confirm]');if(y){const id=y.dataset.confirm,el=taskEl(id);$('.confirm',el).hidden=true;$('[data-check]',el).hidden=false;check(id);return;}
-  const n=e.target.closest('[data-cancel]');if(n)cancelAsk(n.dataset.cancel);});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.task input[type=text]')){e.preventDefault();const b=$('[data-check]',e.target.closest('.task'));if(b&&!b.disabled&&!b.hidden)ask(b.dataset.check);}});
+/* ---------- Üben 4: Richtig/Falsch ---------- */
+mkClassify('ex_tf','Üben: Richtig oder falsch',[
+ {t:'Gemeinkosten lassen sich einer Abteilung direkt zurechnen.',a:1,why:'Falsch. Das gilt für Einzelkosten. Gemeinkosten werden mit Schlüsseln verteilt.'},
+ {t:'Der Verteilungsschlüssel soll möglichst genau zeigen, wer die Kosten verursacht.',a:0,why:'Richtig. Das ist das Verursachungsprinzip.'},
+ {t:'Der Handlungskostenzuschlagssatz bezieht die Handlungskosten auf den Wareneinsatz.',a:0,why:'Richtig. Handlungskosten × 100 / Wareneinsatz.'},
+ {t:'Ein einheitlicher Zuschlag für alle Abteilungen ist genauer als getrennte Zuschläge.',a:1,why:'Falsch. Er ist nur ein Durchschnitt und verzerrt die Preise einzelner Abteilungen.'},
+ {t:'Die Summe aller Abteilungen im BAB muss der Summe der Kostenarten entsprechen.',a:0,why:'Richtig. Das ist die Probe beim BAB.'},
+ {t:'Die Aufwendungen für Waren gehören zu den Gemeinkosten.',a:1,why:'Falsch. Die Ware lässt sich der Abteilung direkt zuordnen: Einzelkosten.'},
+ {t:'Der Gewinnsatz einer Abteilung wird auf ihre Selbstkosten bezogen.',a:0,why:'Richtig. Gewinn × 100 / Selbstkosten.'},
+ {t:'Schließt man eine Abteilung mit Verlust, fallen alle ihr zugerechneten Handlungskosten weg.',a:1,why:'Falsch. Miete oder Werbung für das ganze Haus bleiben und müssen von den anderen Abteilungen getragen werden.'}
+],['richtig','falsch']);
 
-const secIds=s=>Object.keys(T).filter(k=>T[k].sec===s);
-const secMax=s=>secIds(s).reduce((a,k)=>a+T[k].pts,0);
-const secGot=s=>secIds(s).filter(k=>RES[k]).reduce((a,k)=>a+RES[k].got,0);
-const TOTAL=Object.values(T).reduce((a,t)=>a+t.pts,0);
-function update(){
-  const got=Object.values(RES).reduce((a,r)=>a+r.got,0),done=Object.values(RES).reduce((a,r)=>a+r.max,0);
-  $('#barFill').style.width=(done/TOTAL*100)+'%';
-  $('#barTxt').textContent=`${f1(got)} / ${f1(done)} P · ${Object.keys(RES).length}/${Object.keys(T).length} Aufgaben`;
-  Object.keys(SECS).forEach(s=>{const b=$(`[data-badge="${s}"]`),ids=secIds(s),d=ids.filter(k=>RES[k]).length;
-    if(b){b.textContent=`${d}/${ids.length}`;b.classList.toggle('full',d===ids.length);}
-    const sp=$(`[data-secpts="${s}"]`);if(sp)sp.textContent=`${f1(secGot(s))} von ${secMax(s)} Punkten`;});
-  if(typeof onUpdate==='function') onUpdate();
-}
-function renderResult(){
-  const got=Object.values(RES).reduce((a,r)=>a+r.got,0),cnt=Object.keys(RES).length,all=Object.keys(T).length,p=got/TOTAL*100,g=noteOf(p);
-  $('#e-note').textContent=cnt?g:'–';
-  $('#e-pts').textContent=`${f1(got)} von ${TOTAL} Punkten`;
-  $('#e-pct').textContent=cnt?`${p.toLocaleString('de-DE',{maximumFractionDigits:1})} % · Note ${g} (${NOTE_TXT[g]})`:'Noch keine Aufgabe geprüft.';
-  $('#e-msg').textContent=!cnt?'Starte mit Kapitel 1.':cnt<all?`Du hast ${cnt} von ${all} Aufgaben bearbeitet. Die Note bezieht sich auf alle ${TOTAL} Punkte.`:
-    g<=2?'Stark! Du beherrschst das Thema sicher.':g<=4?'Solide Basis. Schau dir die Erklärungen zu deinen Fehlern noch einmal an.':'Arbeite die Kapitel noch einmal durch und nutze die Rechner zum Üben.';
-  let h='<tr><th>Kapitel</th><th class="n">Aufgaben</th><th class="n">Punkte</th><th class="n">Anteil</th></tr>';
-  Object.keys(SECS).forEach(s=>{const ids=secIds(s),d=ids.filter(k=>RES[k]).length,m=secMax(s),gg=secGot(s);
-    h+=`<tr><td>${SECS[s]}</td><td class="n">${d}/${ids.length}</td><td class="n">${f1(gg)} / ${m}</td><td class="n">${Math.round(gg/m*100)} %</td></tr>`;});
-  h+=`<tr class="sum"><td>Gesamt</td><td class="n">${cnt}/${all}</td><td class="n">${f1(got)} / ${TOTAL}</td><td class="n">${Math.round(p)} %</td></tr>`;
-  $('#e-tbl').innerHTML=h;
-  const wrong=Object.keys(RES).filter(k=>RES[k].got<RES[k].max);
-  $('#e-open').innerHTML=wrong.length?`<h3>Noch einmal ansehen</h3><p>${wrong.map(k=>`<button class="chip" data-jump="${k}">Aufgabe ${T[k].no}</button>`).join(' ')}</p>`:'';
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const id=b.dataset.jump;show(T[id].sec);setTimeout(()=>taskEl(id).scrollIntoView({behavior:'smooth',block:'center'}),30);});
-let armedReset=false;
-$('#resetBtn').addEventListener('click',()=>{
-  if(!armedReset){armedReset=true;$('#resetBtn').textContent='Wirklich alles löschen?';$('#resetHint').textContent='Zum Bestätigen noch einmal tippen.';setTimeout(()=>{armedReset=false;$('#resetBtn').textContent='Alle Antworten zurücksetzen';$('#resetHint').textContent='';},4000);return;}
-  armedReset=false;Object.keys(RES).forEach(k=>delete RES[k]);Object.keys(ANS).forEach(k=>delete ANS[k]);
-  $$('[data-task]').forEach(renderTask);$('#resetBtn').textContent='Alle Antworten zurücksetzen';$('#resetHint').textContent='Alle Antworten wurden gelöscht.';update();renderResult();
-});
-$$('[data-task]').forEach(renderTask);update();
-show((location.hash||'').slice(1)||TABS[0]);
+/* ---------- Üben 5: Beurteilen ---------- */
+mkMC('ex_deut','Üben: Beurteilen',[
+ {q:'Herr Lange kalkuliert Laufschuhe weiter mit 31 % statt mit 40 %. Was ist die Folge?',o:['Die Schuhe werden zu billig angeboten; ein Teil der Handlungskosten wird nicht gedeckt.','Die Schuhe werden zu teuer angeboten; die Kundschaft kauft dann woanders ein.','Der Verkaufspreis ändert sich nicht, nur die Umsatzsteuer wird anders berechnet.','Die Schuhe werden zu billig angeboten; dafür sinkt der Wareneinsatz der Abteilung.'],e:'Mit 31 % fehlen je 80 € Bezugspreis 7,20 € Handlungskosten.'},
+ {q:'Warum hat die Schuhabteilung den höchsten Zuschlagssatz?',o:['Sie verursacht im Verhältnis zu ihrem Wareneinsatz die meisten Handlungskosten.','Sie hat den höchsten Wareneinsatz und damit automatisch die meisten Kosten.','Sie hat die größte Verkaufsfläche und deshalb den höchsten Umsatz im Haus.','Sie verursacht insgesamt die meisten Handlungskosten aller Abteilungen.'],e:'Die meisten Handlungskosten insgesamt hat die Bekleidung (161.500 €) – aber auf viel mehr Wareneinsatz verteilt.'},
+ {q:'Für die Heizkosten gibt es keine eigenen Zähler. Welcher Schlüssel passt am besten?',o:['Die beheizte Fläche der Abteilungen in m²','Die Zahl der Beschäftigten je Abteilung','Der Umsatz der Abteilungen im Vorjahr','Gleichmäßig auf alle Abteilungen, 1 : 1 : 1'],e:'Wer mehr Fläche hat, muss mehr Raum heizen.'},
+ {q:'Die Schuhabteilung macht 14.000 € Verlust. Was ist ein sinnvoller erster Schritt?',o:['Die Preise mit dem richtigen Zuschlag neu kalkulieren und die Kosten der Abteilung prüfen','Die Abteilung sofort schließen, damit ihre Handlungskosten vollständig wegfallen','Den Zuschlag aller Abteilungen auf 40 % anheben, damit alle gleich behandelt werden','Den Wareneinsatz der Schuhabteilung senken, indem weniger Schuhe verkauft werden'],e:'Ein Teil der Kosten bleibt auch nach einer Schließung. Erst kalkulieren und Kosten prüfen.'},
+ {q:'Der Gewinnsatz der Bekleidung beträgt 7,74 %. Was bedeutet das?',o:['Auf 100 € Selbstkosten kommen 7,74 € Gewinn.','Auf 100 € Umsatz kommen 7,74 € Gewinn.','Die Handlungskosten betragen 7,74 % des Wareneinsatzes.','Der Umsatz ist um 7,74 % höher als im Vorjahr.'],e:'Der Gewinnsatz wird auf die Selbstkosten bezogen.'}
+]);
 
-})();
+/* ---------- Begriffe ---------- */
+const CARDS=[
+ ['Einzelkosten','Kosten, die einer Abteilung oder einem Artikel direkt zugerechnet werden können, vor allem der Wareneinsatz.'],
+ ['Gemeinkosten','Kosten, die für mehrere Abteilungen gemeinsam anfallen, z. B. Miete. Sie werden mit Schlüsseln verteilt.'],
+ ['Handlungskosten','Die Gemeinkosten eines Handelsbetriebs: Gehälter, Miete, Energie, Werbung, Abschreibungen usw.'],
+ ['Kostenart','Welche Kosten angefallen sind, z. B. Miete oder Gehälter.'],
+ ['Kostenstelle','Wo die Kosten angefallen sind, im Einzelhandel meist eine Abteilung, Warengruppe oder Filiale.'],
+ ['Verteilungsschlüssel','Größe, nach der Gemeinkosten verteilt werden, z. B. Fläche, Verbrauch oder ein Verhältnis.'],
+ ['Verursachungsprinzip','Jede Kostenstelle soll die Kosten tragen, die sie verursacht hat.'],
+ ['Betriebsabrechnungsbogen (BAB)','Tabelle, in der die Gemeinkosten auf die Kostenstellen verteilt werden.'],
+ ['Wareneinsatz','Einstandswert der verkauften Waren in einem Zeitraum.'],
+ ['Handlungskostenzuschlagssatz','Handlungskosten × 100 / Wareneinsatz. Er wird in der Kalkulation auf den Bezugspreis aufgeschlagen.'],
+ ['Bezugspreis','Einstandspreis einer Ware: Einkaufspreis nach Rabatt und Skonto plus Bezugskosten.'],
+ ['Selbstkosten','Bezugspreis bzw. Wareneinsatz plus Handlungskosten.'],
+ ['Gewinn-/Verlustsatz','Gewinn oder Verlust × 100 / Selbstkosten.']];
+(function(){const root=$('#cards');root.className='cards';root.innerHTML=CARDS.map(c=>'<div class="fc" data-f="0">'+esc(c[0])+'</div>').join('');
+ $$('.fc',root).forEach((el,i)=>el.onclick=()=>{const f=el.dataset.f==='0';el.dataset.f=f?'1':'0';el.classList.toggle('back',f);el.textContent=f?CARDS[i][1]:CARDS[i][0]})})();
+mkMC('ex_bq','Begriffe-Quiz',[
+ {q:'Was sind Einzelkosten?',o:['Kosten, die einer Abteilung direkt zugerechnet werden können','Kosten, die für mehrere Abteilungen gemeinsam anfallen','Kosten, die nur einmal im Geschäftsjahr anfallen','Kosten, die mit einem Schlüssel verteilt werden müssen'],e:'Im Handel vor allem der Wareneinsatz.'},
+ {q:'Was sind Gemeinkosten?',o:['Kosten, die für mehrere Abteilungen gemeinsam anfallen','Kosten, die einer Abteilung direkt zugerechnet werden können','Kosten, die nur in einer einzigen Abteilung entstehen','Kosten, die der Kunde zusätzlich zum Preis bezahlt'],e:'Sie werden im BAB mit Schlüsseln verteilt.'},
+ {q:'Was beschreibt eine Kostenstelle?',o:['Wo im Betrieb die Kosten angefallen sind','Welche Kosten im Betrieb angefallen sind','Wofür die Kosten angefallen sind','Wann die Kosten bezahlt wurden'],e:'Im Einzelhandel meist eine Abteilung oder Filiale.'},
+ {q:'Was besagt das Verursachungsprinzip?',o:['Jede Kostenstelle trägt die Kosten, die sie verursacht hat.','Jede Kostenstelle trägt den gleichen Anteil an allen Kosten.','Jede Kostenstelle trägt die Kosten nach ihrem Umsatzanteil.','Jede Kostenstelle trägt nur die Kosten ihrer Mitarbeiter.'],e:'Darum sucht man für jede Kostenart einen passenden Schlüssel.'},
+ {q:'Wie berechnest du den Handlungskostenzuschlagssatz?',o:['Handlungskosten × 100 / Wareneinsatz','Wareneinsatz × 100 / Handlungskosten','Handlungskosten × 100 / Umsatzerlöse','Handlungskosten × 100 / Selbstkosten'],e:'Die Handlungskosten werden auf den Wareneinsatz bezogen.'},
+ {q:'Was sind Selbstkosten einer Abteilung?',o:['Wareneinsatz plus Handlungskosten','Umsatzerlöse minus Handlungskosten','Wareneinsatz minus Handlungskosten','Umsatzerlöse plus Wareneinsatz'],e:'Alle Kosten, die die Abteilung verursacht.'},
+ {q:'Was ist ein Verteilungsschlüssel?',o:['Eine Größe, nach der Gemeinkosten auf Kostenstellen verteilt werden','Ein fester Prozentsatz, der auf den Bezugspreis aufgeschlagen wird','Eine Liste, in der alle Einzelkosten einer Abteilung stehen','Ein Code, mit dem die Kasse Waren einer Abteilung zuordnet'],e:'Zum Beispiel Fläche, Verbrauch oder ein Verhältnis.'},
+ {q:'Was zeigt der Betriebsabrechnungsbogen?',o:['Wie sich die Gemeinkosten auf die Kostenstellen verteilen','Wie sich der Umsatz auf die einzelnen Monate verteilt','Wie sich die Einzelkosten auf die Lieferanten verteilen','Wie sich der Gewinn auf die Gesellschafter verteilt'],e:'Daraus ergeben sich die Zuschlagssätze.'},
+ {q:'Worauf wird der Gewinnsatz einer Abteilung bezogen?',o:['Auf die Selbstkosten','Auf die Umsatzerlöse','Auf den Wareneinsatz','Auf die Handlungskosten'],e:'Gewinn × 100 / Selbstkosten.'},
+ {q:'Was gehört im Einzelhandel typischerweise zu den Handlungskosten?',o:['Gehälter, Miete, Energie und Werbung','Aufwendungen für Waren und Bezugskosten','Umsatzerlöse und Zinserträge','Umsatzsteuer und Vorsteuer'],e:'Handlungskosten sind die Gemeinkosten des Handels.'}
+]);
+
+/* ---------- Ich kann ---------- */
+(function(){const K=['Einzelkosten und Gemeinkosten unterscheiden.','für eine Kostenart einen passenden Verteilungsschlüssel auswählen.','Gemeinkosten nach Fläche, Verhältnis oder Prozentsätzen verteilen.','einen BAB aufstellen und mit der Probe prüfen.','den Handlungskostenzuschlagssatz berechnen.','mit dem Zuschlagssatz einen Verkaufspreis kalkulieren.','das Ergebnis und den Gewinnsatz einer Abteilung berechnen und beurteilen.'];
+ let st={};try{st=JSON.parse(localStorage.getItem('bab_v3_kann')||'{}')}catch(e){}
+ const root=$('#kann');root.innerHTML=K.map((t,i)=>'<div class="kc"><span>Ich kann '+t+'</span><button data-i="'+i+'" data-v="g">🟢 sicher</button><button data-i="'+i+'" data-v="y">🟡 fast</button><button data-i="'+i+'" data-v="r">🔴 noch nicht</button></div>').join('');
+ const paint=()=>$$('.kc button',root).forEach(b=>b.classList.toggle('on',st[b.dataset.i]===b.dataset.v));
+ $$('.kc button',root).forEach(b=>b.onclick=()=>{st[b.dataset.i]=b.dataset.v;try{localStorage.setItem('bab_v3_kann',JSON.stringify(st))}catch(e){}paint()});paint()})();
+
+/* ---------- Erklärungen zum Antippen ---------- */
+const GL=[
+ ['Abteilungen','Teilbereiche eines Geschäfts, z. B. Schuhabteilung. Im BAB sind sie die Kostenstellen.'],
+ ['Controllerin','Mitarbeiterin, die die Zahlen des Betriebs auswertet und die Geschäftsleitung berät.'],
+ ['Handlungskosten','Die Gemeinkosten im Handel: Gehälter, Miete, Strom, Werbung usw.'],
+ ['Bezugspreis','Was eine Ware im Einkauf wirklich kostet: Einkaufspreis nach Rabatt und Skonto plus Bezugskosten.'],
+ ['Saison','Ein Verkaufsabschnitt im Jahr, z. B. Frühjahr/Sommer.'],
+ ['Gemeinkosten','Kosten, die mehrere Abteilungen gemeinsam verursachen.'],
+ ['Einzelkosten','Kosten, die man genau einer Abteilung oder Ware zuordnen kann.'],
+ ['Wareneinsatz','Der Einkaufswert der Waren, die verkauft wurden.'],
+ ['Verursachungsprinzip','Grundsatz: Wer Kosten verursacht, soll sie auch tragen.'],
+ ['Gehaltslisten','Aufstellungen, aus denen hervorgeht, wer wie viel Gehalt bekommt.'],
+ ['Abschreibungen','Der Wertverlust von Gegenständen wie Regalen oder Kassen, weil sie älter und abgenutzt werden.'],
+ ['Verhältnis','Angabe wie 2 : 1 : 1 – die erste Abteilung bekommt doppelt so viel wie jede der anderen.'],
+ ['Zähler','Messgerät, das zeigt, wie viel Strom verbraucht wurde.'],
+ ['Kostenstellen','Bereiche, in denen Kosten anfallen, im Einzelhandel meist Abteilungen oder Filialen.'],
+ ['Kostenarten','Die Art der Kosten, z. B. Miete, Gehälter, Strom.'],
+ ['Geschäftsjahr','Zeitraum von zwölf Monaten, für den ein Betrieb abrechnet.'],
+ ['Selbstkosten','Alle Kosten einer Ware oder Abteilung: Bezugspreis bzw. Wareneinsatz plus Handlungskosten.'],
+ ['Umsatzerlöse','Einnahmen aus dem Verkauf der Waren, ohne Umsatzsteuer.'],
+ ['Nettoverkaufspreis','Verkaufspreis ohne Umsatzsteuer.'],
+ ['Bruttoverkaufspreis','Verkaufspreis mit Umsatzsteuer – das zahlt die Kundschaft.'],
+ ['Umsatzsteuer','Steuer auf den Verkaufspreis, die der Händler an das Finanzamt weitergibt.'],
+ ['kalkulieren','Den Verkaufspreis Schritt für Schritt ausrechnen.'],
+ ['Kalkulation','Die schrittweise Berechnung des Verkaufspreises.'],
+ ['Zuschlag','Ein Prozentsatz, der auf einen Betrag aufgeschlagen wird.'],
+ ['Provision','Bezahlung, die jemand für die Vermittlung eines Geschäfts bekommt.'],
+ ['Gewerbesteuer','Steuer, die Betriebe an die Gemeinde zahlen.'],
+ ['Probe','Eine Kontrollrechnung, mit der du prüfst, ob dein Ergebnis stimmt.'],
+ ['Folgefehler','Ein Fehler, der nur entsteht, weil ein früheres Ergebnis falsch war. Rechnest du damit richtig weiter, zählt der Schritt.'],
+ ['Deckungsbeitragsrechnung','Ein Verfahren, mit dem man prüft, ob sich ein Produkt oder eine Abteilung trotz Verlust noch lohnt.'],
+ ['Einrichtung','Regale, Theken, Kassen und Möbel in einem Geschäft.']];
+(function(){const map={};GL.forEach(g=>map[g[0].toLowerCase()]=g[1]);
+ const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+GL.map(g=>g[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÄÖÜäöüß])','gi');
+ const skip=n=>{for(let p=n.parentNode;p&&p!==document.body;p=p.parentNode){const t=p.tagName;if(/^(BUTTON|SCRIPT|STYLE|H1|H2|H3|INPUT|SELECT|SUMMARY|TABLE)$/.test(t)||p.classList.contains('tt')||p.classList.contains('fc')||p.classList.contains('opts')||p.classList.contains('hotinfo')||p.classList.contains('fm'))return true}return false};
+ $$('section').forEach(sec=>{const seen={};
+  const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{if(!n.nodeValue||n.nodeValue.length<3||skip(n))return;const txt=n.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+   while((m=re.exec(txt))){const term=m[2],k=term.toLowerCase();if(seen[k]||!map[k])continue;seen[k]=1;frag=frag||document.createDocumentFragment();
+    const st=m.index+m[1].length;frag.appendChild(document.createTextNode(txt.slice(last,st)));const s=document.createElement('span');s.className='tt';s.tabIndex=0;s.dataset.tip=map[k];s.textContent=term;frag.appendChild(s);last=st+term.length}
+   if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));n.parentNode.replaceChild(frag,n)}})});
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tt');$$('.tt.show').forEach(x=>{if(x!==t)x.classList.remove('show')});if(t)t.classList.toggle('show')})})();
+renderPts();
 </script>
 </body>
 </html>
