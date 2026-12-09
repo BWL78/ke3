@@ -574,7 +574,9 @@ function flash(fb,txt){fb.className='fb part';fb.hidden=false;fb.innerHTML=`<spa
 function ask(id){const el=taskEl(id),fb=$('.fb',el),m=emptyMsg(id,T[id]);if(m){flash(fb,m);return;}
   fb.hidden=true;$('[data-check]',el).hidden=true;const c=$('.confirm',el);c.hidden=false;$('[data-confirm]',c).focus();}
 function cancelAsk(id){const el=taskEl(id);$('.confirm',el).hidden=true;const b=$('[data-check]',el);b.hidden=false;b.focus();}
-function check(id){
+window.__ke3Cx={RES:RES,T:T,update:function(){update()},show:function(t){show(t)},renderTask:function(e){renderTask(e)}};
+function check(id){if(window.__ke3C)return window.__ke3C(id,check0);return check0(id)}
+function check0(id){
   const t=T[id],el=taskEl(id),fb=$('.fb',el);
   readTask(id,t);const r=gradeTask(id,t);
   RES[id]={got:r.got,max:t.pts};
@@ -635,5 +637,173 @@ show((location.hash||'').slice(1)||TABS[0]);
 
 })();
 </script>
+<!-- KE3-ZUSATZ -->
+<script>window.KE3_SUMMARY={"title": "Kennzahlen und Controlling", "file": "Kennzahlen_Controlling_Zusammenfassung", "blocks": [{"h": "Controlling"}, {"p": "Controlling heißt steuern: Ziele planen (Soll), Ist-Werte erfassen, vergleichen, Ursachen analysieren, Maßnahmen ergreifen."}, {"f": "Abweichung = Ist − Soll"}, {"frac": ["Abweichung in %", "Abweichung × 100", "Soll"]}, {"h": "Rentabilität und Wirtschaftlichkeit"}, {"frac": ["Eigenkapitalrentabilität", "Gewinn × 100", "Eigenkapital"]}, {"frac": ["Gesamtkapitalrentabilität", "(Gewinn + Fremdkapitalzinsen) × 100", "Eigenkapital + Fremdkapital"]}, {"frac": ["Umsatzrentabilität", "Gewinn × 100", "Umsatzerlöse"]}, {"frac": ["EK-Rentabilität (Einzelunternehmen)", "(Gewinn − Unternehmerlohn) × 100", "Eigenkapital"]}, {"frac": ["Wirtschaftlichkeit", "Leistungen", "Kosten"]}, {"h": "Handelsspanne"}, {"f": "Rohgewinn = Umsatzerlöse − Wareneinsatz"}, {"frac": ["Handelsspanne", "Rohgewinn × 100", "Umsatzerlöse"]}, {"h": "Produktivität"}, {"frac": ["Umsatz je m² Verkaufsfläche", "Umsatz", "Verkaufsfläche in m²"]}, {"frac": ["Umsatz je Mitarbeiter", "Umsatz", "Anzahl der Vollzeitkräfte"]}, {"frac": ["durchschnittlicher Kundeneinkauf", "Umsatz", "Anzahl der Kunden"]}, {"h": "Lagerkennzahlen"}, {"frac": ["durchschnittlicher Lagerbestand", "Anfangsbestand + Schlussbestand", "2"]}, {"frac": ["Lagerumschlagshäufigkeit", "Wareneinsatz", "durchschnittlicher Lagerbestand"]}, {"frac": ["durchschnittliche Lagerdauer", "360", "Lagerumschlagshäufigkeit"]}, {"frac": ["Lagerzinssatz", "Jahreszinssatz × durchschnittliche Lagerdauer", "360"]}, {"m": "Kennzahlen sagen erst im Vergleich etwas aus: mit Vorjahr, Plan, anderer Filiale oder Branche. Hohe Umschlagshäufigkeit = kurze Lagerdauer = wenig gebundenes Kapital.", "mt": "Merke"}], "foot": "KE3 · Lernfeld 11 · Zusammenfassung zur Selbstlernseite · Grundlage: Blickfeld Einzelhandel 3 (Merkur)"};</script>
+<script>
+/* ===== KE3-Zusatz: PDF-Zusammenfassung und „Noch einmal üben“ (09.12.2026) ===== */
+(function(){
+'use strict';
+var W=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 556, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 556, 611, 556, 556, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 556, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500],WB=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 761, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556];
+var SUM=window.KE3_SUMMARY||null;
+/* ---------- Text nach Windows-1252 ---------- */
+var C1252={0x20AC:0x80,0x201A:0x82,0x0192:0x83,0x201E:0x84,0x2026:0x85,0x2020:0x86,0x2021:0x87,0x02C6:0x88,0x2030:0x89,0x0160:0x8A,0x2039:0x8B,0x0152:0x8C,0x017D:0x8E,0x2018:0x91,0x2019:0x92,0x201C:0x93,0x201D:0x94,0x2022:0x95,0x2013:0x96,0x2014:0x97,0x02DC:0x98,0x2122:0x99,0x0161:0x9A,0x203A:0x9B,0x0153:0x9C,0x017E:0x9E,0x0178:0x9F};
+var REPL={'−':'-','≤':'<=','≥':'>=','→':'->','←':'<-','₂':'2','²':'²','⁄':'/','≠':'<>','≈':'~','✔':'','✓':'','✗':'',' ':' ',' ':' ',' ':' ','‑':'-','‐':'-','­':''};
+function enc(s){s=String(s).replace(/m\u00b2/g,'qm').replace(/\u00b2/g,'2').replace(/\u00b7/g,'|');var o='';for(var i=0;i<s.length;i++){var ch=s[i],c=s.charCodeAt(i);if(REPL[ch]!=null){o+=REPL[ch];continue}
+ if(c<128||(c>=0xA0&&c<256))o+=ch;else if(C1252[c])o+=String.fromCharCode(C1252[c]);else if(c>=0xD800&&c<0xDC00){i++}else o+='?'}return o}
+function tw(s,size,bold){var a=bold?WB:W,w=0;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);w+=(c>=32&&c<256)?a[c-32]:556}return w*size/1000}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)')}
+function wrap(s,size,bold,width){var words=enc(s).split(/ +/),lines=[],cur='';words.forEach(function(w){var t=cur?cur+' '+w:w;if(tw(t,size,bold)<=width||!cur)cur=t;else{lines.push(cur);cur=w}});if(cur)lines.push(cur);return lines.length?lines:['']}
+/* ---------- PDF ---------- */
+function buildPDF(S){
+ var PW=595.28,PH=841.89,ML=50,MR=50,MT=55,MB=55,CW=PW-ML-MR;
+ var pages=[],ops,y;
+ var BLUE='0.086 0.314 0.478',GRAY='0.38 0.42 0.47',HL='0.90 0.94 0.976',WARM='1 0.953 0.863';
+ function newPage(){ops=[];pages.push(ops);y=PH-MT}
+ function txt(x,yy,s,size,bold,color){ops.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+(color||'0 0 0')+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' Td ('+esc(s)+') Tj ET')}
+ function line(x1,y1,x2,y2,w,color){ops.push((color||'0 0 0')+' RG '+(w||0.6)+' w '+x1.toFixed(2)+' '+y1.toFixed(2)+' m '+x2.toFixed(2)+' '+y2.toFixed(2)+' l S')}
+ function rect(x,yy,w,h,color){ops.push(color+' rg '+x.toFixed(2)+' '+yy.toFixed(2)+' '+w.toFixed(2)+' '+h.toFixed(2)+' re f')}
+ function need(h){if(y-h<MB){newPage()}}
+ newPage();
+ // Kopf
+ var tl=wrap(S.title,18,true,CW);need(tl.length*22+30);
+ tl.forEach(function(l){txt(ML,y-16,l,18,true,BLUE);y-=22});
+ if(S.sub){wrap(S.sub,10,false,CW).forEach(function(l){txt(ML,y-10,l,10,false,GRAY);y-=13})}
+ y-=4;line(ML,y,PW-MR,y,1.2,BLUE);y-=14;
+ (S.blocks||[]).forEach(function(b){
+  if(b.h){need(80);y-=6;wrap(b.h,13,true,CW).forEach(function(l){txt(ML,y-12,l,13,true,BLUE);y-=17});y-=2}
+  else if(b.p){var L=wrap(b.p,10.5,false,CW);L.forEach(function(l){need(14);txt(ML,y-10.5,l,10.5);y-=14});y-=5}
+  else if(b.ul){b.ul.forEach(function(it){var L=wrap(it,10.5,false,CW-14);need(L.length*14);txt(ML+2,y-10.5,'\x95',10.5);L.forEach(function(l){txt(ML+14,y-10.5,l,10.5);y-=14})});y-=5}
+  else if(b.m){var L=wrap(b.m,10.5,false,CW-24),tl2=b.mt?wrap(b.mt,10.5,true,CW-24):[];var h=(L.length+tl2.length)*14+12;need(h+6);rect(ML,y-h,CW,h,b.warm?WARM:HL);rect(ML,y-h,3,h,b.warm?'0.85 0.54 0':BLUE);var yy=y-6;
+   tl2.forEach(function(l){txt(ML+12,yy-10.5,l,10.5,true);yy-=14});L.forEach(function(l){txt(ML+12,yy-10.5,l,10.5);yy-=14});y-=h+8}
+  else if(b.frac){var lab=enc(b.frac[0]+' = '),n=enc(b.frac[1]),d=enc(b.frac[2]),s=10.5;var lw=tw(lab,s,true),fw=Math.max(tw(n,s),tw(d,s))+8;
+   if(lw+fw>CW){need(48);txt(ML,y-10.5,lab,s,true);y-=16;lw=0}else need(36);var x=ML+lw;txt(ML,y-18,lab,s,true);
+   txt(x+(fw-tw(n,s))/2,y-11,n,s);line(x,y-15,x+fw,y-15,0.8);txt(x+(fw-tw(d,s))/2,y-27,d,s);y-=38}
+  else if(b.f){var L=wrap(b.f,10.5,true,CW);L.forEach(function(l){need(15);txt(ML,y-10.5,l,10.5,true);y-=15});y-=4}
+  else if(b.st){var rows=b.st,s=10.5,colV=ML+330;need(rows.length*15+6);rows.forEach(function(r){var sum=r[0]==='=';if(sum)line(ML+14,y-1,colV,y-1,0.8);
+    if(r[0])txt(ML,y-11,enc(r[0]),s,true,BLUE);var lab=enc(r[1]);txt(ML+16,y-11,lab,s,sum);if(r[2]){var v=enc(r[2]);txt(colV-tw(v,s,sum),y-11,v,s,sum)}y-=15});y-=8}
+  else if(b.tab){var hd=b.tab.h,rs=b.tab.r,n=hd.length,s=9.5;var mx=[];for(var i=0;i<n;i++){var m=tw(enc(hd[i]),s,true);rs.forEach(function(r){m=Math.max(m,tw(enc(r[i]||''),s))});mx.push(Math.min(m+10,260))}
+   var tot=mx.reduce(function(a,c){return a+c},0),cw=mx.map(function(m){return m*CW/tot});
+   function row(cells,bold,shade){var ls=cells.map(function(c,i){return wrap(c||'',s,bold,cw[i]-8)});var h=Math.max.apply(null,ls.map(function(l){return l.length}))*12.5+6;need(h);
+    if(shade)rect(ML,y-h,CW,h,HL);var x=ML;ls.forEach(function(L,i){var yy=y-3;L.forEach(function(l){var right=(i>0&&/^[-+−]?[\d.,]+( ?%| ?€)?$/.test(cells[i]||''));txt(right?x+cw[i]-4-tw(l,s,bold):x+4,yy-9.5,l,s,bold);yy-=12.5});x+=cw[i]});line(ML,y-h,ML+CW,y-h,0.4,'0.7 0.74 0.8');y-=h}
+   need(20);row(hd,true,true);rs.forEach(function(r){row(r,false,false)});y-=8}
+ });
+ // Fußzeilen
+ pages.forEach(function(o,i){var f=enc((S.foot||'')+'  ·  Seite '+(i+1)+' von '+pages.length);o.push('BT /F1 8 Tf '+GRAY+' rg '+ML+' 30 Td ('+esc(f)+') Tj ET')});
+ // zusammensetzen
+ var objs=[],out='%PDF-1.4\n%\xE2\xE3\xCF\xD3\n',offs=[];
+ function add(s){objs.push(s);return objs.length}
+ var font1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+ var font2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ var pagesId=objs.length+1;objs.push(null);
+ var kids=[];
+ pages.forEach(function(o){var c=o.join('\n');var cid=add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream');
+  kids.push(add('<< /Type /Page /Parent '+pagesId+' 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 '+font1+' 0 R /F2 '+font2+' 0 R >> >> /Contents '+cid+' 0 R >>'))});
+ objs[pagesId-1]='<< /Type /Pages /Kids ['+kids.map(function(k){return k+' 0 R'}).join(' ')+'] /Count '+kids.length+' >>';
+ var cat=add('<< /Type /Catalog /Pages '+pagesId+' 0 R >>');
+ var info=add('<< /Title ('+esc(enc(S.title))+') /Producer (KE3 Selbstlernseite) >>');
+ objs.forEach(function(o,i){offs.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ var xref=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+ offs.forEach(function(o){out+=('0000000000'+o).slice(-10)+' 00000 n \n'});
+ out+='trailer\n<< /Size '+(objs.length+1)+' /Root '+cat+' 0 R /Info '+info+' 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+ var bytes=new Uint8Array(out.length);for(var k=0;k<out.length;k++)bytes[k]=out.charCodeAt(k)&255;
+ return new Blob([bytes],{type:'application/pdf'});
+}
+function downloadPDF(){if(!SUM)return;try{var blob=buildPDF(SUM);var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=(SUM.file||'Zusammenfassung')+'.pdf';document.body.appendChild(a);a.click();
+ setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(url)},4000)}catch(e){alert('Das PDF konnte nicht erstellt werden.')}}
+window.KE3_buildPDF=buildPDF;
+/* ---------- Stil ---------- */
+var css=document.createElement('style');
+css.textContent='.ke3-pdf{position:fixed;right:14px;bottom:14px;z-index:200;background:#16507a;color:#fff;border:0;border-radius:999px;padding:10px 15px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}'+
+'.ke3-pdf2{background:#16507a;color:#fff;border:0;border-radius:9px;padding:9px 15px;font:600 15px system-ui,-apple-system,sans-serif;cursor:pointer;margin:6px 0}'+
+'.ke3-rep{background:#fff;color:#18222e;border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.09);border:2px solid #d98a00;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}'+
+'.ke3-rep h2{font-size:1.15rem;margin:0 0 .3em;color:#9a5d00}.ke3-rep .ri{border-top:1px solid #dde3ea;padding:10px 0}.ke3-rep .rq{font-weight:600;margin-bottom:4px}'+
+'.ke3-rep .ro button{display:block;width:100%;text-align:left;background:#f3f6f9;color:#18222e;border:1px solid #8a96a3;border-radius:9px;padding:8px 11px;margin:5px 0;font:inherit;cursor:pointer}'+
+'.ke3-rep .ro button.r{background:#e5f5ea;border-color:#1b7f3b;font-weight:700}.ke3-rep .ro button.w{background:#fdeceb;border-color:#b3261e;text-decoration:line-through}'+
+'.ke3-rep input{padding:7px 9px;border:1px solid #8a96a3;border-radius:8px;font-size:1rem;width:140px;background:#f3f6f9;color:#18222e}'+
+'.ke3-rep .bt{background:#16507a;color:#fff;border:0;border-radius:8px;padding:7px 13px;margin:4px 6px 4px 0;font:600 14px system-ui,sans-serif;cursor:pointer}.ke3-rep .bt.s{background:transparent;color:#16507a;border:1px solid #16507a}'+
+'.ke3-rep .gvb button{background:#f3f6f9;color:#18222e;border:1px solid #8a96a3;border-radius:8px;padding:6px 10px;margin:0 4px 0 0;font:inherit;cursor:pointer}.ke3-rep .gvb button.on{border:2px solid #16507a;font-weight:700}'+
+'.ke3-rep .fb{margin-top:5px;font-size:.93rem}.ke3-rep .ok{color:#1b7f3b;font-weight:600}.ke3-rep .no{color:#b3261e;font-weight:600}.ke3-rep .sm{color:#5b6877;font-size:.88rem}'+
+'.ke3-rep table{border-collapse:collapse;margin:6px 0}.ke3-rep td{padding:2px 8px;border-bottom:1px solid #dde3ea}'+
+'@media(prefers-color-scheme:dark){.ke3-rep{background:#1a232d;color:#e6ecf3}.ke3-rep .ro button,.ke3-rep input,.ke3-rep .gvb button{background:#111820;color:#e6ecf3}.ke3-rep .ro button.r{background:#17301f}.ke3-rep .ro button.w{background:#3a1d1b}.ke3-rep h2{color:#e6a73a}}'+
+'@media print{.ke3-pdf,.ke3-rep{display:none!important}}';
+document.head.appendChild(css);
+/* ---------- Noch einmal üben ---------- */
+var REP=[],KEYS={},box=null;
+function parseDE(s){s=String(s).replace(/\s|€|eur|%/gi,'');if(!s)return NaN;if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return parseFloat(s)}
+function h(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmtV(v,unit){var d=Math.abs(v%1)>1e-9?2:0;if(unit==='%')d=2;return Math.abs(v).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:2})+(unit?' '+unit:'')}
+function itemMC(e){var d=document.createElement('div');d.className='ri';var o=e.opts.map(function(t,i){return{t:t,r:i===e.a}});for(var i=o.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=o[i];o[i]=o[j];o[j]=x}
+ d.innerHTML='<div class="rq">'+(e.html?e.q:h(e.q))+'</div><div class="ro">'+o.map(function(x,k){return'<button data-k="'+k+'">'+h(x.t)+'</button>'}).join('')+'</div><div class="fb"></div>';
+ var done=false;Array.prototype.forEach.call(d.querySelectorAll('.ro button'),function(b){b.onclick=function(){if(done)return;var x=o[+b.dataset.k],fb=d.querySelector('.fb');
+  if(x.r){done=true;b.className='r';fb.innerHTML='<span class="ok">Jetzt richtig.</span> '+(e.exHtml?e.ex:h(e.ex||''))}else{b.className='w';b.disabled=true;fb.innerHTML='<span class="no">Noch nicht.</span> Versuch es noch einmal.'}}});return d}
+function itemNum(e){var d=document.createElement('div');d.className='ri';var unit=e.unit==null?'€':e.unit;
+ d.innerHTML='<div class="rq">'+(e.html?e.q:h(e.q))+'</div><div><input type="text" inputmode="decimal" autocomplete="off" placeholder="Ergebnis"> <span>'+h(unit)+'</span> '+(e.gv?'<span class="gvb"><button data-v="G">'+h(e.gvl?e.gvl[0]:'Gewinn')+'</button><button data-v="V">'+h(e.gvl?e.gvl[1]:'Verlust')+'</button></span>':'')+
+ ' <button class="bt">Prüfen</button><button class="bt s">Lösung zeigen</button></div><div class="fb"></div>';
+ var gv='',inp=d.querySelector('input'),fb=d.querySelector('.fb'),bts=d.querySelectorAll('.bt');
+ Array.prototype.forEach.call(d.querySelectorAll('.gvb button'),function(b){b.onclick=function(){gv=b.dataset.v;Array.prototype.forEach.call(d.querySelectorAll('.gvb button'),function(x){x.classList.toggle('on',x===b)})}});
+ var sol=function(){return '<b>Lösung:</b> '+fmtV(e.ans,unit)+(e.gv?' '+(e.ans>=0?(e.gvl?e.gvl[0]:'Gewinn'):(e.gvl?e.gvl[1]:'Verlust')):'')+(e.ex?'<div class="sm">'+(e.exHtml?e.ex:h(e.ex))+'</div>':'')};
+ bts[0].onclick=function(){var v=parseDE(inp.value);if(isNaN(v)){fb.innerHTML='<span class="no">Bitte eine Zahl eingeben.</span>';return}if(e.gv&&!gv){fb.innerHTML='<span class="no">Tippe noch an: '+h(e.gvl?e.gvl.join(' oder '):'Gewinn oder Verlust')+'?</span>';return}
+  var tol=e.tol==null?0.011:e.tol;var ok=e.gv?(Math.abs(Math.abs(v)-Math.abs(e.ans))<=tol&&gv===(e.ans>=0?'G':'V')):Math.abs(v-e.ans)<=tol;
+  fb.innerHTML=ok?'<span class="ok">Jetzt richtig.</span>'+(e.ex?'<div class="sm">'+(e.exHtml?e.ex:h(e.ex))+'</div>':''):'<span class="no">Noch nicht.</span> Rechne noch einmal nach.'};
+ bts[1].onclick=function(){fb.innerHTML=sol()};inp.addEventListener('keydown',function(ev){if(ev.key==='Enter')bts[0].click()});return d}
+function itemJump(e){var d=document.createElement('div');d.className='ri';d.innerHTML='<div class="rq">'+h(e.q)+'</div>'+(e.note?'<div class="sm">'+h(e.note)+'</div>':'')+'<button class="bt">'+h(e.btn||'Aufgabe noch einmal bearbeiten')+'</button>';d.querySelector('.bt').onclick=e.go;return d}
+function render(){if(!box)return;var list=box.querySelector('.rl');list.innerHTML='';
+ box.querySelector('.rh').textContent=REP.length?(REP.length===1?'1 Aufgabe hat beim ersten Versuch nicht geklappt. Übe sie hier noch einmal – Punkte gibt es dafür nicht mehr.':REP.length+' Aufgaben haben beim ersten Versuch nicht geklappt. Übe sie hier noch einmal – Punkte gibt es dafür nicht mehr.'):'Bisher hat alles beim ersten Versuch geklappt. Aufgaben, die du falsch beantwortest, erscheinen hier noch einmal.';
+ REP.forEach(function(e){list.appendChild(e.type==='mc'?itemMC(e):e.type==='num'?itemNum(e):itemJump(e))})}
+var api={add:function(e){var k=e.key||e.q;if(KEYS[k])return;KEYS[k]=1;REP.push(e);render()}};
+window.__rep=api;
+function mountBox(parent,before){box=document.createElement('section');box.className='ke3-rep';box.innerHTML='<h2>🔁 Noch einmal üben</h2><p class="rh sm"></p><div class="rl"></div>';
+ if(before)parent.insertBefore(box,before);else parent.appendChild(box);render()}
+function pdfBtn(parent,before){if(!SUM)return;var b=document.createElement('button');b.className='ke3-pdf2';b.type='button';b.textContent='📄 Zusammenfassung als PDF herunterladen';b.onclick=downloadPDF;if(before)parent.insertBefore(b,before);else parent.appendChild(b)}
+function G(n){return (window.__ke3B&&window.__ke3B[n])||window[n]}
+function txtOf(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
+/* ---------- Anpassung je Seitenbauart ---------- */
+function init(){
+ if(SUM){var fb=document.createElement('button');fb.className='ke3-pdf';fb.type='button';fb.title='Zusammenfassung als PDF';fb.textContent='📄 PDF';fb.onclick=downloadPDF;document.body.appendChild(fb)}
+ // A: Upgrade-Seiten (Lernen | Schulbuch | Üben | Begriffe | Ergebnis)
+ var pe=document.getElementById('p_ergebnis');
+ if(pe){var secs=pe.querySelectorAll('section');mountBox(pe,secs[1]||null);pdfBtn(secs[0]);return}
+ // C: Baukasten-Seiten (Prüfen mit Sicherheitsabfrage)
+ var pc=document.getElementById('p-ergebnis');
+ if(pc&&window.__ke3Cx){var X=window.__ke3Cx;mountBox(pc,null);pdfBtn(pc,box);var RETRY={};
+  window.__ke3C=function(id,orig){var retry=RETRY[id],prev=X.RES[id]?{got:X.RES[id].got,max:X.RES[id].max}:null;orig(id);
+   if(retry){if(prev)X.RES[id]=prev;try{X.update()}catch(e){}var el=document.querySelector('[data-task="'+id+'"] .fb');if(el)el.insertAdjacentHTML('afterbegin','<p style="font-size:.85rem;opacity:.8">Wiederholung – die Punkte vom ersten Versuch bleiben.</p>');return}
+   try{var r=X.RES[id];if(r&&r.got<r.max){var el=document.querySelector('[data-task="'+id+'"]');var t=X.T[id];var q=txtOf(el&&el.querySelector('.q'))||'';
+    api.add({type:'jump',key:'C'+id,q:'Aufgabe '+(t&&t.no?t.no+': ':'')+(q.length>170?q.slice(0,167)+'…':q),note:'Die Aufgabe wird zurückgesetzt. Deine Punkte vom ersten Versuch bleiben.',
+     go:function(){var task=document.querySelector('[data-task="'+id+'"]');var panel=task.closest('[id^="p-"]');RETRY[id]=1;try{X.show(panel.id.slice(2))}catch(e){}X.renderTask(task);setTimeout(function(){task.scrollIntoView({behavior:'smooth',block:'start'})},80)}})}}catch(e){}};
+  return}
+ // D: Übungsaufgabe 26
+ var te=document.getElementById('tab-ergebnis');
+ if(te&&window.__ke3ShowTab){var navb=te.querySelector('.tab-nav,.nav-btns');mountBox(te,navb);pdfBtn(te,box);
+  var last=null;document.addEventListener('click',function(ev){last=ev.target},true);var seen={};
+  window.__ke3MG=function(id,ok){if(seen[id])return;seen[id]=1;if(ok)return;var tab=String(id).split('-')[0];var blk=last&&last.closest?(last.closest('.calc-block,.zu-row,.zu-item,.item,li,tr')||last.parentNode):null;
+   var lab=blk?txtOf(blk).replace(/Pr(ü|ue)fen.*$/,'').slice(0,150):'';var panel=document.getElementById('tab-'+tab);var ht=panel?txtOf(panel.querySelector('h2')):'';
+   api.add({type:'jump',key:'D'+id,q:(ht?ht+(lab?' – ':''):'')+lab,note:'Diese Antwort war falsch. Korrigiere sie und prüfe noch einmal.',btn:'Zur Aufgabe',go:function(){try{window.__ke3ShowTab(tab)}catch(e){}setTimeout(function(){if(blk)blk.scrollIntoView({behavior:'smooth',block:'center'})},80)}})};
+  return}
+ // B / B': Reihe 01–04, USt-Buchung, Bestandsveränderungen (Quiz-Reiter mit Ergebnis)
+ var qc=document.getElementById('quiz-container');
+ if(qc){var tq=qc.closest('.tab-panel')||qc.parentNode;mountBox(tq,null);pdfBtn(tq,box);
+  document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('button');if(!b)return;
+   setTimeout(function(){try{
+    if(b.classList.contains('aufg-btn')&&b.classList.contains('wrong')&&G('AUFG')){var AUFG=G('AUFG');var blk=b.closest('.aufg-block'),c=blk.parentNode,tab=c.id.replace('aufg-',''),i=Array.prototype.indexOf.call(c.children,blk),q=AUFG[tab][i];
+     api.add({type:'mc',key:'A'+tab+i,q:q.q,opts:q.opts,a:q.ok,ex:q.ex})}
+    else if(b.classList.contains('mc-btn')&&b.classList.contains('wrong')){var blk=b.closest('.quiz-block'),c=blk.parentNode,i=Array.prototype.indexOf.call(c.children,blk);
+     if(c.id==='quiz-container'&&G('QUIZ')){var q=G('QUIZ')[i];api.add({type:'mc',key:'Q'+i,q:q.frage||q.q,opts:q.opts,a:q.correct,ex:q.loes||q.ex})}
+     else if(c.id==='bg-container'&&G('BEGRIFFE')){var q=G('BEGRIFFE')[i];api.add({type:'mc',key:'B'+i,q:q.f,opts:q.o,a:q.c,ex:q.l})}}
+    else if(b.classList.contains('rechen-check')&&G('RECHEN')){var RECHEN=G('RECHEN');var row=b.closest('.rechen-row'),inp=row.querySelector('.rechen-inp');if(row.dataset.ke3)return;
+     if(inp.classList.contains('ok')){row.dataset.ke3='1';return}if(!inp.classList.contains('nok'))return;row.dataset.ke3='1';
+     var blk=row.closest('.rechen-block'),c=blk.parentNode,tab=c.id.replace('rechen-',''),bi=Array.prototype.indexOf.call(c.children,blk),ri=Array.prototype.indexOf.call(blk.querySelectorAll('.rechen-row'),row);
+     var f=RECHEN.filter(function(x){return x.tab===tab})[bi],a=f.aufgaben[ri];api.add({type:'num',key:'R'+tab+bi+'_'+ri,html:true,q:'<span class="sm">'+h(f.titel)+': '+h(f.kontext)+'</span><br>'+h(a.frage),ans:a.wert,tol:a.tol,unit:a.einheit,ex:a.loesung})}
+    Array.prototype.forEach.call(document.querySelectorAll('.szenario-block,.tkonto-set'),function(blk){if(blk.dataset.ke3)return;var fb=blk.querySelector('.sz-fb');if(!fb||!fb.classList.contains('show'))return;
+      if(!fb.classList.contains('nok')){blk.dataset.ke3='1';return}blk.dataset.ke3='1';var ttl=txtOf(blk.querySelector('.szenario-nr,.tkonto-title,h3,h4'))||'Aufgabe';var tx=txtOf(blk.querySelector('.szenario-text'));
+      var panel=blk.closest('.tab-panel');api.add({type:'jump',key:'S'+ttl+tx,q:ttl+(tx?': '+tx:''),note:'Korrigiere die rot markierten Felder und prüfe noch einmal.',btn:'Zur Aufgabe',go:function(){try{showTab(panel.id.replace('tab-',''))}catch(e){}setTimeout(function(){blk.scrollIntoView({behavior:'smooth',block:'start'})},80)}})});
+   }catch(e){}},0)},false);
+  return}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+<!-- /KE3-ZUSATZ -->
 </body>
 </html>
