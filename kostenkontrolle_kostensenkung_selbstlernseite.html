@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kosten kontrollieren und senken – Einzelhandel</title>
+<style>
+:root{--ac:#16507a;--ac2:#2a8bd0;--bg:#eef3f8;--card:#fff;--tx:#18222e;--mut:#5b6877;--ok:#1b7f3b;--okbg:#e5f5ea;--bad:#b3261e;--badbg:#fdeceb;--hl:#e6f0f9;--warm:#fff3dc;--wb:#d98a00;--line:#cfd9e4;--g1:#2a8bd0;--g2:#e0a030;--g4:#2aa37a}
+@media(prefers-color-scheme:dark){:root{--ac:#7db8ea;--ac2:#5aa4de;--bg:#111820;--card:#1a232d;--tx:#e6ecf3;--mut:#98a6b5;--ok:#5ccf86;--okbg:#17301f;--bad:#ff8f86;--badbg:#3a1d1b;--hl:#203245;--warm:#38301c;--wb:#e6a73a;--line:#34424f}}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .15em}h2{font-size:1.25rem;margin:0 0 .5em;color:var(--ac)}h3{font-size:1.05rem;margin:1em 0 .3em;color:var(--ac)}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 12px}
+.hero p{margin:.15em 0;font-size:.95rem}.hero .meta{opacity:.85;font-size:.85rem}
+.hero details{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;margin-top:8px;font-size:.92rem}.hero summary{cursor:pointer;font-weight:600}.hero ul{margin:.4em 0 .2em;padding-left:1.1em}
+.tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--hl)}
+.tabs button{flex:1 1 90px;margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);font-weight:700;padding:9px 6px}
+.tabs button.on{background:var(--ac);color:var(--card)}
+.panel{display:none}.panel.on{display:block}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.subtabs button{margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:6px 13px;font-size:.9rem}
+.subtabs button.on{background:var(--ac);color:var(--card)}
+.sp{display:none}.sp.on{display:block}
+section{background:var(--card);border-radius:16px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+.merke,.bsp,.denk,.fall{border-radius:10px;padding:11px 15px;margin:14px 0;border-left:5px solid}
+.merke{background:var(--hl);border-color:var(--ac)}.bsp{background:var(--warm);border-color:var(--wb)}.denk{background:var(--okbg);border-color:var(--ok)}.fall{background:var(--hl);border-color:var(--g4)}
+.merke>b:first-child,.bsp>b:first-child,.denk>b:first-child,.fall>b:first-child{display:block;margin-bottom:2px}
+.talk{margin:10px 0}.talk p{margin:8px 0;padding:9px 13px;border-radius:12px;max-width:92%}
+.talk .a{background:var(--hl)}.talk .b{background:var(--warm);margin-left:auto}
+.talk b{display:block;font-size:.85rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}th,td{border:1px solid var(--line);padding:4px 7px;text-align:right;white-space:nowrap}th{background:var(--hl)}td.l,th.l{text-align:left;white-space:normal}
+.tw{overflow-x:auto}
+tr.sum td{font-weight:700;background:var(--hl)}tr.sal td{font-style:italic;color:var(--ac);font-weight:700}tr.tot td{font-weight:700;border-top:3px double var(--tx)}
+tr.new td{background:var(--warm)}tr.good td{background:var(--okbg)}
+.rs{width:auto;min-width:290px}.rs td{border:0;border-bottom:1px solid var(--line)}.rs td.sg{width:1.6em;text-align:center;font-weight:700;color:var(--ac)}.rs tr.sum td{border-top:2px solid var(--tx)}
+button{background:var(--ac);color:var(--card);border:0;border-radius:9px;padding:8px 15px;font-size:.95rem;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.6;cursor:default}
+input.num{padding:7px 9px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--tx);font-size:1rem;width:140px}
+.fb{display:block;margin:6px 0 2px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border-top:0}.item .q{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opts button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;margin:0}
+.opts button.right,.mcopt.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.opts button.wrong,.mcopt.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.gv button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}.gv button.on{background:var(--hl);border:2px solid var(--ac);font-weight:700}
+.why{display:none;margin-top:4px;font-size:.93rem;color:var(--mut)}.why.show{display:block}
+.mcopt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--mut);border-radius:9px;padding:9px 12px;margin:6px 0;font-weight:500}
+.pts{font-weight:700;color:var(--ac)}
+.rk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;text-align:center;font-size:.82rem}
+.rk div{padding:8px 3px;border-radius:8px;cursor:pointer;border:2px solid transparent;font-weight:600;hyphens:auto;overflow-wrap:anywhere}
+.rk .h{grid-column:span 2;color:#fff}.rk .h1{background:var(--g1)}.rk .h2{background:var(--g2)}.rk .h3{background:var(--g4)}
+.rk .c{background:var(--hl)}.rk .e{grid-column:span 2;background:var(--card);border:1px dashed var(--mut);font-weight:500}.rk .sel{border-color:var(--tx)}
+.hotinfo{background:var(--hl);border-radius:10px;padding:10px 14px;min-height:3.2em;font-size:.95rem}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0;background:var(--hl);font-size:.82rem;font-weight:700;color:#fff}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;white-space:nowrap;overflow:hidden}
+.bar .c1{background:var(--g4)}.bar .c2{background:var(--g2)}.bar .c0{background:var(--g1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.fc{min-height:92px;background:var(--hl);border:1px solid var(--ac);border-radius:12px;padding:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--ac);user-select:none}
+.fc.back{background:var(--card);color:var(--tx);font-weight:400;font-size:.88rem;text-align:left}
+.kc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.kc span{flex:1 1 60%}
+.kc button{margin:0;padding:5px 10px;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500}.kc button.on{border-width:3px;font-weight:700}
+.prog{height:10px;background:var(--hl);border-radius:5px;overflow:hidden;margin:6px 0}.prog>div{height:100%;background:var(--ok);width:0;transition:width .4s}
+.note{font-size:1.5rem;font-weight:800;color:var(--ac);margin:.3em 0}
+.small{font-size:.86rem;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.place{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.place .t{flex:1 1 55%}
+.place button{margin:0;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}
+.place.done{opacity:.75}.place button.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.place button.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.tt{border-bottom:2px dotted var(--ac2);cursor:help;position:relative}
+.tt:hover:after,.tt.show:after{content:attr(data-tip);position:absolute;left:0;top:1.6em;z-index:60;width:max-content;max-width:min(280px,78vw);background:#222;color:#fff;padding:7px 10px;border-radius:8px;font-size:.85rem;font-weight:400;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:normal;text-align:left;font-style:normal}
+#wt td:first-child,#wt th:first-child,#kr_t td:first-child,#kr_t th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:128px;max-width:150px;box-shadow:2px 0 3px rgba(0,0,0,.08)}#wt tr.sum td:first-child,#kr_t tr.sum td:first-child{background:var(--hl)}#wt tr.new td:first-child{background:var(--warm)}
+footer{font-size:.82rem;color:var(--mut);text-align:center;margin-top:24px}
+@media(max-width:520px){.rk{font-size:.72rem}table{font-size:.8rem}th,td{padding:3px 4px}}
+@media print{.tabs,.subtabs,button{display:none!important}.panel,.sp{display:block!important}section{box-shadow:none;break-inside:avoid}}
+</style>
+<style>
+.fm{background:var(--hl);border-radius:10px;padding:8px 13px;margin:9px 0;overflow-x:auto;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.3}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 5px 1px}.fr>span:last-child{padding:1px 5px 0}
+input.cell{width:92px;padding:4px 6px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--tx);font-size:.9rem;text-align:right}
+input.cell.ok{border:2px solid var(--ok);background:var(--okbg)}input.cell.bad{border:2px solid var(--bad);background:var(--badbg)}
+td.giv{color:var(--mut)}
+#zt td:first-child,#zt th:first-child,#vg td:first-child,#vg th:first-child,#bt td:first-child,#bt th:first-child,#vt td:first-child,#vt th:first-child,#at td:first-child,#at th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:118px;box-shadow:2px 0 3px rgba(0,0,0,.08)}
+#zt tr.sum td:first-child,#vg tr.sum td:first-child,#bt tr.sum td:first-child,#vt tr.sum td:first-child,#at tr.sum td:first-child{background:var(--hl)}#bt tr.new td:first-child{background:var(--warm)}
+</style>
+
+<style>
+.stk td:first-child,.stk th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:118px;box-shadow:2px 0 3px rgba(0,0,0,.08)}
+.stk tr.sum td:first-child{background:var(--hl)}
+.pro{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pro>div{border-radius:10px;padding:9px 13px}.pro .p{background:var(--okbg)}.pro .c{background:var(--badbg)}
+@media(max-width:520px){.pro{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<p class="meta">Einzelhandel · 3. Ausbildungsjahr · Lernfeld 11 · Kosten- und Leistungsrechnung</p>
+<h1>Kosten kontrollieren und senken</h1>
+<p>Warum bleibt trotz mehr Umsatz weniger Gewinn – und wo kann man sparen?</p>
+<details><summary>Das kannst du am Ende (ca. 70–80 Minuten)</summary><ul><li>Plan- und Istkosten vergleichen</li><li>eine Nachkalkulation durchführen und beurteilen</li><li>Maßnahmen zur Kostensenkung abwägen</li><li>externe Kosten erklären</li></ul></details>
+</div>
+<nav class="tabs">
+<button id="t_lernen" class="on" onclick="tab('lernen')">🧭 Lernen</button>
+<button id="t_buch" onclick="tab('buch')">📚 Schulbuch</button>
+<button id="t_ueben" onclick="tab('ueben')">✏️ Üben</button>
+<button id="t_begriffe" onclick="tab('begriffe')">🔤 Begriffe</button>
+<button id="t_ergebnis" onclick="tab('ergebnis')">🏁 Ergebnis</button>
+</nav>
+<div class="panel on" id="p_lernen">
+<div class="subtabs" data-group="l"><button class="on" data-sp="l0">Einstieg</button><button data-sp="l1">1 Soll-Ist-Vergleich</button><button data-sp="l2">2 Nachkalkulation</button><button data-sp="l3">3 Kosten senken</button><button data-sp="l4">4 Externe Kosten</button></div>
+<div class="sp on" id="l0"><section>
+<h2>Mehr verkauft – und trotzdem weniger verdient?</h2>
+<p>Modehaus Winter GmbH, Ende Januar. Geschäftsführerin Sabine Winter hat die Zahlen der Abteilung Damenmode für das letzte Geschäftsjahr bekommen. Controller Markus Becker hat den Plan vom Vorjahr danebengelegt.</p>
+<div class="talk">
+<p class="a"><b>Frau Winter</b>1.250.000 € Umsatz in der Damenmode – geplant waren 1.232.000 €. Das ist doch ein gutes Jahr!</p>
+<p class="b"><b>Herr Becker</b>Beim Umsatz ja. Aber geplant waren 112.000 € Gewinn, geworden sind es 98.000 €.</p>
+<p class="a"><b>Frau Winter</b>Wie kann das sein? Wir haben mehr verkauft und weniger verdient?</p>
+<p class="b"><b>Herr Becker</b>Irgendwo sind Kosten aus dem Ruder gelaufen. Ich schlage vor, wir vergleichen jede Kostenart mit dem Plan. Dann sehen wir, wo es klemmt – und wo wir sparen können, ohne uns selbst zu schaden.</p>
+</div>
+<div class="merke"><b>Leitfrage</b>Wo sind beim Modehaus Winter die Kosten aus dem Plan gelaufen – und mit welchen Maßnahmen lassen sie sich senken, ohne dem Geschäft zu schaden?</div>
+<div class="denk"><b>Schätze zuerst</b>Was hat den Gewinn vermutlich am meisten gedrückt?
+<div class="opts" id="guess"><button>die Werbung</button><button>die Gehälter</button><button>die Miete</button></div>
+<div class="why" id="guess_fb"></div></div>
+<div class="row"><button onclick="sp('l','l1')">Weiter: 1 Soll-Ist-Vergleich →</button></div>
+</section></div>
+<div class="sp" id="l1"><section>
+<h2>Der Soll-Ist-Vergleich</h2>
+<p>Am Anfang des Jahres legt das Modehaus für jede Abteilung fest, wie viel jede Kostenart kosten darf. Das sind die <b>Plankosten</b> (Sollkosten). Am Jahresende stehen die tatsächlichen Kosten fest: die <b>Istkosten</b>.</p>
+<div class="bsp"><b>Bild dazu</b>Wie bei einer Klassenfahrt: Vorher plant ihr 300 € pro Person für Bus, Unterkunft und Essen. Danach rechnet ihr ab. Wo mehr ausgegeben wurde als geplant, fragt ihr: Warum? War der Bus teurer, oder habt ihr öfter auswärts gegessen?</div>
+<h3>Fünf Schritte</h3>
+<ol><li>Plankosten je Kostenstelle festlegen</li><li>Istkosten nach Ablauf der Periode ermitteln</li><li>Plan und Ist vergleichen (Soll-Ist-Vergleich)</li><li>Abweichungen untersuchen (Abweichungsanalyse)</li><li>Maßnahmen ergreifen, falls nötig neue Planwerte festlegen</li></ol>
+<div class="fm"><b>Abweichung in %</b> = <span class="fr"><span>Abweichung × 100</span><span>Plankosten</span></span></div>
+<div class="tw"><table class="stk">
+<tr><th class="l">Damenmode</th><th>Plan</th><th>Ist</th><th>Abw. in €</th><th>Abw. in %</th></tr>
+<tr><td class="l">Gehälter</td><td>180.000 €</td><td>189.000 €</td><td>+9.000 €</td><td>+5,00 %</td></tr>
+<tr><td class="l">Miete</td><td>60.000 €</td><td>60.000 €</td><td>0 €</td><td>0,00 %</td></tr>
+<tr><td class="l">Energie</td><td>14.000 €</td><td>16.800 €</td><td>+2.800 €</td><td>+20,00 %</td></tr>
+<tr><td class="l">Werbung</td><td>30.000 €</td><td>27.600 €</td><td>−2.400 €</td><td>−8,00 %</td></tr>
+<tr><td class="l">Abschreibungen</td><td>16.000 €</td><td>16.000 €</td><td>0 €</td><td>0,00 %</td></tr>
+<tr><td class="l">Sonstige</td><td>20.000 €</td><td>22.600 €</td><td>+2.600 €</td><td>+13,00 %</td></tr>
+<tr class="sum"><td class="l">Handlungskosten</td><td>320.000 €</td><td>332.000 €</td><td>+12.000 €</td><td>+3,75 %</td></tr></table></div>
+<p>Beispiel Energie: 2.800 × 100 / 14.000 = 20 %.</p>
+<div class="denk"><b>Zurück zur Schätzung</b>In Euro sind die Gehälter am stärksten gestiegen (+9.000 €), in Prozent die Energie (+20 %). Für das Ergebnis zählt der Betrag: Die Gehälter haben den Gewinn am meisten gedrückt.<div id="guess_back" class="small"></div></div>
+<h3>Die Abweichungsanalyse</h3>
+<div class="tw"><table><tr><th class="l">Abweichung</th><th class="l">Gründe laut Herrn Becker</th></tr>
+<tr><td class="l">Gehälter +5 %</td><td class="l">Tariferhöhung im Frühjahr, zwei Aushilfen im Weihnachtsgeschäft</td></tr>
+<tr><td class="l">Energie +20 %</td><td class="l">neuer Stromvertrag mit höherem Preis</td></tr>
+<tr><td class="l">Werbung −8 %</td><td class="l">ein Prospekt fiel weg, dafür mehr Werbung über soziale Netzwerke</td></tr>
+<tr><td class="l">Sonstige +13 %</td><td class="l">Reparatur der Klimaanlage</td></tr></table></div>
+<div class="merke"><b>Merke</b>Neben dem Soll-Ist-Vergleich gibt es den <b>Zeitvergleich</b> (Kosten mit dem Vorjahr vergleichen – das kennst du von der BAB-Seite) und den <b>Betriebsvergleich</b> (mit anderen Abteilungen, Filialen oder Zahlen der Branche).</div>
+<div class="row"><button class="sec" onclick="sp('l','l0')">← Einstieg</button><button onclick="sp('l','l2')">Weiter: 2 Nachkalkulation →</button></div>
+</section></div>
+<div class="sp" id="l2"><section>
+<h2>Die Nachkalkulation</h2>
+<p>Mit den Planzahlen hat das Modehaus am Jahresanfang seine Zuschlagssätze festgelegt. Die <b>Nachkalkulation</b> prüft am Ende: Haben die geplanten Sätze gereicht?</p>
+<div class="tw"><table class="stk">
+<tr><th class="l">Damenmode</th><th>Plan</th><th>in %</th><th>Ist</th><th>in %</th></tr>
+<tr><td class="l">Wareneinsatz</td><td>800.000 €</td><td></td><td>820.000 €</td><td></td></tr>
+<tr><td class="l">+ Handlungskosten</td><td>320.000 €</td><td>40,00 %</td><td>332.000 €</td><td>40,49 %</td></tr>
+<tr class="sum"><td class="l">= Selbstkosten</td><td>1.120.000 €</td><td></td><td>1.152.000 €</td><td></td></tr>
+<tr><td class="l">+ Gewinn</td><td>112.000 €</td><td>10,00 %</td><td>98.000 €</td><td>8,51 %</td></tr>
+<tr class="sum"><td class="l">= Nettoverkaufserlöse</td><td>1.232.000 €</td><td></td><td>1.250.000 €</td><td></td></tr></table></div>
+<div class="fm">Handlungskostenzuschlagssatz = <span class="fr"><span>Handlungskosten × 100</span><span>Wareneinsatz</span></span> &nbsp; Gewinnzuschlagssatz = <span class="fr"><span>Gewinn × 100</span><span>Selbstkosten</span></span></div>
+<p>Ist: 332.000 × 100 / 820.000 = 40,49 % und 98.000 × 100 / 1.152.000 = 8,51 %.</p>
+<div class="pro"><div class="c"><b>Kostenunterdeckung</b><br>Plankosten &lt; Istkosten. Der geplante Zuschlag war zu niedrig – ein Teil der Kosten ist in den Preisen nicht enthalten. Das geht auf Kosten des Gewinns.</div>
+<div class="p"><b>Kostenüberdeckung</b><br>Plankosten &gt; Istkosten. Es wurden mehr Kosten einkalkuliert, als tatsächlich anfielen. Der Zuschlag kann bleiben oder etwas sinken.</div></div>
+<div class="denk"><b>Zurück zur Leitfrage</b>Beim Modehaus Winter liegt eine <b>Kostenunterdeckung</b> vor: Geplant waren 40 %, gebraucht wurden 40,49 %. Außerdem stieg der Wareneinsatz stärker als der Umsatz – es wurde mehr reduzierte Ware verkauft. Beides zusammen kostet 14.000 € Gewinn.</div>
+<div class="merke"><b>Merke</b>Liegt der Ist-Zuschlag über mehrere Perioden deutlich über dem Plan, muss der Plan-Zuschlagssatz neu festgelegt werden.</div>
+<div class="row"><button class="sec" onclick="sp('l','l1')">← 1 Soll-Ist-Vergleich</button><button onclick="sp('l','l3')">Weiter: 3 Kosten senken →</button></div>
+</section></div>
+<div class="sp" id="l3"><section>
+<h2>Kosten senken – aber klug</h2>
+<p>Ansatzpunkte gibt es in drei Bereichen, die über den Erfolg eines Geschäfts entscheiden: die <b>Mitarbeiter</b>, die <b>Ware</b> und die <b>Betriebsmittel</b>. Jede Maßnahme hat eine Kehrseite.</p>
+<div class="tw"><table>
+<tr><th class="l">Bereich</th><th class="l">Maßnahme</th><th class="l">Vorteil</th><th class="l">Risiko</th></tr>
+<tr><td class="l" rowspan="3">Mitarbeiter</td><td class="l">Personal schulen</td><td class="l">bessere Beratung, mehr Umsatz je Mitarbeiter</td><td class="l">Schulung kostet zunächst Geld</td></tr>
+<tr><td class="l">Personal nach Kundenandrang einsetzen, Jahresarbeitszeitkonten</td><td class="l">weniger Leerlauf, weniger Überstunden</td><td class="l">weniger planbare Freizeit</td></tr>
+<tr><td class="l">Personal abbauen</td><td class="l">Gehälter sinken sofort</td><td class="l">schlechtere Beratung, Kunden wandern ab</td></tr>
+<tr><td class="l" rowspan="3">Ware</td><td class="l">Angebote vergleichen, Bestellungen bündeln</td><td class="l">niedrigere Einkaufspreise und Bezugskosten</td><td class="l">größere Mengen auf Lager</td></tr>
+<tr><td class="l">Mindest- und Meldebestand senken</td><td class="l">weniger Lagerkosten, weniger Kapital gebunden</td><td class="l">Ware kann ausgehen</td></tr>
+<tr><td class="l">Renner stärken, Penner aussortieren</td><td class="l">weniger Ladenhüter</td><td class="l">Stammkunden finden „ihren“ Artikel nicht mehr</td></tr>
+<tr><td class="l" rowspan="3">Betriebsmittel</td><td class="l">Energiesparende Beleuchtung</td><td class="l">geringere Stromkosten</td><td class="l">Anschaffung kostet erst einmal</td></tr>
+<tr><td class="l">Warenwirtschafts- und Kassensystem modernisieren</td><td class="l">genaue Daten je Artikel, gezieltere Werbung</td><td class="l">Kosten für Technik und Einarbeitung</td></tr>
+<tr><td class="l">aufwendige Dekoration verringern</td><td class="l">weniger Kosten</td><td class="l">Einkaufserlebnis leidet, weniger Umsatz</td></tr>
+</table></div>
+<h3>Wenn Sparen teuer wird</h3>
+<p>Frau Winter überlegt, in der Damenmode eine Verkäuferin weniger einzusetzen. Das spart 36.000 € Gehalt im Jahr. Herr Becker rechnet nach, was passiert, wenn wegen schlechterer Beratung 10 % weniger verkauft wird:</p>
+<table class="rs"><tr><td></td><td class="l">Umsatzrückgang 10 % von 1.250.000 €</td><td>125.000 €</td></tr><tr><td></td><td class="l">davon fehlender Rohgewinn (34,4 % des Umsatzes)</td><td>43.000 €</td></tr><tr><td class="sg">−</td><td class="l">eingespartes Gehalt</td><td>36.000 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Ergebnis verschlechtert sich um</td><td>7.000 €</td></tr></table>
+<p class="small">Rohgewinn = Umsatz − Wareneinsatz. Bei der Damenmode sind das (1.250.000 − 820.000) / 1.250.000 = 34,4 % des Umsatzes.</p>
+<div class="merke"><b>Merke</b>Kosten senkt man vor allem dort, wo der Kostenvergleich deutliche Abweichungen zeigt. Eine Sparmaßnahme lohnt sich nur, wenn sie nicht mehr Umsatz und Rohgewinn kostet, als sie spart.</div>
+<h3>Probier es aus: Welcher Bereich?</h3>
+<p class="small">Je Maßnahme 1 Punkt beim ersten Versuch.</p>
+<div id="ex_ber"></div>
+<div class="row"><button class="sec" onclick="sp('l','l2')">← 2 Nachkalkulation</button><button onclick="sp('l','l4')">Weiter: 4 Externe Kosten →</button></div>
+</section></div>
+<div class="sp" id="l4"><section>
+<h2>Externe Kosten</h2>
+<p>Bisher ging es um Kosten, die das Modehaus selbst bezahlt. Sie stecken in der Kalkulation und damit im Verkaufspreis: <b>interne Kosten</b>.</p>
+<p>Manche Kosten verursacht das Geschäft mit, bezahlt sie aber nicht. Die trägt die Allgemeinheit: <b>externe Kosten</b>.</p>
+<div class="bsp"><b>Beispiele beim Modehaus Winter</b><ul style="margin:.3em 0 0;padding-left:1.1em">
+<li>Der Lieferwagen bringt täglich Ware. Abgase und Lärm belasten die Anwohner.</li>
+<li>Online bestellte Kleidung wird oft zurückgeschickt. Die zusätzlichen Fahrten verursachen CO₂.</li>
+<li>Billige Kleidung wird schnell weggeworfen. Die Entsorgung zahlt die Gemeinde.</li>
+<li>Für Baumwolle wird viel Wasser verbraucht – in Ländern, in denen Wasser knapp ist.</li></ul></div>
+<p>Weil diese Kosten nicht im Preis stecken, sind umweltschädliche Waren <b>zu billig</b>. Kunden kaufen mehr davon, Hersteller produzieren mehr davon. Der Preis lenkt also in die falsche Richtung – man spricht von einer <b>Fehlsteuerung</b>.</p>
+<div class="merke"><b>Merke</b>Externe Kosten werden nicht vom Verursacher getragen, sondern der Gesellschaft aufgebürdet. Der Staat versucht, sie über Abgaben und Steuern den Verursachern zuzuordnen, zum Beispiel über einen Preis für CO₂ beim Kraftstoff. Dann werden aus externen Kosten interne Kosten.</div>
+<div class="denk"><b>Denk mit</b>Wenn der Diesel für den Lieferwagen durch einen CO₂-Preis teurer wird, steigen beim Modehaus die Bezugskosten. Was könnte das Modehaus tun? (Zum Beispiel: Bestellungen bündeln, damit seltener geliefert wird.)</div>
+<div class="row"><button class="sec" onclick="sp('l','l3')">← 3 Kosten senken</button><button onclick="tab('buch')">Weiter: Schulbuch →</button></div>
+</section></div>
+</div>
+<div class="panel" id="p_buch">
+<div class="subtabs" data-group="b"><button class="on" data-sp="b1">Das Wichtigste</button><button data-sp="b2">Aufgaben im Buch</button></div>
+<div class="sp on" id="b1"><section>
+<h2>Das Wichtigste auf einen Blick</h2>
+<h3>Kostenkontrolle</h3>
+<div class="tw"><table><tr><th class="l">Werkzeug</th><th class="l">Was wird verglichen?</th></tr>
+<tr><td class="l">Zeitvergleich</td><td class="l">Kosten dieser Periode mit Vorperioden</td></tr>
+<tr><td class="l">Soll-Ist-Vergleich</td><td class="l">Plankosten mit Istkosten</td></tr>
+<tr><td class="l">Nachkalkulation</td><td class="l">Plan-Zuschlagssätze mit Ist-Zuschlagssätzen</td></tr>
+<tr><td class="l">Betriebsvergleich</td><td class="l">mit anderen Abteilungen, Filialen oder der Branche</td></tr></table></div>
+<h3>Formeln</h3>
+<div class="fm">Abweichung in % = <span class="fr"><span>Abweichung × 100</span><span>Plan- bzw. Vorjahreswert</span></span></div>
+<div class="fm">Handlungskostenzuschlagssatz = <span class="fr"><span>Handlungskosten × 100</span><span>Wareneinsatz</span></span></div>
+<div class="fm">Gewinnzuschlagssatz = <span class="fr"><span>Gewinn × 100</span><span>Selbstkosten</span></span></div>
+<h3>Kostenunter- und Kostenüberdeckung</h3>
+<p><b>Unterdeckung:</b> Plankosten liegen unter den Istkosten – die Kosten sind nicht gedeckt.<br><b>Überdeckung:</b> Plankosten liegen über den Istkosten – es wurde mehr einkalkuliert als nötig.</p>
+<h3>Externe Kosten</h3>
+<p>Kosten, die ein Unternehmen mitverursacht, die aber die Allgemeinheit trägt, z. B. Umweltschäden durch Lieferverkehr.</p>
+</section></div>
+<div class="sp" id="b2"><section>
+<h2>Aufgaben im Schulbuch</h2>
+<p><b>Blickfeld Einzelhandel 3</b>, Kapitel 5.3 (S. 77–83). Übungsaufgabe 33 sind Text- und Rechercheaufgaben. Bei Übungsaufgabe 34 kannst du deine Ergebnisse hier prüfen. Prozentsätze auf zwei Stellen runden.</p>
+<div id="ex_buch"></div>
+<p class="small">Für diese Kontrolle gibt es keine Punkte.</p>
+</section></div>
+</div>
+<div class="panel" id="p_ueben">
+<div class="subtabs" data-group="u"><button class="on" data-sp="u1">1 Soll-Ist-Vergleich</button><button data-sp="u2">2 Nachkalkulation</button><button data-sp="u3">3 Richtig oder falsch?</button><button data-sp="u4">4 Beurteilen</button></div>
+<div class="sp on" id="u1"><section>
+<h2>Soll-Ist-Vergleich rechnen</h2><p>Immer neue Zahlen. Prozentsätze auf zwei Stellen runden. Tippe an, ob die Kosten höher oder niedriger als geplant sind.</p><div id="ex_si"></div>
+</section></div>
+<div class="sp" id="u2"><section>
+<h2>Nachkalkulation</h2><p>Immer neue Zahlen. Prozentsätze auf zwei Stellen runden.</p><div id="ex_nk"></div>
+</section></div>
+<div class="sp" id="u3"><section>
+<h2>Richtig oder falsch?</h2><p class="small">Je Aussage 1 Punkt beim ersten Versuch. Falsche Antworten kosten keine Punkte.</p><div id="ex_tf"></div>
+</section></div>
+<div class="sp" id="u4"><section>
+<h2>Beurteilen</h2><div id="ex_deut"></div>
+</section></div>
+</div>
+<div class="panel" id="p_begriffe">
+<div class="subtabs" data-group="g"><button class="on" data-sp="g1">Karteikarten</button><button data-sp="g2">Begriffe-Quiz</button></div>
+<div class="sp on" id="g1"><section><h2>Karteikarten</h2><p class="small">Tippe auf eine Karte, um sie umzudrehen.</p><div id="cards"></div></section></div>
+<div class="sp" id="g2"><section><h2>Begriffe-Quiz</h2><div id="ex_bq"></div></section></div>
+</div>
+<div class="panel" id="p_ergebnis">
+<section>
+<h2>Deine Punkte</h2>
+<div class="prog"><div id="gprog"></div></div>
+<div id="ptsbox"></div>
+<div class="note" id="note"></div>
+<p class="small">Note nach dem IHK-Schlüssel: ab 92 % sehr gut, ab 81 % gut, ab 67 % befriedigend, ab 50 % ausreichend, ab 30 % mangelhaft. Punkte gibt es nur für richtige erste Versuche.</p>
+</section>
+<section>
+<h2>Ich kann …</h2>
+<p class="small">Schätze dich selbst ein.</p>
+<div id="kann"></div>
+<button onclick="window.print()">Seite drucken oder als PDF sichern</button>
+</section>
+</div>
+<footer>Grundlage: Blickfeld Einzelhandel 3 (Merkur), Lernfeld 11, Kap. 5.3, S. 77–83 · eigene Fälle und Zahlen · KLR-Reihe Einzelhandel</footer>
+</main>
+<script>
+
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const fmt=(n,d)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+const eur=n=>fmt(n,Number.isInteger(Math.round(n*100)/100)&&Math.abs(n)>=1000?0:2)+' €';
+const r2=n=>Math.round((n+(n>=0?1:-1)*1e-9)*100)/100;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*((b-a)/s+1))}
+function pick(a){return a[ri(0,a.length-1)]}
+function parseDE(s){s=String(s).replace(/\s|€|eur|%/gi,'');if(!s)return NaN;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return parseFloat(s)}
+function tab(n){$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+n));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.id==='t_'+n));window.scrollTo({top:0});if(n==='ergebnis')renderPts()}
+function sp(g,id){const grp=$('.subtabs[data-group="'+g+'"]');$$('button',grp).forEach(b=>b.classList.toggle('on',b.dataset.sp===id));
+  const panel=grp.parentElement;$$('.sp',panel).forEach(d=>d.classList.toggle('on',d.id===id));window.scrollTo({top:0})}
+$$('.subtabs').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>sp(g.dataset.group,b.dataset.sp)));
+
+/* ---------- Punkte ---------- */
+const SC={};
+function reg(id,label,max){SC[id]={label,got:0,max};renderPts()}
+function award(id,n){SC[id].got+=n;renderPts()}
+function note(p){return p>=92?'1 – sehr gut':p>=81?'2 – gut':p>=67?'3 – befriedigend':p>=50?'4 – ausreichend':p>=30?'5 – mangelhaft':'6 – ungenügend'}
+function renderPts(){const el=$('#ptsbox');if(!el)return;let g=0,m=0,h='<table><tr><th class="l">Übung</th><th>Punkte</th></tr>';
+  for(const k in SC){g+=SC[k].got;m+=SC[k].max;h+='<tr><td class="l">'+esc(SC[k].label)+'</td><td>'+SC[k].got+' von '+SC[k].max+'</td></tr>'}
+  const p=m?Math.round(100*g/m):0;h+='<tr class="sum"><td class="l">Gesamt</td><td>'+g+' von '+m+' ('+p+' %)</td></tr></table>';el.innerHTML=h;
+  $('#gprog').style.width=p+'%';$('#note').textContent='Note '+note(p)}
+
+/* ---------- Bausteine ---------- */
+function mkClassify(id,label,items,opts){
+  const root=document.getElementById(id);reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((it,i)=>'<div class="item" data-i="'+i+'"><div class="q">'+it.t+'</div><div class="opts">'+opts.map((o,j)=>'<button data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="why"></div></div>').join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(it=>{it.first=true;it.ok=false});
+  if(location.hash==='#selbsttest')$$('.item',root).forEach(el=>{const it=items[+el.dataset.i];$$('.opts button',el)[it.a].dataset.r=1});
+  $$('.item',root).forEach(el=>{const it=items[+el.dataset.i];$$('.opts button',el).forEach(b=>b.onclick=()=>{
+    if(it.ok)return;const w=$('.why',el);
+    if(+b.dataset.j===it.a){b.classList.add('right');it.ok=true;if(it.first)award(id,1);done++;w.innerHTML='✔ '+it.why;w.classList.add('show');$$('.opts button',el).forEach(x=>x.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' erledigt'}
+    else{b.classList.add('wrong');b.disabled=true;it.first=false;w.innerHTML='Noch nicht. '+(it.hint||'Lies die Aussage noch einmal genau.');w.classList.add('show')}})});
+}
+function mkMC(id,label,items){
+  const root=document.getElementById(id);reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((q,i)=>{q._o=shuffle(q.o.map((t,k)=>({t,r:k===0})));return '<div class="item" data-i="'+i+'"><div class="q">'+(i+1)+'. '+q.q+'</div>'+q._o.map((x,k)=>'<button class="mcopt" data-k="'+k+'">'+esc(x.t)+'</button>').join('')+'<div class="why"></div></div>'}).join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(q=>{q.first=true;q.ok=false});
+  if(location.hash==='#selbsttest')$$('.item',root).forEach(el=>{const q=items[+el.dataset.i];q._o.forEach((x,k)=>{if(x.r)$$('.mcopt',el)[k].dataset.r=1})});
+  $$('.item',root).forEach(el=>{const q=items[+el.dataset.i];$$('.mcopt',el).forEach(b=>b.onclick=()=>{if(q.ok)return;const x=q._o[+b.dataset.k];const w=$('.why',el);
+    if(x.r){b.classList.add('right');q.ok=true;if(q.first)award(id,1);done++;w.innerHTML='✔ '+q.e;w.classList.add('show');$$('.mcopt',el).forEach(y=>y.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' richtig'}
+    else{b.classList.add('wrong');b.disabled=true;q.first=false;w.innerHTML='Noch nicht, versuche es noch einmal.';w.classList.add('show')}})});
+}
+/* t:{t,ans,unit,tol,gv,weg,hint} */
+function numField(t,onOk){
+  const unit=t.unit||'€';const tol=t.tol!=null?t.tol:(unit==='%'?0.011:0.011);
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="q">'+t.t+'</div><div class="row"><input class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(unit==='%'?'Prozentsatz':'Betrag')+'"> <span>'+unit+'</span>'+(t.gv?'<span class="gv"><button data-v="G">'+(t.gvl?t.gvl[0]:'Gewinn')+'</button><button data-v="V">'+(t.gvl?t.gvl[1]:'Verlust')+'</button></span>':'')+'<button class="chk">Prüfen</button></div><span class="fb"></span><div class="why"></div>';
+  const inp=$('input',d),fb=$('.fb',d),w=$('.why',d);let gv='',first=true,ok=false;if(location.hash==='#selbsttest'){inp.dataset.a=t.ans;inp.dataset.gv=t.gv?(t.ans>=0?'G':'V'):''}
+  $$('.gv button',d).forEach(b=>b.onclick=()=>{gv=b.dataset.v;$$('.gv button',d).forEach(x=>x.classList.toggle('on',x===b))});
+  const show=v=>unit==='%'?fmt(v,2)+' %':fmt(v,Number.isInteger(t.ans)?0:2)+' €';
+  const chk=()=>{if(ok)return;const v=parseDE(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Bitte eine Zahl eingeben.';return}
+    if(t.gv&&!gv){fb.className='fb bad';fb.textContent='Tippe noch an: '+(t.gvl?t.gvl.join(' oder '):'Gewinn oder Verlust')+'?';return}
+    const want=t.gv?(t.ans>=0?'G':'V'):'';const numOk=Math.abs((t.gv?Math.abs(v):v)-(t.gv?Math.abs(t.ans):t.ans))<=tol;
+    if(numOk&&gv===want){ok=true;fb.className='fb ok';fb.textContent='✔ richtig: '+show(Math.abs(t.ans)*(t.gv?1:Math.sign(t.ans)||1))+(t.gv?' '+(t.ans>=0?(t.gvl?t.gvl[0]:'Gewinn'):(t.gvl?t.gvl[1]:'Verlust')):'');inp.disabled=true;$$('button',d).forEach(b=>b.disabled=true);if(t.weg){w.innerHTML=t.weg;w.classList.add('show')}onOk&&onOk(first)}
+    else{first=false;fb.className='fb bad';fb.textContent=numOk?'✘ Der Wert stimmt, aber ist es '+(t.gvl?t.gvl.join(' oder '):'Gewinn oder Verlust')+'?':'✘ Noch nicht. '+(t.hint||'Prüfe deinen Rechenweg.')}};
+  $('.chk',d).onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});return d}
+function staffel(rows){return '<table class="rs">'+rows.map(r=>'<tr'+(r[0]==='='?' class="sum"':'')+'><td class="sg">'+r[0]+'</td><td class="l">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table>'}
+function frac(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+const c2=n=>fmt(n,2)+' €', e0=n=>fmt(n)+' €', p2=n=>fmt(n,2)+' %';
+
+
+/* Auswahlfrage mit Punkt beim ersten Versuch */
+function choiceField(t,onOk){const d=document.createElement('div');d.className='item';let first=true,ok=false;
+ d.innerHTML='<div class="q">'+t.t+'</div><div class="opts">'+t.o.map((o,j)=>'<button data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="why"></div>';
+ if(location.hash==='#selbsttest')$$('.opts button',d)[t.a].dataset.r=1;
+ $$('.opts button',d).forEach(b=>b.onclick=()=>{if(ok)return;const w=$('.why',d);
+  if(+b.dataset.j===t.a){ok=true;b.classList.add('right');$$('.opts button',d).forEach(x=>x.disabled=true);w.innerHTML='✔ '+(t.why||'');w.classList.add('show');onOk&&onOk(first)}
+  else{first=false;b.classList.add('wrong');b.disabled=true;w.innerHTML='Noch nicht. '+(t.hint||'');w.classList.add('show')}});return d}
+/* Schätzfrage im Einstieg (ohne Punkte) */
+function guessBox(rightIdx,backText){$$('#guess button').forEach((b,i)=>b.onclick=()=>{$$('#guess button').forEach(x=>x.classList.toggle('right',x===b));$('#guess_fb').innerHTML='Gespeichert. Die Auflösung kommt später auf dieser Seite.';$('#guess_fb').classList.add('show');
+ const gb=$('#guess_back');if(gb)gb.textContent=i===rightIdx?'Deine Schätzung war richtig.':'Du hattest „'+b.textContent+'“ geschätzt. '+backText})}
+/* Generator mit Knopf „Neue Zahlen“ */
+function generator(id,label,n,make){const root=document.getElementById(id);function build(){root.innerHTML='';reg(id,label,n);
+ make().forEach(x=>root.appendChild(x.o?choiceField(x,f=>{if(f)award(id,1)}):numField(x,f=>{if(f)award(id,1)})));
+ const nb=document.createElement('button');nb.className='sec';nb.textContent='Neue Zahlen (Punkte dieser Übung starten neu)';nb.onclick=build;root.appendChild(nb)}build()}
+/* feste Rechenaufgaben */
+function fixedTasks(id,label,tasks){const root=document.getElementById(id);reg(id,label,tasks.length);tasks.forEach(x=>root.appendChild(x.o?choiceField(x,f=>{if(f)award(id,1)}):numField(x,f=>{if(f)award(id,1)})))}
+/* Schulbuch-Kontrolle ohne Punkte */
+function bookCheck(id,T){const root=document.getElementById(id);T.forEach(x=>root.appendChild(numField({t:x[0],ans:x[1],unit:x[2]||'€',tol:x[3]!=null?x[3]:(x[2]==='%'?0.06:0.02),gv:!!x[4],gvl:x[5],hint:'Prüfe deinen Rechenweg im Heft noch einmal.'})))}
+
+/* ---------- Seiteninhalt ---------- */
+
+guessBox(1,'Entscheidend ist der Betrag in Euro, nicht der Prozentsatz.');
+mkClassify('ex_ber','Lernen: Bereiche zuordnen',[
+ {t:'Die Verkäuferinnen werden in Stoffkunde geschult.',a:0,why:'Es geht um die Mitarbeiter.'},
+ {t:'Das Modehaus bestellt Jeans bei zwei Lieferanten gemeinsam in einer Lieferung.',a:1,why:'Es geht um die Beschaffung der Ware.'},
+ {t:'Die alten Halogenstrahler werden durch LED-Leuchten ersetzt.',a:2,why:'Es geht um die Betriebsmittel, also die Einrichtung.'},
+ {t:'Schlecht verkäufliche Artikel werden aus dem Sortiment genommen.',a:1,why:'Es geht um die Ware (Renner und Penner).'},
+ {t:'Am Samstag arbeiten mehr Aushilfen, am Dienstagvormittag weniger.',a:0,why:'Es geht um den Einsatz der Mitarbeiter nach Kundenandrang.'},
+ {t:'Das Kassensystem wird durch ein neues Warenwirtschaftssystem ersetzt.',a:2,why:'Es geht um die Betriebsmittel.'},
+ {t:'Der Meldebestand für Basic-T-Shirts wird gesenkt.',a:1,why:'Es geht um die Lagerhaltung der Ware.'}
+],['Mitarbeiter','Ware','Betriebsmittel']);
+bookCheck('ex_buch',[
+ ['Ü 34 Nr. 2.1 – Handlungskostenzuschlagssatz (Plan)',32,'%'],['Ü 34 Nr. 2.1 – Handlungskostenzuschlagssatz (Ist)',38,'%'],
+ ['Ü 34 Nr. 2.1 – Gewinnzuschlagssatz (Plan)',18,'%'],['Ü 34 Nr. 2.1 – Gewinnzuschlagssatz (Ist)',8.99,'%']]);
+generator('ex_si','Üben: Soll-Ist-Vergleich',4,()=>{
+ const dep=pick(['Herrenmode','Kindermode','Schuhe','Accessoires']);const ka=pick(['Gehälter','Energie','Werbung','Reinigung']);
+ const p=ri(20,90)*500;let i=p+ri(-25,35)*100;if(i===p)i+=400;const a=i-p,ap=r2(a*100/p);
+ const P=ri(150,400)*1000;let I=P+ri(-15,25)*1000;if(I===P)I+=5000;const A=I-P,AP=r2(A*100/P);
+ const L=['höher als geplant','niedriger als geplant'];
+ return [
+  {t:'Abteilung <b>'+dep+'</b>: Für '+ka+' waren '+e0(p)+' geplant, tatsächlich angefallen sind '+e0(i)+'. Wie hoch ist die Abweichung in €?',ans:a,gv:true,gvl:L,tol:0.5,weg:staffel([['','Istkosten',e0(i)],['−','Plankosten',e0(p)],['=','Abweichung',e0(Math.abs(a))]]),hint:'Istkosten minus Plankosten.'},
+  {t:'Wie hoch ist die Abweichung in %?',ans:ap,unit:'%',gv:true,gvl:L,weg:'<div class="fm">'+frac(e0(Math.abs(a))+' × 100',e0(p))+' = '+p2(Math.abs(ap))+'</div>',hint:'Abweichung × 100 / Plankosten.'},
+  {t:'Insgesamt waren für die Abteilung '+e0(P)+' Handlungskosten geplant, angefallen sind '+e0(I)+'. Wie hoch ist die Gesamtabweichung in %?',ans:AP,unit:'%',gv:true,gvl:L,weg:'<div class="fm">'+frac(e0(Math.abs(A))+' × 100',e0(P))+' = '+p2(Math.abs(AP))+'</div>'},
+  {t:'Liegt bei den gesamten Handlungskosten eine Kostenüberdeckung oder eine Kostenunterdeckung vor?',o:['Kostenüberdeckung','Kostenunterdeckung'],a:A>0?1:0,why:A>0?'Die Istkosten liegen über den Plankosten: Die Kosten sind nicht gedeckt.':'Die Istkosten liegen unter den Plankosten: Es wurde mehr einkalkuliert als nötig.'}]});
+generator('ex_nk','Üben: Nachkalkulation',5,()=>{
+ const WEp=ri(300,900)*1000,zp=ri(28,45),HKp=Math.round(WEp*zp/100/1000)*1000,gp=ri(8,15),SKp=WEp+HKp,Gp=Math.round(SKp*gp/100/100)*100;
+ const WEi=WEp+ri(-30,50)*1000,HKi=HKp+ri(-20,30)*1000,SKi=WEi+HKi,NVi=Math.round((SKp+Gp)*ri(97,106)/100/100)*100,Gi=NVi-SKi;
+ const Zp=r2(HKp*100/WEp),Zi=r2(HKi*100/WEi),GZp=r2(Gp*100/SKp),GZi=r2(Gi*100/SKi);
+ return [
+  {t:'Plan: Wareneinsatz '+e0(WEp)+', Handlungskosten '+e0(HKp)+'. Wie hoch ist der Plan-Handlungskostenzuschlagssatz?',ans:Zp,unit:'%',weg:'<div class="fm">'+frac(e0(HKp)+' × 100',e0(WEp))+' = '+p2(Zp)+'</div>'},
+  {t:'Ist: Wareneinsatz '+e0(WEi)+', Handlungskosten '+e0(HKi)+'. Wie hoch ist der Ist-Handlungskostenzuschlagssatz?',ans:Zi,unit:'%',weg:'<div class="fm">'+frac(e0(HKi)+' × 100',e0(WEi))+' = '+p2(Zi)+'</div>'},
+  {t:'Geplant war ein Gewinn von '+e0(Gp)+'. Wie hoch ist der Plan-Gewinnzuschlagssatz?',ans:GZp,unit:'%',weg:staffel([['','Wareneinsatz',e0(WEp)],['+','Handlungskosten',e0(HKp)],['=','Selbstkosten',e0(SKp)]])+'<div class="fm">'+frac(e0(Gp)+' × 100',e0(SKp))+' = '+p2(GZp)+'</div>',hint:'Erst die Selbstkosten ausrechnen.'},
+  {t:'Die Ist-Nettoverkaufserlöse betragen '+e0(NVi)+'. Wie hoch ist der Ist-Gewinnzuschlagssatz?',ans:GZi,unit:'%',gv:Gi<0,gvl:['Gewinn','Verlust'],weg:staffel([['','Nettoverkaufserlöse',e0(NVi)],['−','Selbstkosten (Ist)',e0(SKi)],['=','Gewinn',e0(Gi)]])+'<div class="fm">'+frac(e0(Math.abs(Gi))+' × 100',e0(SKi))+' = '+p2(Math.abs(GZi))+'</div>',hint:'Gewinn = Nettoverkaufserlöse − Selbstkosten.'},
+  {t:'Wie ist das Ergebnis der Nachkalkulation bei den Handlungskosten zu beurteilen?',o:['Kostenüberdeckung: Der Plan-Zuschlag hat gereicht.','Kostenunterdeckung: Der Plan-Zuschlag war zu niedrig.'],a:Zi>Zp?1:0,why:Zi>Zp?'Der Ist-Zuschlag ('+p2(Zi)+') liegt über dem Plan ('+p2(Zp)+').':'Der Ist-Zuschlag ('+p2(Zi)+') liegt unter dem Plan ('+p2(Zp)+').'}]});
+mkClassify('ex_tf','Üben: Richtig oder falsch',[
+ {t:'Plankosten werden vor Beginn der Periode festgelegt.',a:0,why:'Richtig. Sie sind die Vorgabe für die Kostenstelle.'},
+ {t:'Bei einer Kostenunterdeckung liegen die Plankosten über den Istkosten.',a:1,why:'Falsch. Bei einer Unterdeckung liegen die Plankosten unter den Istkosten.'},
+ {t:'Die Abweichung in % wird beim Soll-Ist-Vergleich auf die Plankosten bezogen.',a:0,why:'Richtig. Abweichung × 100 / Plankosten.'},
+ {t:'Jede Sparmaßnahme verbessert langfristig das Betriebsergebnis.',a:1,why:'Falsch. Weniger Personal kann zum Beispiel zu weniger Umsatz führen.'},
+ {t:'Ein höherer Umsatz als geplant garantiert einen höheren Gewinn als geplant.',a:1,why:'Falsch. Steigen die Kosten stärker, sinkt der Gewinn – wie beim Modehaus Winter.'},
+ {t:'Externe Kosten stecken im Verkaufspreis der Ware.',a:1,why:'Falsch. Sie werden von der Allgemeinheit getragen und fehlen im Preis.'},
+ {t:'Bei der Nachkalkulation werden Plan- und Ist-Zuschlagssätze verglichen.',a:0,why:'Richtig.'},
+ {t:'Der Betriebsvergleich vergleicht die Kosten mit anderen Filialen oder Zahlen der Branche.',a:0,why:'Richtig.'}
+],['richtig','falsch']);
+mkMC('ex_deut','Üben: Beurteilen',[
+ {q:'Die Energiekosten liegen 20 % über dem Plan, die Gehälter 5 %. Worum sollte sich Frau Winter zuerst kümmern?',o:['Um die Gehälter, weil die Abweichung in Euro deutlich größer ist.','Um die Energie, weil die Abweichung in Prozent deutlich größer ist.','Um beide gleich, weil jede Abweichung gleich viel Gewinn kostet.','Um keine von beiden, weil Abweichungen immer vorkommen.'],e:'9.000 € bei den Gehältern gegenüber 2.800 € bei der Energie.'},
+ {q:'Der Ist-Handlungskostenzuschlag liegt seit drei Jahren deutlich über dem Plan. Was ist zu tun?',o:['Den Plan-Zuschlagssatz neu festlegen und die Kosten untersuchen.','Den Plan unverändert lassen, weil er sich irgendwann einpendelt.','Nur die Verkaufspreise senken, damit mehr verkauft wird.','Den Gewinnzuschlag streichen, damit die Kosten gedeckt sind.'],e:'Sonst kalkuliert das Geschäft dauerhaft zu niedrige Preise.'},
+ {q:'Das Modehaus stellt auf Selbstbedienung um und spart Personal. Welche Gefahr besteht?',o:['Die Beratung leidet und Kunden wandern zur Konkurrenz ab.','Die Ware wird teurer im Einkauf, weil weniger bestellt wird.','Die Miete steigt, weil mehr Verkaufsfläche nötig wird.','Die Werbung muss eingestellt werden, weil das Geld fehlt.'],e:'Gerade in der Mode ist Beratung oft ein Grund, im Geschäft zu kaufen.'},
+ {q:'Warum sind Waren mit hohen externen Kosten oft zu billig?',o:['Weil die Umweltschäden nicht im Preis enthalten sind.','Weil der Händler auf diese Waren keinen Gewinn aufschlägt.','Weil der Staat diese Waren mit Steuergeld günstiger macht.','Weil die Hersteller diese Waren in großen Mengen einkaufen.'],e:'Die Allgemeinheit trägt diese Kosten, nicht der Käufer.'},
+ {q:'Das Modehaus senkt den Meldebestand für Basic-Shirts stark. Was ist ein Risiko?',o:['Die Shirts sind ausverkauft, bevor die neue Lieferung kommt.','Die Lagerkosten für die Shirts steigen deutlich an.','Es muss mehr Kapital im Lager gebunden werden.','Die Shirts veralten im Lager schneller als bisher.'],e:'Ein niedriger Meldebestand spart Lagerkosten, erhöht aber das Fehlmengenrisiko.'}]);
+mkMC('ex_bq','Begriffe-Quiz',[
+ {q:'Was sind Plankosten?',o:['Kosten, die für eine Periode im Voraus festgelegt werden','Kosten, die am Ende einer Periode tatsächlich angefallen sind','Kosten, die im Vorjahr in derselben Abteilung angefallen sind','Kosten, die eine andere Filiale in der Periode hatte'],e:'Sie heißen auch Sollkosten.'},
+ {q:'Was sind Istkosten?',o:['Die tatsächlich angefallenen Kosten einer Periode','Die für eine Periode vorgegebenen Kosten','Die durchschnittlichen Kosten der Branche','Die Kosten, die im Verkaufspreis stecken sollen'],e:'Sie stehen erst nach Ablauf der Periode fest.'},
+ {q:'Was ist eine Kostenunterdeckung?',o:['Die Plankosten liegen unter den Istkosten.','Die Plankosten liegen über den Istkosten.','Die Istkosten liegen unter denen des Vorjahres.','Die Istkosten liegen unter denen der Branche.'],e:'Dann waren die einkalkulierten Kosten zu niedrig.'},
+ {q:'Was vergleicht der Zeitvergleich?',o:['Die Kosten einer Periode mit früheren Perioden','Die Plankosten mit den Istkosten','Die Kosten mit anderen Filialen','Die Zuschlagssätze mit dem Gewinn'],e:'Zum Beispiel Berichtsjahr und Vorjahr.'},
+ {q:'Was ist die Nachkalkulation?',o:['Der Vergleich der Plan- mit den Ist-Zuschlagssätzen','Die Kalkulation eines Artikels nach dem Verkauf','Die Berechnung der Preise für das nächste Jahr','Die Kontrolle der Rechnungen der Lieferanten'],e:'Sie zeigt Kostenüber- oder Kostenunterdeckung.'},
+ {q:'Was sind externe Kosten?',o:['Kosten, die ein Unternehmen verursacht, aber die Allgemeinheit trägt','Kosten, die ein Unternehmen an fremde Firmen bezahlt','Kosten, die im Ausland anfallen und in Euro umgerechnet werden','Kosten, die nur einmal im Jahr außerhalb des Betriebs anfallen'],e:'Zum Beispiel Umweltschäden durch Lieferverkehr.'},
+ {q:'Was ist die Abweichungsanalyse?',o:['Die Suche nach den Gründen für Abweichungen','Die Berechnung der Abweichungen in Euro','Die Festlegung der Plankosten','Der Vergleich mit anderen Filialen'],e:'Erst wenn die Gründe bekannt sind, kann man gegensteuern.'}]);
+
+/* ---------- Karteikarten ---------- */
+const CARDS=[["Plankosten (Sollkosten)", "Für eine Periode im Voraus vorgegebene Kosten einer Kostenstelle."], ["Istkosten", "Tatsächlich angefallene Kosten einer Periode."], ["Soll-Ist-Vergleich", "Vergleich der Plankosten mit den Istkosten, Abweichung in € und %."], ["Abweichungsanalyse", "Untersuchung der Gründe für Abweichungen zwischen Plan und Ist."], ["Zeitvergleich", "Vergleich der Kosten einer Periode mit früheren Perioden."], ["Betriebsvergleich", "Vergleich mit anderen Abteilungen, Filialen oder Zahlen der Branche."], ["Nachkalkulation", "Vergleich der Plan- mit den Ist-Zuschlagssätzen nach Ablauf der Periode."], ["Kostenunterdeckung", "Plankosten < Istkosten: Die tatsächlichen Kosten sind nicht gedeckt."], ["Kostenüberdeckung", "Plankosten > Istkosten: Es wurde mehr einkalkuliert als nötig."], ["interne Kosten", "Kosten, die das Unternehmen selbst trägt und in seine Preise einrechnet."], ["externe Kosten", "Kosten, die das Unternehmen mitverursacht, die aber die Allgemeinheit trägt."]];
+(function(){const root=$('#cards');root.className='cards';root.innerHTML=CARDS.map(c=>'<div class="fc" data-f="0">'+esc(c[0])+'</div>').join('');
+ $$('.fc',root).forEach((el,i)=>el.onclick=()=>{const f=el.dataset.f==='0';el.dataset.f=f?'1':'0';el.classList.toggle('back',f);el.textContent=f?CARDS[i][1]:CARDS[i][0]})})();
+/* ---------- Ich kann ---------- */
+(function(){const K=["Plankosten und Istkosten vergleichen und Abweichungen in € und % berechnen.", "Gründe für Abweichungen nennen.", "Plan- und Ist-Zuschlagssätze in einer Nachkalkulation berechnen.", "Kostenüberdeckung und Kostenunterdeckung erklären.", "Maßnahmen zur Kostensenkung den Bereichen Mitarbeiter, Ware und Betriebsmittel zuordnen.", "begründen, warum eine Sparmaßnahme auch schaden kann.", "externe Kosten erklären und Beispiele nennen."];
+ let st={};try{st=JSON.parse(localStorage.getItem('ksenk_kann')||'{}')}catch(e){}
+ const root=$('#kann');root.innerHTML=K.map((t,i)=>'<div class="kc"><span>Ich kann '+t+'</span><button data-i="'+i+'" data-v="g">🟢 sicher</button><button data-i="'+i+'" data-v="y">🟡 fast</button><button data-i="'+i+'" data-v="r">🔴 noch nicht</button></div>').join('');
+ const paint=()=>$$('.kc button',root).forEach(b=>b.classList.toggle('on',st[b.dataset.i]===b.dataset.v));
+ $$('.kc button',root).forEach(b=>b.onclick=()=>{st[b.dataset.i]=b.dataset.v;try{localStorage.setItem('ksenk_kann',JSON.stringify(st))}catch(e){}paint()});paint()})();
+/* ---------- Erklärungen zum Antippen ---------- */
+const GL=[["Controller", "Mitarbeiter, der die Zahlen des Betriebs auswertet und die Geschäftsleitung berät."], ["Geschäftsjahr", "Zeitraum von zwölf Monaten, für den ein Betrieb abrechnet."], ["Plankosten", "Kosten, die vorher als Ziel festgelegt werden."], ["Istkosten", "Kosten, die tatsächlich angefallen sind."], ["Sollkosten", "Anderes Wort für Plankosten."], ["Abweichung", "Unterschied zwischen zwei Werten."], ["Abweichungsanalyse", "Suche nach den Gründen für einen Unterschied."], ["Tariferhöhung", "Lohnerhöhung, die Gewerkschaft und Arbeitgeber gemeinsam vereinbart haben."], ["Aushilfen", "Mitarbeiter, die nur stundenweise oder zeitweise arbeiten."], ["Kostenstelle", "Bereich im Betrieb, in dem Kosten anfallen, z. B. eine Abteilung."], ["Periode", "Ein Zeitabschnitt, z. B. ein Monat oder ein Jahr."], ["Wareneinsatz", "Der Einkaufswert der Waren, die verkauft wurden."], ["Handlungskosten", "Die Gemeinkosten im Handel: Gehälter, Miete, Strom, Werbung usw."], ["Selbstkosten", "Wareneinsatz plus Handlungskosten."], ["Nettoverkaufserlöse", "Einnahmen aus dem Verkauf ohne Umsatzsteuer."], ["Zuschlagssätze", "Prozentsätze, die in der Kalkulation aufgeschlagen werden."], ["Rohgewinn", "Umsatz minus Wareneinsatz."], ["Meldebestand", "Bestand, bei dem neu bestellt werden muss."], ["Renner", "Artikel, die sich sehr gut verkaufen."], ["Penner", "Artikel, die sich kaum verkaufen („Ladenhüter“)."], ["Warenwirtschaftssystem", "Computerprogramm, das Einkauf, Lager und Verkauf jedes Artikels erfasst."], ["Jahresarbeitszeitkonten", "Arbeitszeit wird übers Jahr gerechnet: in ruhigen Zeiten weniger, im Weihnachtsgeschäft mehr arbeiten."], ["Allgemeinheit", "Alle Menschen in einem Land, die Gesellschaft."], ["Entsorgung", "Abholen und Beseitigen von Müll."], ["Abgaben", "Geld, das man an den Staat zahlen muss, z. B. Steuern und Gebühren."], ["Fehlsteuerung", "Ein falscher Anreiz: Der Preis bringt Menschen dazu, etwas Ungünstiges zu tun."], ["Verursacher", "Wer etwas ausgelöst hat."], ["Kapital", "Geld, das im Betrieb steckt, z. B. in Waren auf Lager."], ["Kalkulation", "Die schrittweise Berechnung des Verkaufspreises."], ["Betriebsmittel", "Einrichtung und Geräte eines Betriebs, z. B. Kassen, Regale, Beleuchtung."], ["Sortiment", "Alle Waren, die ein Geschäft anbietet."]];
+(function(){const map={};GL.forEach(g=>map[g[0].toLowerCase()]=g[1]);
+ const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+GL.map(g=>g[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÄÖÜäöüß])','gi');
+ const skip=n=>{for(let p=n.parentNode;p&&p!==document.body;p=p.parentNode){const t=p.tagName;if(/^(BUTTON|SCRIPT|STYLE|H1|H2|H3|INPUT|SELECT|SUMMARY|TABLE)$/.test(t)||p.classList.contains('tt')||p.classList.contains('fc')||p.classList.contains('opts')||p.classList.contains('hotinfo')||p.classList.contains('fm'))return true}return false};
+ $$('section').forEach(sec=>{const seen={};
+  const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{if(!n.nodeValue||n.nodeValue.length<3||skip(n))return;const txt=n.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+   while((m=re.exec(txt))){const term=m[2],k=term.toLowerCase();if(seen[k]||!map[k])continue;seen[k]=1;frag=frag||document.createDocumentFragment();
+    const st=m.index+m[1].length;frag.appendChild(document.createTextNode(txt.slice(last,st)));const s=document.createElement('span');s.className='tt';s.tabIndex=0;s.dataset.tip=map[k];s.textContent=term;frag.appendChild(s);last=st+term.length}
+   if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));n.parentNode.replaceChild(frag,n)}})});
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tt');$$('.tt.show').forEach(x=>{if(x!==t)x.classList.remove('show')});if(t)t.classList.toggle('show')})})();
+
+renderPts();
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vollkosten oder Deckungsbeitrag? – Einzelhandel</title>
+<style>
+:root{--ac:#16507a;--ac2:#2a8bd0;--bg:#eef3f8;--card:#fff;--tx:#18222e;--mut:#5b6877;--ok:#1b7f3b;--okbg:#e5f5ea;--bad:#b3261e;--badbg:#fdeceb;--hl:#e6f0f9;--warm:#fff3dc;--wb:#d98a00;--line:#cfd9e4;--g1:#2a8bd0;--g2:#e0a030;--g4:#2aa37a}
+@media(prefers-color-scheme:dark){:root{--ac:#7db8ea;--ac2:#5aa4de;--bg:#111820;--card:#1a232d;--tx:#e6ecf3;--mut:#98a6b5;--ok:#5ccf86;--okbg:#17301f;--bad:#ff8f86;--badbg:#3a1d1b;--hl:#203245;--warm:#38301c;--wb:#e6a73a;--line:#34424f}}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:880px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 .15em}h2{font-size:1.25rem;margin:0 0 .5em;color:var(--ac)}h3{font-size:1.05rem;margin:1em 0 .3em;color:var(--ac)}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:14px;padding:12px 16px;margin:8px 0 12px}
+.hero p{margin:.15em 0;font-size:.95rem}.hero .meta{opacity:.85;font-size:.85rem}
+.hero details{background:rgba(255,255,255,.14);border-radius:10px;padding:6px 12px;margin-top:8px;font-size:.92rem}.hero summary{cursor:pointer;font-weight:600}.hero ul{margin:.4em 0 .2em;padding-left:1.1em}
+.tabs{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);padding:8px 0;border-bottom:2px solid var(--hl)}
+.tabs button{flex:1 1 90px;margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);font-weight:700;padding:9px 6px}
+.tabs button.on{background:var(--ac);color:var(--card)}
+.panel{display:none}.panel.on{display:block}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.subtabs button{margin:0;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:6px 13px;font-size:.9rem}
+.subtabs button.on{background:var(--ac);color:var(--card)}
+.sp{display:none}.sp.on{display:block}
+section{background:var(--card);border-radius:16px;padding:18px 18px 14px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.09)}
+.merke,.bsp,.denk,.fall{border-radius:10px;padding:11px 15px;margin:14px 0;border-left:5px solid}
+.merke{background:var(--hl);border-color:var(--ac)}.bsp{background:var(--warm);border-color:var(--wb)}.denk{background:var(--okbg);border-color:var(--ok)}.fall{background:var(--hl);border-color:var(--g4)}
+.merke>b:first-child,.bsp>b:first-child,.denk>b:first-child,.fall>b:first-child{display:block;margin-bottom:2px}
+.talk{margin:10px 0}.talk p{margin:8px 0;padding:9px 13px;border-radius:12px;max-width:92%}
+.talk .a{background:var(--hl)}.talk .b{background:var(--warm);margin-left:auto}
+.talk b{display:block;font-size:.85rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.9rem}th,td{border:1px solid var(--line);padding:4px 7px;text-align:right;white-space:nowrap}th{background:var(--hl)}td.l,th.l{text-align:left;white-space:normal}
+.tw{overflow-x:auto}
+tr.sum td{font-weight:700;background:var(--hl)}tr.sal td{font-style:italic;color:var(--ac);font-weight:700}tr.tot td{font-weight:700;border-top:3px double var(--tx)}
+tr.new td{background:var(--warm)}tr.good td{background:var(--okbg)}
+.rs{width:auto;min-width:290px}.rs td{border:0;border-bottom:1px solid var(--line)}.rs td.sg{width:1.6em;text-align:center;font-weight:700;color:var(--ac)}.rs tr.sum td{border-top:2px solid var(--tx)}
+button{background:var(--ac);color:var(--card);border:0;border-radius:9px;padding:8px 15px;font-size:.95rem;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;font-family:inherit}
+button.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}button:disabled{opacity:.6;cursor:default}
+input.num{padding:7px 9px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--tx);font-size:1rem;width:140px}
+.fb{display:block;margin:6px 0 2px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.item{border-top:1px solid var(--line);padding:10px 0}.item:first-child{border-top:0}.item .q{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.opts button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;margin:0}
+.opts button.right,.mcopt.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.opts button.wrong,.mcopt.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.gv button{background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}.gv button.on{background:var(--hl);border:2px solid var(--ac);font-weight:700}
+.why{display:none;margin-top:4px;font-size:.93rem;color:var(--mut)}.why.show{display:block}
+.mcopt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:1px solid var(--mut);border-radius:9px;padding:9px 12px;margin:6px 0;font-weight:500}
+.pts{font-weight:700;color:var(--ac)}
+.rk{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0;text-align:center;font-size:.82rem}
+.rk div{padding:8px 3px;border-radius:8px;cursor:pointer;border:2px solid transparent;font-weight:600;hyphens:auto;overflow-wrap:anywhere}
+.rk .h{grid-column:span 2;color:#fff}.rk .h1{background:var(--g1)}.rk .h2{background:var(--g2)}.rk .h3{background:var(--g4)}
+.rk .c{background:var(--hl)}.rk .e{grid-column:span 2;background:var(--card);border:1px dashed var(--mut);font-weight:500}.rk .sel{border-color:var(--tx)}
+.hotinfo{background:var(--hl);border-radius:10px;padding:10px 14px;min-height:3.2em;font-size:.95rem}
+.bar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0;background:var(--hl);font-size:.82rem;font-weight:700;color:#fff}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;white-space:nowrap;overflow:hidden}
+.bar .c1{background:var(--g4)}.bar .c2{background:var(--g2)}.bar .c0{background:var(--g1)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.fc{min-height:92px;background:var(--hl);border:1px solid var(--ac);border-radius:12px;padding:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--ac);user-select:none}
+.fc.back{background:var(--card);color:var(--tx);font-weight:400;font-size:.88rem;text-align:left}
+.kc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.kc span{flex:1 1 60%}
+.kc button{margin:0;padding:5px 10px;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500}.kc button.on{border-width:3px;font-weight:700}
+.prog{height:10px;background:var(--hl);border-radius:5px;overflow:hidden;margin:6px 0}.prog>div{height:100%;background:var(--ok);width:0;transition:width .4s}
+.note{font-size:1.5rem;font-weight:800;color:var(--ac);margin:.3em 0}
+.small{font-size:.86rem;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.place{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--line);padding:8px 0}.place .t{flex:1 1 55%}
+.place button{margin:0;background:var(--bg);color:var(--tx);border:1px solid var(--mut);font-weight:500;padding:6px 11px}
+.place.done{opacity:.75}.place button.right{background:var(--okbg);border-color:var(--ok);font-weight:700}.place button.wrong{background:var(--badbg);border-color:var(--bad);text-decoration:line-through}
+.tt{border-bottom:2px dotted var(--ac2);cursor:help;position:relative}
+.tt:hover:after,.tt.show:after{content:attr(data-tip);position:absolute;left:0;top:1.6em;z-index:60;width:max-content;max-width:min(280px,78vw);background:#222;color:#fff;padding:7px 10px;border-radius:8px;font-size:.85rem;font-weight:400;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:normal;text-align:left;font-style:normal}
+#wt td:first-child,#wt th:first-child,#kr_t td:first-child,#kr_t th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:128px;max-width:150px;box-shadow:2px 0 3px rgba(0,0,0,.08)}#wt tr.sum td:first-child,#kr_t tr.sum td:first-child{background:var(--hl)}#wt tr.new td:first-child{background:var(--warm)}
+footer{font-size:.82rem;color:var(--mut);text-align:center;margin-top:24px}
+@media(max-width:520px){.rk{font-size:.72rem}table{font-size:.8rem}th,td{padding:3px 4px}}
+@media print{.tabs,.subtabs,button{display:none!important}.panel,.sp{display:block!important}section{box-shadow:none;break-inside:avoid}}
+</style>
+<style>
+.fm{background:var(--hl);border-radius:10px;padding:8px 13px;margin:9px 0;overflow-x:auto;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.3}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 5px 1px}.fr>span:last-child{padding:1px 5px 0}
+input.cell{width:92px;padding:4px 6px;border:1px solid var(--mut);border-radius:6px;background:var(--bg);color:var(--tx);font-size:.9rem;text-align:right}
+input.cell.ok{border:2px solid var(--ok);background:var(--okbg)}input.cell.bad{border:2px solid var(--bad);background:var(--badbg)}
+td.giv{color:var(--mut)}
+#zt td:first-child,#zt th:first-child,#vg td:first-child,#vg th:first-child,#bt td:first-child,#bt th:first-child,#vt td:first-child,#vt th:first-child,#at td:first-child,#at th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:118px;box-shadow:2px 0 3px rgba(0,0,0,.08)}
+#zt tr.sum td:first-child,#vg tr.sum td:first-child,#bt tr.sum td:first-child,#vt tr.sum td:first-child,#at tr.sum td:first-child{background:var(--hl)}#bt tr.new td:first-child{background:var(--warm)}
+</style>
+
+<style>
+.stk td:first-child,.stk th:first-child{position:sticky;left:0;background:var(--card);z-index:1;min-width:118px;box-shadow:2px 0 3px rgba(0,0,0,.08)}
+.stk tr.sum td:first-child{background:var(--hl)}
+.pro{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pro>div{border-radius:10px;padding:9px 13px}.pro .p{background:var(--okbg)}.pro .c{background:var(--badbg)}
+@media(max-width:520px){.pro{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<p class="meta">Einzelhandel · 3. Ausbildungsjahr · Lernfeld 11 · Kosten- und Leistungsrechnung</p>
+<h1>Vollkostenrechnung oder Deckungsbeitragsrechnung?</h1>
+<p>Welche Rechnung hilft bei welcher Entscheidung?</p>
+<details><summary>Das kannst du am Ende (ca. 60–75 Minuten)</summary><ul><li>beide Rechnungen unterscheiden</li><li>entscheiden, ob eine Abteilung geschlossen werden soll</li><li>kurz- und langfristige Preisuntergrenzen bestimmen</li><li>Stärken und Schwächen beider Rechnungen nennen</li></ul></details>
+</div>
+<nav class="tabs">
+<button id="t_lernen" class="on" onclick="tab('lernen')">🧭 Lernen</button>
+<button id="t_buch" onclick="tab('buch')">📚 Schulbuch</button>
+<button id="t_ueben" onclick="tab('ueben')">✏️ Üben</button>
+<button id="t_begriffe" onclick="tab('begriffe')">🔤 Begriffe</button>
+<button id="t_ergebnis" onclick="tab('ergebnis')">🏁 Ergebnis</button>
+</nav>
+<div class="panel on" id="p_lernen">
+<div class="subtabs" data-group="l"><button class="on" data-sp="l0">Einstieg</button><button data-sp="l1">1 Zwei Rechnungen</button><button data-sp="l2">2 Abteilung schließen?</button><button data-sp="l3">3 Unter Selbstkosten verkaufen?</button><button data-sp="l4">4 Der Vergleich</button></div>
+<div class="sp on" id="l0"><section>
+<h2>Die Kindermode schließen?</h2>
+<p>Modehaus Winter GmbH. Die Abteilungsergebnisse des letzten Jahres liegen vor. Geschäftsführerin Sabine Winter ist unzufrieden.</p>
+<div class="talk">
+<p class="a"><b>Frau Winter</b>Die Kindermode hat 24.000 € Verlust gemacht. Dann schließen wir sie eben, und der Gewinn steigt um 24.000 €.</p>
+<p class="b"><b>Herr Becker</b>Vorsicht. Die 24.000 € stammen aus der Vollkostenrechnung. Darin trägt die Kindermode auch einen Teil der Miete, der Werbung und der Verwaltung. Die bezahlen wir aber weiter, auch wenn die Kindermode weg ist.</p>
+<p class="a"><b>Frau Winter</b>Und dann noch die Restposten-Kinderjacken: Die Konkurrenz verkauft sie für 59,50 €, unsere Selbstkosten liegen bei 62,42 €. Unter Selbstkosten verkaufe ich nicht!</p>
+<p class="b"><b>Herr Becker</b>Auch da lohnt ein zweiter Blick. Für solche Entscheidungen gibt es eine zweite Rechnung: die Deckungsbeitragsrechnung.</p>
+</div>
+<div class="merke"><b>Leitfrage</b>Welche Rechnung hilft dem Modehaus Winter bei welcher Entscheidung – und lohnt es sich, die Kindermode zu schließen?</div>
+<div class="denk"><b>Schätze zuerst</b>Was passiert mit dem Gesamtgewinn, wenn die Kindermode schließt?
+<div class="opts" id="guess"><button>er steigt um 24.000 €</button><button>er bleibt gleich</button><button>er sinkt</button></div>
+<div class="why" id="guess_fb"></div></div>
+<div class="row"><button onclick="sp('l','l1')">Weiter: 1 Zwei Rechnungen →</button></div>
+</section></div>
+<div class="sp" id="l1"><section>
+<h2>Zwei Rechnungen – dieselben Zahlen</h2>
+<p>Die <b>Vollkostenrechnung</b> verteilt <b>alle</b> Kosten auf die Abteilungen und Waren – auch die fixen Kosten wie Miete und Verwaltung. Das kennst du vom BAB und von der Kalkulation.</p>
+<p>Die <b>Deckungsbeitragsrechnung</b> zieht von den Umsatzerlösen zuerst nur die <b>variablen Kosten</b> ab: Wareneinsatz und die Handlungskosten, die mit dem Verkauf entstehen (z. B. Verkaufsprovisionen, Tragetaschen). Was übrig bleibt, ist der <b>Deckungsbeitrag</b>. Er „deckt“ die fixen Kosten – der Rest ist Gewinn.</p>
+<div class="bsp"><b>Bild dazu</b>Eine Schülerband verkauft beim Schulfest Getränke. Jede Flasche kostet im Einkauf 0,80 € und wird für 2 € verkauft: 1,20 € Deckungsbeitrag. Die Miete für den Stand (60 €) fällt sowieso an – egal, wie viel verkauft wird. Jede Flasche hilft mit 1,20 €, diese 60 € zu decken.</div>
+<div class="tw"><table class="stk">
+<tr><th class="l">Geschäftsjahr</th><th>Damenmode</th><th>Herrenmode</th><th>Kindermode</th><th>gesamt</th></tr>
+<tr><td class="l">Umsatzerlöse</td><td>1.250.000 €</td><td>820.000 €</td><td>260.000 €</td><td>2.330.000 €</td></tr>
+<tr><td class="l">− Wareneinsatz</td><td>820.000 €</td><td>520.000 €</td><td>182.000 €</td><td>1.522.000 €</td></tr>
+<tr><td class="l">− variable Handlungskosten</td><td>45.000 €</td><td>30.000 €</td><td>12.000 €</td><td>87.000 €</td></tr>
+<tr class="sum"><td class="l">= Deckungsbeitrag</td><td>385.000 €</td><td>270.000 €</td><td>66.000 €</td><td>721.000 €</td></tr>
+<tr><td class="l">− fixe Handlungskosten (laut BAB verteilt)</td><td>287.000 €</td><td>210.000 €</td><td>90.000 €</td><td>587.000 €</td></tr>
+<tr class="sum"><td class="l">= Ergebnis (Vollkostenrechnung)</td><td>98.000 €</td><td>60.000 €</td><td class="bad">−24.000 €</td><td>134.000 €</td></tr></table></div>
+<div class="merke"><b>Merke</b>Beide Rechnungen kommen auf dasselbe Gesamtergebnis (134.000 €). Sie unterscheiden sich darin, wie sie die fixen Kosten behandeln: Die Vollkostenrechnung verteilt sie auf die Abteilungen, die Deckungsbeitragsrechnung zieht sie erst am Ende als Block ab.</div>
+<div class="row"><button class="sec" onclick="sp('l','l0')">← Einstieg</button><button onclick="sp('l','l2')">Weiter: 2 Abteilung schließen? →</button></div>
+</section></div>
+<div class="sp" id="l2"><section>
+<h2>Lohnt es sich, die Kindermode zu schließen?</h2>
+<p>Herr Becker klärt zuerst, welche fixen Kosten mit der Kindermode wirklich wegfallen würden: Nur der Leasingvertrag für die Spielecke (20.000 €) ließe sich kündigen. Miete, Werbung und Verwaltung bleiben.</p>
+<div class="row" style="align-items:flex-start;gap:18px">
+<div><b>mit Kindermode</b>
+<table class="rs"><tr><td></td><td class="l">Deckungsbeiträge gesamt</td><td>721.000 €</td></tr><tr><td class="sg">−</td><td class="l">fixe Kosten</td><td>587.000 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Betriebsergebnis</td><td>134.000 €</td></tr></table></div>
+<div><b>ohne Kindermode</b>
+<table class="rs"><tr><td></td><td class="l">Deckungsbeiträge (385.000 + 270.000)</td><td>655.000 €</td></tr><tr><td class="sg">−</td><td class="l">fixe Kosten (587.000 − 20.000)</td><td>567.000 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Betriebsergebnis</td><td>88.000 €</td></tr></table></div></div>
+<div class="denk"><b>Zurück zur Leitfrage</b>Ohne Kindermode sinkt das Ergebnis um <b>46.000 €</b>: Es fehlen 66.000 € Deckungsbeitrag, eingespart werden nur 20.000 € fixe Kosten. Die Vollkostenrechnung hätte zu einer falschen Entscheidung geführt.<div id="guess_back" class="small"></div></div>
+<div class="merke"><b>Merke</b>Eine Abteilung oder Warengruppe mit <b>positivem Deckungsbeitrag</b> trägt zur Deckung der fixen Kosten bei. Sie zu schließen verschlechtert das Ergebnis – es sei denn, es fallen mehr fixe Kosten weg, als sie an Deckungsbeitrag bringt.</div>
+<div class="row"><button class="sec" onclick="sp('l','l1')">← 1 Zwei Rechnungen</button><button onclick="sp('l','l3')">Weiter: 3 Unter Selbstkosten verkaufen? →</button></div>
+</section></div>
+<div class="sp" id="l3"><section>
+<h2>Verkaufen unter Selbstkosten?</h2>
+<p>Im Lager liegen noch 300 Kinder-Winterjacken. Bezugspreis 40,00 €, dazu 4,00 € variable Handlungskosten je Jacke (Etiketten, Tragetasche, Provision). Die Kindermode kalkuliert mit einem Handlungskostenzuschlag von 56,04 %.</p>
+<div class="row" style="align-items:flex-start;gap:18px">
+<div><b>Vollkostenrechnung</b>
+<table class="rs"><tr><td></td><td class="l">Bezugspreis</td><td>40,00 €</td></tr><tr><td class="sg">+</td><td class="l">56,04 % Handlungskosten</td><td>22,42 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Selbstkosten</td><td>62,42 €</td></tr></table>
+<p class="small">langfristige Preisuntergrenze (netto)</p></div>
+<div><b>Deckungsbeitragsrechnung</b>
+<table class="rs"><tr><td></td><td class="l">Bezugspreis</td><td>40,00 €</td></tr><tr><td class="sg">+</td><td class="l">variable Handlungskosten</td><td>4,00 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">variable Kosten</td><td>44,00 €</td></tr></table>
+<p class="small">kurzfristige Preisuntergrenze (netto)</p></div></div>
+<p>Die Konkurrenz verlangt 59,50 € brutto, das sind 59,50 € / 1,19 = <b>50,00 € netto</b>.</p>
+<table class="rs"><tr><td></td><td class="l">Nettopreis</td><td>50,00 €</td></tr><tr><td class="sg">−</td><td class="l">variable Kosten</td><td>44,00 €</td></tr><tr class="sum"><td class="sg">=</td><td class="l">Deckungsbeitrag je Jacke</td><td>6,00 €</td></tr></table>
+<p>Bei 300 Jacken bringt der Verkauf 1.800 € Deckungsbeitrag. Die fixen Kosten fallen ohnehin an. <b>Kurzfristig</b> lohnt sich der Verkauf also. <b>Langfristig</b> darf das Modehaus aber nicht dauerhaft unter 62,42 € verkaufen, sonst werden die fixen Kosten nicht gedeckt.</p>
+<div class="merke"><b>Merke</b>Kurzfristige (absolute) Preisuntergrenze = variable Kosten. Langfristige Preisuntergrenze = Selbstkosten (variable und fixe Kosten).</div>
+<div class="row"><button class="sec" onclick="sp('l','l2')">← 2 Abteilung schließen?</button><button onclick="sp('l','l4')">Weiter: 4 Der Vergleich →</button></div>
+</section></div>
+<div class="sp" id="l4"><section>
+<h2>Der Systemvergleich</h2>
+<div class="tw"><table>
+<tr><th class="l"></th><th class="l">Vollkostenrechnung</th><th class="l">Deckungsbeitragsrechnung</th></tr>
+<tr><td class="l">Welche Kosten?</td><td class="l">alle Kosten werden auf die Waren verteilt (Einzel- und Gemeinkosten)</td><td class="l">nur die variablen Kosten werden den Waren zugerechnet; die fixen Kosten als Block</td></tr>
+<tr><td class="l">Leitfrage</td><td class="l">Welchen Preis muss eine Ware mindestens bringen, damit <b>alle</b> Kosten gedeckt sind?</td><td class="l">Welchen Preis muss eine Ware mindestens bringen, damit ihre <b>variablen</b> Kosten gedeckt sind?</td></tr>
+<tr><td class="l">Ausgangspunkt</td><td class="l">die eigenen Kosten → daraus ein Preis, den man am Markt durchsetzen will</td><td class="l">die Umsatzerlöse am Markt → davon werden die Kosten abgezogen</td></tr>
+<tr><td class="l">Zeitbezug</td><td class="l">eher langfristig, Blick in die Vergangenheit</td><td class="l">kurzfristige Entscheidungen</td></tr>
+<tr><td class="l">geeignet für</td><td class="l">Kalkulation der Verkaufspreise, Preiskontrolle, Ergebnis je Abteilung</td><td class="l">Preisuntergrenzen, Sonderangebote, Sortimentsentscheidungen</td></tr>
+</table></div>
+<div class="pro"><div class="p"><b>Stärke der Deckungsbeitragsrechnung</b><br>Sie zeigt, welche Kosten sich durch eine Entscheidung wirklich ändern – und verhindert falsche Schließungen.</div>
+<div class="c"><b>Hauptproblem der Deckungsbeitragsrechnung</b><br>Sie zeigt keine Stückkosten und keine Stückgewinne. Wer sich nur an ihr orientiert, rutscht leicht in zu niedrige Preise – und deckt auf Dauer seine fixen Kosten nicht.</div></div>
+<div class="merke"><b>Merke</b>Im Einzelhandel braucht man beide: die Vollkostenrechnung für die normale Preiskalkulation, die Deckungsbeitragsrechnung für kurzfristige Entscheidungen.</div>
+<div class="row"><button class="sec" onclick="sp('l','l3')">← 3 Unter Selbstkosten verkaufen?</button><button onclick="tab('buch')">Weiter: Schulbuch →</button></div>
+</section></div>
+</div>
+<div class="panel" id="p_buch">
+<div class="subtabs" data-group="b"><button class="on" data-sp="b1">Das Wichtigste</button><button data-sp="b2">Aufgaben im Buch</button></div>
+<div class="sp on" id="b1"><section>
+<h2>Das Wichtigste auf einen Blick</h2>
+<table class="rs"><tr><td></td><td class="l">Umsatzerlöse</td><td></td></tr><tr><td class="sg">−</td><td class="l">variable Kosten (Wareneinsatz + variable Handlungskosten)</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Deckungsbeitrag</td><td></td></tr><tr><td class="sg">−</td><td class="l">fixe Kosten</td><td></td></tr><tr class="sum"><td class="sg">=</td><td class="l">Betriebsergebnis</td><td></td></tr></table>
+<h3>Wann welche Rechnung?</h3>
+<ul><li><b>Vollkostenrechnung:</b> Verkaufspreise kalkulieren, Preise kontrollieren, Ergebnis je Abteilung</li>
+<li><b>Deckungsbeitragsrechnung:</b> Abteilung oder Warengruppe aufgeben?, Sonderangebot annehmen?, Preisuntergrenze</li></ul>
+<h3>Preisuntergrenzen</h3>
+<p>kurzfristig (absolut) = variable Kosten je Stück · langfristig = Selbstkosten je Stück</p>
+<h3>Merksatz</h3>
+<p>Eine Warengruppe mit positivem Deckungsbeitrag nicht vorschnell aufgeben – sie hilft, die fixen Kosten zu tragen.</p>
+</section></div>
+<div class="sp" id="b2"><section>
+<h2>Aufgaben im Schulbuch</h2>
+<p><b>Blickfeld Einzelhandel 3</b>, Kapitel 5.5 (S. 93–94), Übungsaufgaben 38 und 39. Rechne im Heft, prüfe hier. Beträge ohne €-Zeichen.</p>
+<div id="ex_buch"></div>
+<p class="small">Für diese Kontrolle gibt es keine Punkte.</p>
+</section></div>
+</div>
+<div class="panel" id="p_ueben">
+<div class="subtabs" data-group="u"><button class="on" data-sp="u1">1 Abteilung aufgeben?</button><button data-sp="u2">2 Preisuntergrenzen</button><button data-sp="u3">3 Welche Rechnung?</button><button data-sp="u4">4 Richtig oder falsch?</button></div>
+<div class="sp on" id="u1"><section>
+<h2>Abteilung aufgeben?</h2><p>Immer neue Zahlen. Bei Ergebnissen tippst du Gewinn oder Verlust an.</p><div id="ex_ab"></div>
+</section></div>
+<div class="sp" id="u2"><section>
+<h2>Preisuntergrenzen</h2><p>Immer neue Zahlen. Beträge auf Cent runden.</p><div id="ex_pu"></div>
+</section></div>
+<div class="sp" id="u3"><section>
+<h2>Welche Rechnung hilft?</h2><p class="small">Je Situation 1 Punkt beim ersten Versuch.</p><div id="ex_wr"></div>
+</section></div>
+<div class="sp" id="u4"><section>
+<h2>Richtig oder falsch?</h2><p class="small">Je Aussage 1 Punkt beim ersten Versuch. Falsche Antworten kosten keine Punkte.</p><div id="ex_tf"></div>
+</section></div>
+</div>
+<div class="panel" id="p_begriffe">
+<div class="subtabs" data-group="g"><button class="on" data-sp="g1">Karteikarten</button><button data-sp="g2">Begriffe-Quiz</button></div>
+<div class="sp on" id="g1"><section><h2>Karteikarten</h2><p class="small">Tippe auf eine Karte, um sie umzudrehen.</p><div id="cards"></div></section></div>
+<div class="sp" id="g2"><section><h2>Begriffe-Quiz</h2><div id="ex_bq"></div></section></div>
+</div>
+<div class="panel" id="p_ergebnis">
+<section>
+<h2>Deine Punkte</h2>
+<div class="prog"><div id="gprog"></div></div>
+<div id="ptsbox"></div>
+<div class="note" id="note"></div>
+<p class="small">Note nach dem IHK-Schlüssel: ab 92 % sehr gut, ab 81 % gut, ab 67 % befriedigend, ab 50 % ausreichend, ab 30 % mangelhaft. Punkte gibt es nur für richtige erste Versuche.</p>
+</section>
+<section>
+<h2>Ich kann …</h2>
+<p class="small">Schätze dich selbst ein.</p>
+<div id="kann"></div>
+<button onclick="window.print()">Seite drucken oder als PDF sichern</button>
+</section>
+</div>
+<footer>Grundlage: Blickfeld Einzelhandel 3 (Merkur), Lernfeld 11, Kap. 5.4–5.5, S. 84–94 · eigene Fälle und Zahlen · KLR-Reihe Einzelhandel</footer>
+</main>
+<script>
+
+const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const fmt=(n,d)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+const eur=n=>fmt(n,Number.isInteger(Math.round(n*100)/100)&&Math.abs(n)>=1000?0:2)+' €';
+const r2=n=>Math.round((n+(n>=0?1:-1)*1e-9)*100)/100;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function ri(a,b,s){s=s||1;return a+s*Math.floor(Math.random()*((b-a)/s+1))}
+function pick(a){return a[ri(0,a.length-1)]}
+function parseDE(s){s=String(s).replace(/\s|€|eur|%/gi,'');if(!s)return NaN;
+  if(s.indexOf(',')>=0)s=s.replace(/\./g,'').replace(',','.');
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return parseFloat(s)}
+function tab(n){$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p_'+n));$$('.tabs button').forEach(b=>b.classList.toggle('on',b.id==='t_'+n));window.scrollTo({top:0});if(n==='ergebnis')renderPts()}
+function sp(g,id){const grp=$('.subtabs[data-group="'+g+'"]');$$('button',grp).forEach(b=>b.classList.toggle('on',b.dataset.sp===id));
+  const panel=grp.parentElement;$$('.sp',panel).forEach(d=>d.classList.toggle('on',d.id===id));window.scrollTo({top:0})}
+$$('.subtabs').forEach(g=>$$('button',g).forEach(b=>b.onclick=()=>sp(g.dataset.group,b.dataset.sp)));
+
+/* ---------- Punkte ---------- */
+const SC={};
+function reg(id,label,max){SC[id]={label,got:0,max};renderPts()}
+function award(id,n){SC[id].got+=n;renderPts()}
+function note(p){return p>=92?'1 – sehr gut':p>=81?'2 – gut':p>=67?'3 – befriedigend':p>=50?'4 – ausreichend':p>=30?'5 – mangelhaft':'6 – ungenügend'}
+function renderPts(){const el=$('#ptsbox');if(!el)return;let g=0,m=0,h='<table><tr><th class="l">Übung</th><th>Punkte</th></tr>';
+  for(const k in SC){g+=SC[k].got;m+=SC[k].max;h+='<tr><td class="l">'+esc(SC[k].label)+'</td><td>'+SC[k].got+' von '+SC[k].max+'</td></tr>'}
+  const p=m?Math.round(100*g/m):0;h+='<tr class="sum"><td class="l">Gesamt</td><td>'+g+' von '+m+' ('+p+' %)</td></tr></table>';el.innerHTML=h;
+  $('#gprog').style.width=p+'%';$('#note').textContent='Note '+note(p)}
+
+/* ---------- Bausteine ---------- */
+function mkClassify(id,label,items,opts){
+  const root=document.getElementById(id);reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((it,i)=>'<div class="item" data-i="'+i+'"><div class="q">'+it.t+'</div><div class="opts">'+opts.map((o,j)=>'<button data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="why"></div></div>').join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(it=>{it.first=true;it.ok=false});
+  if(location.hash==='#selbsttest')$$('.item',root).forEach(el=>{const it=items[+el.dataset.i];$$('.opts button',el)[it.a].dataset.r=1});
+  $$('.item',root).forEach(el=>{const it=items[+el.dataset.i];$$('.opts button',el).forEach(b=>b.onclick=()=>{
+    if(it.ok)return;const w=$('.why',el);
+    if(+b.dataset.j===it.a){b.classList.add('right');it.ok=true;if(it.first)award(id,1);done++;w.innerHTML='✔ '+it.why;w.classList.add('show');$$('.opts button',el).forEach(x=>x.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' erledigt'}
+    else{b.classList.add('wrong');b.disabled=true;it.first=false;w.innerHTML='Noch nicht. '+(it.hint||'Lies die Aussage noch einmal genau.');w.classList.add('show')}})});
+}
+function mkMC(id,label,items){
+  const root=document.getElementById(id);reg(id,label,items.length);let done=0;
+  root.innerHTML=items.map((q,i)=>{q._o=shuffle(q.o.map((t,k)=>({t,r:k===0})));return '<div class="item" data-i="'+i+'"><div class="q">'+(i+1)+'. '+q.q+'</div>'+q._o.map((x,k)=>'<button class="mcopt" data-k="'+k+'">'+esc(x.t)+'</button>').join('')+'<div class="why"></div></div>'}).join('')+'<p class="pts" id="'+id+'_p"></p>';
+  items.forEach(q=>{q.first=true;q.ok=false});
+  if(location.hash==='#selbsttest')$$('.item',root).forEach(el=>{const q=items[+el.dataset.i];q._o.forEach((x,k)=>{if(x.r)$$('.mcopt',el)[k].dataset.r=1})});
+  $$('.item',root).forEach(el=>{const q=items[+el.dataset.i];$$('.mcopt',el).forEach(b=>b.onclick=()=>{if(q.ok)return;const x=q._o[+b.dataset.k];const w=$('.why',el);
+    if(x.r){b.classList.add('right');q.ok=true;if(q.first)award(id,1);done++;w.innerHTML='✔ '+q.e;w.classList.add('show');$$('.mcopt',el).forEach(y=>y.disabled=true);$('#'+id+'_p').textContent=done+' von '+items.length+' richtig'}
+    else{b.classList.add('wrong');b.disabled=true;q.first=false;w.innerHTML='Noch nicht, versuche es noch einmal.';w.classList.add('show')}})});
+}
+/* t:{t,ans,unit,tol,gv,weg,hint} */
+function numField(t,onOk){
+  const unit=t.unit||'€';const tol=t.tol!=null?t.tol:(unit==='%'?0.011:0.011);
+  const d=document.createElement('div');d.className='item';
+  d.innerHTML='<div class="q">'+t.t+'</div><div class="row"><input class="num" type="text" inputmode="decimal" autocomplete="off" placeholder="'+(unit==='%'?'Prozentsatz':'Betrag')+'"> <span>'+unit+'</span>'+(t.gv?'<span class="gv"><button data-v="G">'+(t.gvl?t.gvl[0]:'Gewinn')+'</button><button data-v="V">'+(t.gvl?t.gvl[1]:'Verlust')+'</button></span>':'')+'<button class="chk">Prüfen</button></div><span class="fb"></span><div class="why"></div>';
+  const inp=$('input',d),fb=$('.fb',d),w=$('.why',d);let gv='',first=true,ok=false;if(location.hash==='#selbsttest'){inp.dataset.a=t.ans;inp.dataset.gv=t.gv?(t.ans>=0?'G':'V'):''}
+  $$('.gv button',d).forEach(b=>b.onclick=()=>{gv=b.dataset.v;$$('.gv button',d).forEach(x=>x.classList.toggle('on',x===b))});
+  const show=v=>unit==='%'?fmt(v,2)+' %':fmt(v,Number.isInteger(t.ans)?0:2)+' €';
+  const chk=()=>{if(ok)return;const v=parseDE(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Bitte eine Zahl eingeben.';return}
+    if(t.gv&&!gv){fb.className='fb bad';fb.textContent='Tippe noch an: '+(t.gvl?t.gvl.join(' oder '):'Gewinn oder Verlust')+'?';return}
+    const want=t.gv?(t.ans>=0?'G':'V'):'';const numOk=Math.abs((t.gv?Math.abs(v):v)-(t.gv?Math.abs(t.ans):t.ans))<=tol;
+    if(numOk&&gv===want){ok=true;fb.className='fb ok';fb.textContent='✔ richtig: '+show(Math.abs(t.ans)*(t.gv?1:Math.sign(t.ans)||1))+(t.gv?' '+(t.ans>=0?(t.gvl?t.gvl[0]:'Gewinn'):(t.gvl?t.gvl[1]:'Verlust')):'');inp.disabled=true;$$('button',d).forEach(b=>b.disabled=true);if(t.weg){w.innerHTML=t.weg;w.classList.add('show')}onOk&&onOk(first)}
+    else{first=false;fb.className='fb bad';fb.textContent=numOk?'✘ Der Wert stimmt, aber ist es '+(t.gvl?t.gvl.join(' oder '):'Gewinn oder Verlust')+'?':'✘ Noch nicht. '+(t.hint||'Prüfe deinen Rechenweg.')}};
+  $('.chk',d).onclick=chk;inp.addEventListener('keydown',e=>{if(e.key==='Enter')chk()});return d}
+function staffel(rows){return '<table class="rs">'+rows.map(r=>'<tr'+(r[0]==='='?' class="sum"':'')+'><td class="sg">'+r[0]+'</td><td class="l">'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('')+'</table>'}
+function frac(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+const c2=n=>fmt(n,2)+' €', e0=n=>fmt(n)+' €', p2=n=>fmt(n,2)+' %';
+
+
+/* Auswahlfrage mit Punkt beim ersten Versuch */
+function choiceField(t,onOk){const d=document.createElement('div');d.className='item';let first=true,ok=false;
+ d.innerHTML='<div class="q">'+t.t+'</div><div class="opts">'+t.o.map((o,j)=>'<button data-j="'+j+'">'+esc(o)+'</button>').join('')+'</div><div class="why"></div>';
+ if(location.hash==='#selbsttest')$$('.opts button',d)[t.a].dataset.r=1;
+ $$('.opts button',d).forEach(b=>b.onclick=()=>{if(ok)return;const w=$('.why',d);
+  if(+b.dataset.j===t.a){ok=true;b.classList.add('right');$$('.opts button',d).forEach(x=>x.disabled=true);w.innerHTML='✔ '+(t.why||'');w.classList.add('show');onOk&&onOk(first)}
+  else{first=false;b.classList.add('wrong');b.disabled=true;w.innerHTML='Noch nicht. '+(t.hint||'');w.classList.add('show')}});return d}
+/* Schätzfrage im Einstieg (ohne Punkte) */
+function guessBox(rightIdx,backText){$$('#guess button').forEach((b,i)=>b.onclick=()=>{$$('#guess button').forEach(x=>x.classList.toggle('right',x===b));$('#guess_fb').innerHTML='Gespeichert. Die Auflösung kommt später auf dieser Seite.';$('#guess_fb').classList.add('show');
+ const gb=$('#guess_back');if(gb)gb.textContent=i===rightIdx?'Deine Schätzung war richtig.':'Du hattest „'+b.textContent+'“ geschätzt. '+backText})}
+/* Generator mit Knopf „Neue Zahlen“ */
+function generator(id,label,n,make){const root=document.getElementById(id);function build(){root.innerHTML='';reg(id,label,n);
+ make().forEach(x=>root.appendChild(x.o?choiceField(x,f=>{if(f)award(id,1)}):numField(x,f=>{if(f)award(id,1)})));
+ const nb=document.createElement('button');nb.className='sec';nb.textContent='Neue Zahlen (Punkte dieser Übung starten neu)';nb.onclick=build;root.appendChild(nb)}build()}
+/* feste Rechenaufgaben */
+function fixedTasks(id,label,tasks){const root=document.getElementById(id);reg(id,label,tasks.length);tasks.forEach(x=>root.appendChild(x.o?choiceField(x,f=>{if(f)award(id,1)}):numField(x,f=>{if(f)award(id,1)})))}
+/* Schulbuch-Kontrolle ohne Punkte */
+function bookCheck(id,T){const root=document.getElementById(id);T.forEach(x=>root.appendChild(numField({t:x[0],ans:x[1],unit:x[2]||'€',tol:x[3]!=null?x[3]:(x[2]==='%'?0.06:0.02),gv:!!x[4],gvl:x[5],hint:'Prüfe deinen Rechenweg im Heft noch einmal.'})))}
+
+/* ---------- Seiteninhalt ---------- */
+
+guessBox(2,'Die Kindermode bringt 66.000 € Deckungsbeitrag, es fallen aber nur 20.000 € fixe Kosten weg.');
+bookCheck('ex_buch',[
+ ['Ü 38 Nr. 1.1 – Deckungsbeitrag Ware A',158438],['Ü 38 Nr. 1.1 – Deckungsbeitrag Ware B',67054],['Ü 38 Nr. 1.2 – Betriebsergebnis',126992,'€',0.5,true],
+ ['Ü 38 Nr. 1.3 – absolute Preisuntergrenze Ware A',280],['Ü 38 Nr. 1.3 – absolute Preisuntergrenze Ware B',302],
+ ['Ü 39 Nr. 1 – Deckungsbeitrag je Anbauwand',425.05],['Ü 39 Nr. 2 – absolute Preisuntergrenze',1190],['Ü 39 Nr. 2 – langfristige Preisuntergrenze',1350]]);
+generator('ex_ab','Üben: Abteilung aufgeben?',5,()=>{
+ const D=pick([['Schuhe','Taschen','Schmuck'],['Sportmode','Bademode','Wäsche'],['Möbel','Leuchten','Teppiche']]);
+ const U=[ri(60,120)*10000,ri(40,90)*10000,ri(15,35)*10000];
+ const WE=U.map(u=>Math.round(u*ri(55,68)/100/1000)*1000);const VH=U.map(u=>Math.round(u*ri(3,6)/100/1000)*1000);
+ const DB=U.map((u,i)=>u-WE[i]-VH[i]);
+ let F2=DB[2]+ri(5,30)*1000;const F=[Math.round(DB[0]*ri(60,85)/100/1000)*1000,Math.round(DB[1]*ri(60,85)/100/1000)*1000,F2];
+ const VK=DB[2]-F[2];const BE=DB[0]+DB[1]+DB[2]-F[0]-F[1]-F[2];let weg=ri(1,Math.floor(DB[2]/1000)+15)*1000;if(weg===DB[2])weg+=1000;const BE2=BE-DB[2]+weg;
+ const hint='Umsatzerlöse − Wareneinsatz − variable Handlungskosten.';
+ return [
+  {t:'Abteilung <b>'+D[2]+'</b>: Umsatzerlöse '+e0(U[2])+', Wareneinsatz '+e0(WE[2])+', variable Handlungskosten '+e0(VH[2])+'. Wie hoch ist der Deckungsbeitrag?',ans:DB[2],weg:staffel([['','Umsatzerlöse',e0(U[2])],['−','Wareneinsatz',e0(WE[2])],['−','variable Handlungskosten',e0(VH[2])],['=','Deckungsbeitrag',e0(DB[2])]]),hint},
+  {t:'Laut BAB trägt die Abteilung '+D[2]+' '+e0(F[2])+' fixe Kosten. Wie hoch ist ihr Ergebnis nach der Vollkostenrechnung?',ans:VK,gv:true,tol:0.5,weg:staffel([['','Deckungsbeitrag',e0(DB[2])],['−','fixe Kosten',e0(F[2])],['=','Ergebnis',e0(Math.abs(VK))+' Verlust']])},
+  {t:'Die anderen Abteilungen haben Deckungsbeiträge von '+e0(DB[0])+' ('+D[0]+') und '+e0(DB[1])+' ('+D[1]+'). Die fixen Kosten des ganzen Geschäfts betragen '+e0(F[0]+F[1]+F[2])+'. Wie hoch ist das Betriebsergebnis?',ans:BE,gv:true,tol:0.5,weg:staffel([['','Deckungsbeiträge gesamt',e0(DB[0]+DB[1]+DB[2])],['−','fixe Kosten',e0(F[0]+F[1]+F[2])],['=','Betriebsergebnis',e0(Math.abs(BE))+(BE>=0?' Gewinn':' Verlust')]])},
+  {t:'Wird die Abteilung '+D[2]+' geschlossen, fallen nur '+e0(weg)+' fixe Kosten weg. Wie hoch ist das Betriebsergebnis danach?',ans:BE2,gv:true,tol:0.5,weg:staffel([['','Deckungsbeiträge ohne '+D[2],e0(DB[0]+DB[1])],['−','fixe Kosten',e0(F[0]+F[1]+F[2]-weg)],['=','Betriebsergebnis',e0(Math.abs(BE2))+(BE2>=0?' Gewinn':' Verlust')]]),hint:'Der Deckungsbeitrag der Abteilung fällt weg, die fixen Kosten sinken nur um den genannten Betrag.'},
+  {t:'Soll die Abteilung '+D[2]+' geschlossen werden?',o:['Ja, das Betriebsergebnis steigt dadurch.','Nein, das Betriebsergebnis sinkt dadurch.'],a:BE2>BE?0:1,why:'Sie bringt '+e0(DB[2])+' Deckungsbeitrag, es fallen aber nur '+e0(weg)+' fixe Kosten weg.'}]});
+generator('ex_pu','Üben: Preisuntergrenzen',4,()=>{
+ const art=pick(['eine Daunenjacke','ein Paar Wanderschuhe','eine Lederhandtasche','ein Abendkleid']);
+ const bp=ri(3000,12000)/100,vh=ri(150,900)/100,z=ri(30,60);const hk=r2(bp*z/100),sk=r2(bp+hk),vk=r2(bp+vh);
+ const net=r2(vk+(sk-vk)*ri(15,85)/100),brut=r2(net*1.19),netc=r2(brut/1.19);
+ return [
+  {t:'Für '+art+' gilt: Bezugspreis '+c2(bp)+', variable Handlungskosten '+c2(vh)+' je Stück. Wie hoch ist die kurzfristige Preisuntergrenze (netto)?',ans:vk,weg:staffel([['','Bezugspreis',c2(bp)],['+','variable Handlungskosten',c2(vh)],['=','kurzfristige Preisuntergrenze',c2(vk)]]),hint:'Nur die variablen Kosten zählen.'},
+  {t:'Kalkuliert wird mit einem Handlungskostenzuschlag von '+z+' % auf den Bezugspreis. Wie hoch ist die langfristige Preisuntergrenze (netto)?',ans:sk,weg:staffel([['','Bezugspreis',c2(bp)],['+',z+' % Handlungskosten',c2(hk)],['=','Selbstkosten',c2(sk)]])},
+  {t:'Ein Großkunde bietet '+c2(brut)+' brutto (inkl. 19 % USt). Wie hoch ist der Deckungsbeitrag je Stück?',ans:r2(netc-vk),tol:0.02,weg:staffel([['',c2(brut)+' / 1,19','= '+c2(netc)],['−','variable Kosten',c2(vk)],['=','Deckungsbeitrag',c2(r2(netc-vk))]]),hint:'Erst den Nettopreis berechnen: Bruttopreis / 1,19.'},
+  {t:'Wie ist das Angebot zu beurteilen?',o:['Kurzfristig annehmen, langfristig zu niedrig','Ablehnen, weil die variablen Kosten nicht gedeckt sind','Annehmen, weil auch die Selbstkosten gedeckt sind'],a:0,why:'Der Nettopreis liegt über den variablen Kosten, aber unter den Selbstkosten.'}]});
+mkClassify('ex_wr','Üben: Welche Rechnung hilft?',[
+ {t:'Für eine neue Jeans soll der Verkaufspreis kalkuliert werden.',a:0,why:'Die normale Preiskalkulation rechnet mit allen Kosten.'},
+ {t:'Soll die Abteilung Kindermode geschlossen werden?',a:1,why:'Entscheidend ist, welche Kosten wirklich wegfallen.'},
+ {t:'Ein Lieferant bietet einen Posten Restware billig an; reicht der niedrige Aktionspreis?',a:1,why:'Kurzfristig zählt, ob die variablen Kosten gedeckt sind.'},
+ {t:'Die Geschäftsleitung will prüfen, ob die bisherigen Verkaufspreise alle Kosten decken.',a:0,why:'Preiskontrolle mit allen Kosten.'},
+ {t:'Welche Warengruppe soll im Regal mehr Platz bekommen?',a:1,why:'Sortimentsentscheidungen nach dem Deckungsbeitrag.'},
+ {t:'Wie hoch ist der Handlungskostenzuschlag der Herrenmode?',a:0,why:'Der Zuschlag verteilt alle Handlungskosten – Vollkostenrechnung.'},
+ {t:'Bis zu welchem Preis kann die Winterware im Schlussverkauf kurzfristig reduziert werden?',a:1,why:'Kurzfristige Preisuntergrenze = variable Kosten.'}
+],['Vollkostenrechnung','Deckungsbeitragsrechnung']);
+mkClassify('ex_tf','Üben: Richtig oder falsch',[
+ {t:'Vollkosten- und Deckungsbeitragsrechnung kommen auf dasselbe Gesamtergebnis.',a:0,why:'Richtig. Sie verteilen die Kosten nur unterschiedlich.'},
+ {t:'Eine Abteilung mit Verlust in der Vollkostenrechnung sollte immer geschlossen werden.',a:1,why:'Falsch. Entscheidend ist der Deckungsbeitrag und welche fixen Kosten wegfallen.'},
+ {t:'Die kurzfristige Preisuntergrenze entspricht den variablen Kosten.',a:0,why:'Richtig.'},
+ {t:'Die Deckungsbeitragsrechnung zeigt den Gewinn je Stück.',a:1,why:'Falsch. Das ist gerade ihr Hauptproblem: Sie zeigt keine Stückgewinne.'},
+ {t:'Fixe Kosten fallen auch an, wenn nichts verkauft wird.',a:0,why:'Richtig. Zum Beispiel die Miete.'},
+ {t:'Die Vollkostenrechnung geht von den Preisen am Markt aus.',a:1,why:'Falsch. Sie geht von den eigenen Kosten aus; die Deckungsbeitragsrechnung von den Umsatzerlösen.'},
+ {t:'Ein positiver Deckungsbeitrag hilft, die fixen Kosten zu decken.',a:0,why:'Richtig.'}
+],['richtig','falsch']);
+mkMC('ex_bq','Begriffe-Quiz',[
+ {q:'Was ist der Deckungsbeitrag?',o:['Umsatzerlöse minus variable Kosten','Umsatzerlöse minus alle Kosten','Umsatzerlöse minus fixe Kosten','Selbstkosten minus variable Kosten'],e:'Er deckt die fixen Kosten.'},
+ {q:'Was sind fixe Kosten?',o:['Kosten, die unabhängig von der verkauften Menge anfallen','Kosten, die mit jeder verkauften Einheit steigen','Kosten, die einer Ware direkt zugerechnet werden','Kosten, die nur bei Sonderangeboten anfallen'],e:'Zum Beispiel Miete und Gehälter des Stammpersonals.'},
+ {q:'Was sind variable Kosten im Einzelhandel?',o:['Wareneinsatz und Kosten, die mit dem Verkauf entstehen','Miete, Versicherung und Gehälter des Stammpersonals','Alle Kosten, die im BAB verteilt werden','Alle Kosten, die nur einmal im Jahr anfallen'],e:'Sie steigen mit der verkauften Menge.'},
+ {q:'Was ist die langfristige Preisuntergrenze?',o:['Die Selbstkosten je Stück','Die variablen Kosten je Stück','Der Bezugspreis je Stück','Der Preis der Konkurrenz'],e:'Auf Dauer müssen alle Kosten gedeckt sein.'},
+ {q:'Was ist die kurzfristige Preisuntergrenze?',o:['Die variablen Kosten je Stück','Die Selbstkosten je Stück','Der Bezugspreis plus Gewinn','Der Nettoverkaufspreis abzüglich Rabatt'],e:'Darunter bringt jeder Verkauf Verlust.'},
+ {q:'Was ist die Vollkostenrechnung?',o:['Eine Rechnung, die alle Kosten auf die Waren verteilt','Eine Rechnung, die nur variable Kosten berücksichtigt','Eine Rechnung, die nur die fixen Kosten verteilt','Eine Rechnung, die nur mit Plankosten arbeitet'],e:'Dazu gehören BAB und Zuschlagskalkulation.'},
+ {q:'Was ist das Hauptproblem der Deckungsbeitragsrechnung?',o:['Sie zeigt keine Stückkosten und keine Stückgewinne.','Sie kann keine Preisuntergrenzen bestimmen.','Sie kommt auf ein anderes Gesamtergebnis.','Sie lässt die variablen Kosten weg.'],e:'Dadurch droht die Gefahr zu niedriger Preise.'}]);
+
+/* ---------- Karteikarten ---------- */
+const CARDS=[["Vollkostenrechnung", "Verteilt alle Kosten (auch fixe) auf Abteilungen und Waren. Grundlage für die Preiskalkulation."], ["Deckungsbeitragsrechnung", "Rechnet den Waren nur die variablen Kosten zu; die fixen Kosten werden als Block abgezogen."], ["Deckungsbeitrag", "Umsatzerlöse − variable Kosten. Er deckt die fixen Kosten, der Rest ist Gewinn."], ["variable Kosten", "Kosten, die mit der verkauften Menge steigen: Wareneinsatz, Verkaufsprovisionen, Tragetaschen."], ["fixe Kosten", "Kosten, die unabhängig von der verkauften Menge anfallen: Miete, Versicherungen, Gehälter des Stammpersonals."], ["kurzfristige Preisuntergrenze", "Variable Kosten je Stück. Darunter bringt jeder Verkauf Verlust."], ["langfristige Preisuntergrenze", "Selbstkosten je Stück. Auf Dauer müssen alle Kosten gedeckt sein."], ["Hauptproblem der Deckungsbeitragsrechnung", "Keine Stückkosten und Stückgewinne – Gefahr zu niedriger Preise."]];
+(function(){const root=$('#cards');root.className='cards';root.innerHTML=CARDS.map(c=>'<div class="fc" data-f="0">'+esc(c[0])+'</div>').join('');
+ $$('.fc',root).forEach((el,i)=>el.onclick=()=>{const f=el.dataset.f==='0';el.dataset.f=f?'1':'0';el.classList.toggle('back',f);el.textContent=f?CARDS[i][1]:CARDS[i][0]})})();
+/* ---------- Ich kann ---------- */
+(function(){const K=["Vollkostenrechnung und Deckungsbeitragsrechnung unterscheiden.", "den Deckungsbeitrag einer Abteilung berechnen.", "berechnen, wie sich das Ergebnis verändert, wenn eine Abteilung geschlossen wird.", "kurzfristige und langfristige Preisuntergrenze berechnen.", "entscheiden, welche Rechnung bei welcher Frage hilft.", "das Hauptproblem der Deckungsbeitragsrechnung erklären."];
+ let st={};try{st=JSON.parse(localStorage.getItem('vkdb_kann')||'{}')}catch(e){}
+ const root=$('#kann');root.innerHTML=K.map((t,i)=>'<div class="kc"><span>Ich kann '+t+'</span><button data-i="'+i+'" data-v="g">🟢 sicher</button><button data-i="'+i+'" data-v="y">🟡 fast</button><button data-i="'+i+'" data-v="r">🔴 noch nicht</button></div>').join('');
+ const paint=()=>$$('.kc button',root).forEach(b=>b.classList.toggle('on',st[b.dataset.i]===b.dataset.v));
+ $$('.kc button',root).forEach(b=>b.onclick=()=>{st[b.dataset.i]=b.dataset.v;try{localStorage.setItem('vkdb_kann',JSON.stringify(st))}catch(e){}paint()});paint()})();
+/* ---------- Erklärungen zum Antippen ---------- */
+const GL=[["Vollkostenrechnung", "Rechnung, die alle Kosten auf die Waren und Abteilungen verteilt."], ["Deckungsbeitragsrechnung", "Rechnung, die den Waren nur die variablen Kosten zurechnet."], ["Deckungsbeitrag", "Umsatz minus variable Kosten – der Betrag, der zur Deckung der fixen Kosten beiträgt."], ["variablen Kosten", "Kosten, die mit jeder verkauften Einheit steigen."], ["variable Kosten", "Kosten, die mit jeder verkauften Einheit steigen."], ["fixen Kosten", "Kosten, die immer anfallen, egal wie viel verkauft wird."], ["fixe Kosten", "Kosten, die immer anfallen, egal wie viel verkauft wird."], ["Selbstkosten", "Alle Kosten einer Ware: Bezugspreis plus Handlungskosten."], ["Restposten", "Reste einer Ware, die übrig geblieben sind."], ["Konkurrenz", "Andere Geschäfte, die dieselben Waren anbieten."], ["Verwaltung", "Büroarbeiten im Betrieb, z. B. Buchhaltung und Personalabteilung."], ["Leasingvertrag", "Vertrag, mit dem man etwas gegen monatliche Zahlung nutzt, ohne es zu kaufen."], ["Provision", "Bezahlung, die jemand für einen Verkauf zusätzlich bekommt."], ["Preisuntergrenze", "Der niedrigste Preis, den man gerade noch verlangen kann."], ["Bezugspreis", "Was eine Ware im Einkauf wirklich kostet, mit Bezugskosten."], ["Handlungskostenzuschlag", "Prozentsatz, mit dem die Handlungskosten auf den Bezugspreis aufgeschlagen werden."], ["BAB", "Betriebsabrechnungsbogen: Tabelle, in der die Gemeinkosten auf die Abteilungen verteilt werden."], ["Kalkulation", "Die schrittweise Berechnung des Verkaufspreises."], ["Sortiment", "Alle Waren, die ein Geschäft anbietet."], ["Stückkosten", "Kosten für ein einzelnes Stück einer Ware."], ["Umsatzerlöse", "Einnahmen aus dem Verkauf, ohne Umsatzsteuer."], ["Schlussverkauf", "Verkauf von Saisonware zu herabgesetzten Preisen am Ende der Saison."], ["Großkunde", "Kunde, der große Mengen abnimmt."], ["Etiketten", "Schilder an der Ware mit Preis und Angaben."]];
+(function(){const map={};GL.forEach(g=>map[g[0].toLowerCase()]=g[1]);
+ const re=new RegExp('(^|[^A-Za-zÄÖÜäöüß])('+GL.map(g=>g[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length).join('|')+')(?![A-Za-zÄÖÜäöüß])','gi');
+ const skip=n=>{for(let p=n.parentNode;p&&p!==document.body;p=p.parentNode){const t=p.tagName;if(/^(BUTTON|SCRIPT|STYLE|H1|H2|H3|INPUT|SELECT|SUMMARY|TABLE)$/.test(t)||p.classList.contains('tt')||p.classList.contains('fc')||p.classList.contains('opts')||p.classList.contains('hotinfo')||p.classList.contains('fm'))return true}return false};
+ $$('section').forEach(sec=>{const seen={};
+  const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,null);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{if(!n.nodeValue||n.nodeValue.length<3||skip(n))return;const txt=n.nodeValue;re.lastIndex=0;let m,last=0,frag=null;
+   while((m=re.exec(txt))){const term=m[2],k=term.toLowerCase();if(seen[k]||!map[k])continue;seen[k]=1;frag=frag||document.createDocumentFragment();
+    const st=m.index+m[1].length;frag.appendChild(document.createTextNode(txt.slice(last,st)));const s=document.createElement('span');s.className='tt';s.tabIndex=0;s.dataset.tip=map[k];s.textContent=term;frag.appendChild(s);last=st+term.length}
+   if(frag){frag.appendChild(document.createTextNode(txt.slice(last)));n.parentNode.replaceChild(frag,n)}})});
+ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.tt');$$('.tt.show').forEach(x=>{if(x!==t)x.classList.remove('show')});if(t)t.classList.toggle('show')})})();
+
+renderPts();
+</script>
+</body>
+</html>
