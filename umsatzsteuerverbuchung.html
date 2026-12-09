@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Umsatzsteuerverbuchung &#8211; Buchungstechnische Behandlung</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1a1a2e;--bg:#f5f0e8;--light:#faf7f2;
+  --teal:#2d6e7e;--teal-l:#e4f0f3;
+  --gold:#b8860b;--gold-l:#fdf6dc;
+  --red:#c84b31;--red-l:#fdecea;
+  --green:#2e7d32;--green-l:#e8f5e9;
+  --border:#d4c8a8;--shadow:0 2px 8px rgba(26,26,46,.1);--r:6px;
+}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.68;}
+header{background:var(--ink);color:#fff;padding:1.7rem 1.5rem 1.4rem;text-align:center;}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;margin-bottom:.4rem;}
+header h1{font-size:1.7rem;font-weight:normal;margin-bottom:.3rem;}
+header .desc{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;color:#b0c0d8;max-width:620px;margin:0 auto;}
+nav.tabs{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto;background:none;border:none;padding:.62rem .95rem;font-family:'Trebuchet MS',sans-serif;font-size:.77rem;font-weight:600;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.tabs button.active,nav.tabs button:hover{color:var(--teal);border-bottom-color:var(--teal);}
+nav.tabs button.done::after{content:' &#10003;';color:var(--green);font-size:.7rem;}
+main{max-width:900px;margin:0 auto;padding:1.4rem 1rem 3rem;}
+.tab-panel{display:none;scroll-margin-top:50px;}.tab-panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.card h2{font-size:1.05rem;color:var(--teal);margin-bottom:.65rem;}
+.card h3{font-size:.95rem;color:var(--gold);margin:.8rem 0 .4rem;font-family:'Trebuchet MS',sans-serif;}
+.card p,.card li{font-size:.91rem;line-height:1.7;margin-bottom:.4rem;}
+.card ul{padding-left:1.2rem;margin:.3rem 0;}
+.def-box{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.65rem 0;font-size:.91rem;}
+.info-gold{background:var(--gold-l);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+
+.merk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0;}
+.merk-card{border-radius:var(--r);padding:.9rem 1rem;font-size:.88rem;line-height:1.6;}
+.merk-card.vorsteuer{background:var(--teal-l);border:1.5px solid var(--teal);}
+.merk-card.umsatzsteuer{background:var(--gold-l);border:1.5px solid var(--gold);}
+.merk-card h4{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;margin-bottom:.4rem;}
+.merk-card.vorsteuer h4{color:#1a5560;}
+.merk-card.umsatzsteuer h4{color:#7a5a00;}
+.buchsatz{font-family:'Courier New',monospace;font-size:.85rem;background:#fff;border:1px solid var(--border);border-radius:4px;padding:.4rem .6rem;margin-top:.5rem;display:inline-block;}
+
+table.satz-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.7rem 0;}
+table.satz-table th{background:var(--ink);color:#fff;font-family:'Trebuchet MS',sans-serif;font-size:.75rem;padding:.42rem .55rem;text-align:left;}
+table.satz-table td{padding:.4rem .55rem;border-bottom:1px solid var(--border);}
+table.satz-table tr:nth-child(even) td{background:var(--light);}
+
+/* Szenario-Aufgaben */
+.szenario-block{background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem;margin-bottom:.9rem;}
+.szenario-nr{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:.3rem;}
+.szenario-text{font-size:.9rem;margin-bottom:.3rem;}
+.szenario-zahlen{font-size:.87rem;margin-bottom:.6rem;font-family:'Trebuchet MS',sans-serif;color:#555;}
+.szenario-zahlen b{color:var(--ink);}
+.radio-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem;font-family:'Trebuchet MS',sans-serif;font-size:.84rem;}
+.radio-row label{display:flex;align-items:center;gap:.35rem;cursor:pointer;}
+.sz-field-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.5rem;}
+.sz-field-row label{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;color:#555;}
+.sz-input{width:110px;padding:.32rem .5rem;border:1.5px solid var(--border);border-radius:4px;font-size:.85rem;font-family:'Trebuchet MS',sans-serif;}
+.sz-input.ok{border-color:var(--green);background:var(--green-l);}
+.sz-input.nok{border-color:var(--red);background:var(--red-l);}
+.mc-opts-sz{display:flex;flex-direction:column;gap:.3rem;margin-top:.4rem;}
+.mc-btn-sz{background:#fff;border:1.5px solid var(--border);border-radius:6px;padding:.45rem .7rem;font-size:.83rem;font-family:'Trebuchet MS',sans-serif;text-align:left;cursor:pointer;line-height:1.4;}
+.mc-btn-sz:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.mc-btn-sz.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.mc-btn-sz.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.mc-btn-sz:disabled{cursor:default;opacity:.92;}
+.sz-fb{font-size:.83rem;margin-top:.5rem;padding:.5rem .7rem;border-radius:4px;display:none;line-height:1.55;}
+.sz-fb.show{display:block;}
+.sz-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.sz-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+
+/* T-Konten */
+.tkonto-set{margin:1rem 0;padding-bottom:1rem;border-bottom:1px dashed var(--border);}
+.tkonto-set:last-child{border-bottom:none;}
+.tkonto-hinweis{font-size:.85rem;color:#666;margin-bottom:.7rem;}
+.tkonto-pair{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.tkonto-titel{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;font-weight:700;color:var(--ink);margin-bottom:.4rem;}
+table.tkonto{width:100%;border-collapse:collapse;border:2px solid var(--ink);font-family:'Trebuchet MS',sans-serif;font-size:.83rem;}
+table.tkonto th{background:var(--ink);color:#fff;padding:.35rem;font-size:.75rem;text-align:center;}
+table.tkonto td{border:1px solid var(--border);padding:.35rem .4rem;vertical-align:top;width:50%;}
+.tk-row{display:flex;justify-content:space-between;align-items:center;gap:.4rem;margin-bottom:.35rem;}
+.tk-label{font-size:.78rem;color:#555;}
+.tk-input{width:85px;padding:.26rem .35rem;border:1.5px solid var(--border);border-radius:4px;font-size:.8rem;text-align:right;font-family:'Trebuchet MS',sans-serif;}
+.tk-input.ok{border-color:var(--green);background:var(--green-l);}
+.tk-input.nok{border-color:var(--red);background:var(--red-l);}
+
+.btn{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;font-weight:700;padding:.55rem 1.2rem;border-radius:6px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn:hover{background:var(--teal);color:#fff;}
+.btn.secondary{border-color:var(--gold);color:var(--gold);}
+.btn.secondary:hover{background:var(--gold);color:#fff;}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;}
+.result-line{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;margin-top:.7rem;padding:.6rem .9rem;border-radius:6px;display:none;}
+.result-line.show{display:block;}
+.result-line.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.result-line.warn{background:var(--gold-l);border-left:3px solid var(--gold);color:#7a5a00;}
+
+/* Quiz */
+.quiz-block{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow);}
+.quiz-nr{font-family:'Trebuchet MS',sans-serif;font-size:.74rem;color:var(--teal);font-weight:700;margin-bottom:.25rem;}
+.quiz-frage{font-size:.93rem;font-weight:600;margin-bottom:.65rem;line-height:1.55;}
+.mc-opts{display:flex;flex-direction:column;gap:.3rem;}
+.mc-btn{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.45rem .82rem;font-size:.87rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.4;}
+.mc-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.mc-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.mc-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.mc-btn:disabled{cursor:default;opacity:.9;}
+.fb-box{margin-top:.5rem;padding:.55rem .82rem;border-radius:var(--r);font-size:.84rem;line-height:1.55;display:none;}
+.fb-box.show{display:block;}
+.fb-box.correct{background:var(--green-l);border-left:4px solid var(--green);color:#1b5e20;}
+.fb-box.wrong{background:var(--red-l);border-left:4px solid var(--red);color:#b71c1c;}
+
+.result-card{background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:1.4rem;text-align:center;margin-bottom:1rem;}
+.result-score{font-size:2rem;font-weight:700;color:var(--teal);}
+.result-mss{font-size:1rem;color:var(--gold);margin:.25rem 0;}
+.mss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:.25rem;margin:.65rem 0;}
+.mss-cell{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:.28rem .3rem;font-size:.72rem;text-align:center;}
+.mss-cell.active{background:var(--teal);color:#fff;font-weight:700;}
+
+.tab-nav{display:flex;justify-content:space-between;margin-top:1.3rem;border-top:1px solid var(--border);padding-top:.85rem;}
+.btn-nav{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;font-weight:700;padding:.4rem .9rem;border-radius:4px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn-nav:hover{background:var(--teal);color:#fff;}
+.btn-nav.primary{background:var(--teal);color:#fff;}
+
+@media(max-width:600px){.merk-grid{grid-template-columns:1fr;}.tkonto-pair{grid-template-columns:1fr;}header h1{font-size:1.35rem;}main{padding:1rem .7rem 2.5rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bc">Rechnungswesen &rsaquo; Lernfeld 11 &rsaquo; Kaufleute im Einzelhandel</div>
+  <h1>Umsatzsteuerverbuchung</h1>
+  <p class="desc">Buchungstechnische Behandlung von Vorsteuer und Umsatzsteuer bei Einkauf, Verkauf und Zahllastermittlung</p>
+</header>
+<nav class="tabs">
+  <button class="active" data-tab="grundlagen">1 &ndash; Grundlagen</button>
+  <button data-tab="szenarien">2 &ndash; Buchungss&auml;tze</button>
+  <button data-tab="tkonten">3 &ndash; Zahllast &amp; T-Konten</button>
+  <button data-tab="quiz">4 &ndash; Quiz</button>
+</nav>
+<main>
+
+<!-- TAB 1: GRUNDLAGEN -->
+<section class="tab-panel active" id="tab-grundlagen">
+<div class="card">
+<h2>Vorsteuer und Umsatzsteuer &ndash; zwei Seiten derselben Steuer</h2>
+<p>Auf fast jede Warenlieferung und Dienstleistung wird Umsatzsteuer (USt) erhoben. F&uuml;r das Unternehmen ist sie kein Aufwand und kein Ertrag, sondern ein <strong>durchlaufender Posten</strong>: Sie wird vom Kunden eingezogen und an das Finanzamt weitergeleitet.</p>
+<div class="def-box">Beim <strong>Einkauf</strong> zahlt das Unternehmen USt an den Lieferanten &ndash; das ist die <strong>Vorsteuer</strong> (Forderung ans Finanzamt). Beim <strong>Verkauf</strong> vereinnahmt das Unternehmen USt vom Kunden &ndash; das ist die <strong>Umsatzsteuer</strong> (Verbindlichkeit ggue. Finanzamt).</div>
+</div>
+
+<div class="card">
+<h2>Die beiden Konten im Vergleich</h2>
+<div class="merk-grid">
+<div class="merk-card vorsteuer">
+<h4>Vorsteuer (beim Einkauf)</h4>
+<p>Aktives Bestandskonto (Forderung ggue. Finanzamt). Entsteht beim Wareneinkauf.</p>
+<div class="buchsatz">Wareneinkauf, Vorsteuer an Verbindlichkeiten a. LL</div>
+</div>
+<div class="merk-card umsatzsteuer">
+<h4>Umsatzsteuer (beim Verkauf)</h4>
+<p>Passives Bestandskonto (Verbindlichkeit ggue. Finanzamt). Entsteht beim Warenverkauf.</p>
+<div class="buchsatz">Forderungen a. LL an Umsatzerloese, Umsatzsteuer</div>
+</div>
+</div>
+<h3>Steuers&auml;tze in Deutschland</h3>
+<table class="satz-table">
+<thead><tr><th>Steuersatz</th><th>H&ouml;he</th><th>Beispiele</th></tr></thead>
+<tbody>
+<tr><td>Regelsteuersatz</td><td>19 %</td><td>Die meisten Waren und Dienstleistungen</td></tr>
+<tr><td>Erm&auml;&szlig;igter Steuersatz</td><td>7 %</td><td>Lebensmittel, B&uuml;cher, Zeitschriften</td></tr>
+</tbody>
+</table>
+<div class="info-gold"><strong>Berechnung:</strong> Steuerbetrag = Nettobetrag &times; Steuersatz. Bruttobetrag = Nettobetrag + Steuerbetrag.</div>
+</div>
+
+<div class="card">
+<h2>Am Ende des Voranmeldungszeitraums: die Zahllast</h2>
+<p>Regelm&auml;&szlig;ig (meist monatlich) werden Umsatzsteuer und Vorsteuer miteinander verrechnet:</p>
+<ul>
+<li><strong>Umsatzsteuer &gt; Vorsteuer</strong> &rarr; <strong>Zahllast</strong>: Das Unternehmen muss die Differenz an das Finanzamt zahlen.</li>
+<li><strong>Vorsteuer &gt; Umsatzsteuer</strong> &rarr; <strong>Vorsteuer&uuml;berhang</strong>: Das Finanzamt erstattet die Differenz.</li>
+</ul>
+</div>
+<div class="tab-nav"><span></span><button class="btn-nav primary" data-goto="szenarien">Weiter: Buchungss&auml;tze &rarr;</button></div>
+</section>
+
+<!-- TAB 2: SZENARIEN -->
+<section class="tab-panel" id="tab-szenarien">
+<div class="card">
+<h2>Aufgabe: Steuerbetrag berechnen und Buchungssatz bilden</h2>
+<p style="font-size:.85rem;color:#666;">Berechne f&uuml;r jedes Gesch&auml;ftsvorfall den Steuerbetrag und den Bruttobetrag, bestimme, ob es sich um Vorsteuer oder Umsatzsteuer handelt, und w&auml;hle den korrekten Buchungssatz aus.</p>
+<div id="szenario-container"></div>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="grundlagen">&larr; Grundlagen</button>
+  <button class="btn-nav primary" data-goto="tkonten">Weiter: Zahllast &amp; T-Konten &rarr;</button>
+</div>
+</section>
+
+<!-- TAB 3: T-KONTEN -->
+<section class="tab-panel" id="tab-tkonten">
+<div class="card">
+<h2>Aufgabe: Zahllast ermitteln und T-Konten f&uuml;hren</h2>
+<p style="font-size:.85rem;color:#666;">F&uuml;lle die fehlenden Betr&auml;ge auf den Konten &bdquo;Umsatzsteuer&ldquo; und &bdquo;Vorsteuer&ldquo; aus. Soll- und Habenseite m&uuml;ssen am Ende &uuml;bereinstimmen.</p>
+<div class="info-gold" style="margin-top:.7rem;"><strong>Lesehinweis:</strong> Die Zeilen &bdquo;Vorsteuer (Verrechnung)&ldquo;, &bdquo;Umsatzsteuer (Verrechnung)&ldquo; und &bdquo;Bank&ldquo; zeigen das tats&auml;chliche <strong>Gegenkonto</strong> der jeweiligen Buchung (z. B. Umsatzsteuer an Vorsteuer). Die Zeilen in spitzen Klammern &ndash; <strong>&lt;Eink&auml;ufe&gt;</strong> und <strong>&lt;Verk&auml;ufe&gt;</strong> &ndash; sind dagegen nur Sammelplatzhalter f&uuml;r die vielen einzelnen Kauf- bzw. Verkaufsbuchungen des Monats (bei denen jeweils auch Wareneinkauf bzw. Umsatzerl&ouml;se sowie Kasse/Bank/Verbindlichkeiten mitgebucht wurden) &ndash; sie stehen <em>nicht</em> f&uuml;r ein einzelnes, konkretes Gegenkonto.</div>
+<div id="tkonten-container"></div>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="szenarien">&larr; Buchungss&auml;tze</button>
+  <button class="btn-nav primary" data-goto="quiz">Weiter: Quiz &rarr;</button>
+</div>
+</section>
+
+<!-- TAB 4: QUIZ -->
+<section class="tab-panel" id="tab-quiz">
+<div class="card">
+<h2>Quiz &ndash; teste dein Wissen</h2>
+<div id="quiz-container"></div>
+</div>
+<div class="card" id="result-card" style="display:none;">
+<h2 style="text-align:center;">Dein Ergebnis</h2>
+<div class="result-card">
+  <div class="result-score" id="res-score">&ndash;</div>
+  <div class="result-mss" id="res-mss">&ndash;</div>
+</div>
+<div class="mss-grid" id="mss-grid"></div>
+<p style="font-size:.8rem;color:#666;text-align:center;">Punkte nach MSS-System (Rheinland-Pfalz)</p>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="tkonten">&larr; Zahllast &amp; T-Konten</button>
+  <span></span>
+</div>
+</section>
+
+</main>
+<script>
+var SZENARIEN=[{"id": 1, "beschreibung": "Wareneinkauf auf Ziel, Nettobetrag lt. Eingangsrechnung", "netto": 2000, "satz": 19, "steuer": 380, "brutto": 2380, "art": "vorsteuer", "opts": ["Wareneinkauf 2.000 EUR, Vorsteuer 380 EUR an Verbindlichkeiten a. LL 2.380 EUR", "Forderungen a. LL 2.380 EUR an Umsatzerloese 2.000 EUR, Umsatzsteuer 380 EUR", "Verbindlichkeiten a. LL 2.380 EUR an Wareneinkauf 2.000 EUR, Vorsteuer 380 EUR", "Wareneinkauf 2.380 EUR an Verbindlichkeiten a. LL 2.380 EUR"], "correct": 0}, {"id": 2, "beschreibung": "Warenverkauf auf Ziel, Nettobetrag lt. Ausgangsrechnung", "netto": 3500, "satz": 19, "steuer": 665, "brutto": 4165, "art": "umsatzsteuer", "opts": ["Wareneinkauf 3.500 EUR, Vorsteuer 665 EUR an Verbindlichkeiten a. LL 4.165 EUR", "Forderungen a. LL 4.165 EUR an Umsatzerloese 3.500 EUR, Umsatzsteuer 665 EUR", "Umsatzerloese 3.500 EUR, Umsatzsteuer 665 EUR an Forderungen a. LL 4.165 EUR", "Forderungen a. LL 3.500 EUR an Umsatzerloese 3.500 EUR"], "correct": 1}, {"id": 3, "beschreibung": "Wareneinkauf auf Ziel (erm\u00e4\u00dfigter Steuersatz, z. B. Lebensmittel)", "netto": 800, "satz": 7, "steuer": 56, "brutto": 856, "art": "vorsteuer", "opts": ["Wareneinkauf 856 EUR an Verbindlichkeiten a. LL 856 EUR", "Wareneinkauf 800 EUR, Vorsteuer 56 EUR an Verbindlichkeiten a. LL 856 EUR", "Verbindlichkeiten a. LL 856 EUR an Wareneinkauf 800 EUR, Vorsteuer 56 EUR", "Wareneinkauf 800 EUR, Umsatzsteuer 56 EUR an Verbindlichkeiten a. LL 856 EUR"], "correct": 1}, {"id": 4, "beschreibung": "Warenverkauf gegen Barzahlung", "netto": 500, "satz": 19, "steuer": 95, "brutto": 595, "art": "umsatzsteuer", "opts": ["Kasse 595 EUR an Umsatzerloese 500 EUR, Umsatzsteuer 95 EUR", "Kasse 500 EUR an Umsatzerloese 500 EUR", "Umsatzerloese 500 EUR, Umsatzsteuer 95 EUR an Kasse 595 EUR", "Kasse 595 EUR an Wareneinkauf 500 EUR, Vorsteuer 95 EUR"], "correct": 0}, {"id": 5, "beschreibung": "Wareneinkauf per Bank\u00fcberweisung sofort bezahlt", "netto": 1200, "satz": 19, "steuer": 228, "brutto": 1428, "art": "vorsteuer", "opts": ["Bank 1.428 EUR an Wareneinkauf 1.200 EUR, Vorsteuer 228 EUR", "Wareneinkauf 1.200 EUR, Umsatzsteuer 228 EUR an Bank 1.428 EUR", "Wareneinkauf 1.200 EUR, Vorsteuer 228 EUR an Bank 1.428 EUR", "Wareneinkauf 1.428 EUR an Bank 1.428 EUR"], "correct": 2}];
+var TKONTEN=[{"id": 1, "titel": "Zahllast-Ermittlung (Fall: Umsatzsteuer \u00fcbersteigt Vorsteuer)", "hinweis": "Aus den Verk\u00e4ufen des Monats ergibt sich eine Umsatzsteuer von 1.200 EUR (Haben), aus den Eink\u00e4ufen eine Vorsteuer von 700 EUR (Soll).", "konten": [{"name": "Konto \u201eUmsatzsteuer\u201c", "soll": [{"label": "Vorsteuer (Verrechnung)", "val": 700}, {"label": "Bank (Zahllast)", "val": 500}], "haben": [{"label": "<Verk\u00e4ufe> (Summe)", "val": 1200}]}, {"name": "Konto \u201eVorsteuer\u201c", "soll": [{"label": "<Eink\u00e4ufe> (Summe)", "val": 700}], "haben": [{"label": "Umsatzsteuer (Verrechnung)", "val": 700}]}]}, {"id": 2, "titel": "Zahllast-Ermittlung (Fall: Vorsteuer\u00fcberhang)", "hinweis": "Aus den Verk\u00e4ufen ergibt sich eine Umsatzsteuer von 500 EUR (Haben), aus den Eink\u00e4ufen eine Vorsteuer von 650 EUR (Soll).", "konten": [{"name": "Konto \u201eUmsatzsteuer\u201c", "soll": [{"label": "Vorsteuer (Verrechnung)", "val": 500}], "haben": [{"label": "<Verk\u00e4ufe> (Summe)", "val": 500}]}, {"name": "Konto \u201eVorsteuer\u201c", "soll": [{"label": "<Eink\u00e4ufe> (Summe)", "val": 650}], "haben": [{"label": "Umsatzsteuer (Verrechnung)", "val": 500}, {"label": "Bank (Erstattung)", "val": 150}]}]}];
+var QUIZ=[{"q": "Was ist die Umsatzsteuer aus Sicht des Unternehmens?", "opts": ["Ein Aufwand, der den Gewinn mindert", "Ein durchlaufender Posten, der ans Finanzamt abgef\u00fchrt wird", "Ein Ertrag des Unternehmens", "Ein Bestandteil des Wareneinkaufs"], "correct": 1, "ex": "Die Umsatzsteuer wird vom Kunden bezahlt, vom Unternehmen aber nur eingezogen und an das Finanzamt weitergeleitet \u2013 sie ist ein durchlaufender Posten, kein Aufwand oder Ertrag."}, {"q": "Was ist die Vorsteuer?", "opts": ["Die beim Wareneinkauf gezahlte Umsatzsteuer, die mit dem Finanzamt verrechnet werden kann", "Ein Rabatt, den Lieferanten gew\u00e4hren", "Die Steuer auf den Gewinn des Unternehmens", "Eine Strafzahlung bei versp\u00e4teter Zahlung"], "correct": 0, "ex": "Vorsteuer ist die USt, die beim Einkauf an den Lieferanten gezahlt wird. Sie kann als Forderung gegen&uuml;ber dem Finanzamt mit der eigenen Umsatzsteuer verrechnet werden."}, {"q": "Wie hoch ist der Regelsteuersatz der Umsatzsteuer in Deutschland?", "opts": ["7 %", "19 %", "16 %", "21 %"], "correct": 1, "ex": "Der Regelsteuersatz betr\u00e4gt 19 %. Er gilt f\u00fcr die meisten Waren und Dienstleistungen."}, {"q": "F\u00fcr welche Warengruppen gilt h\u00e4ufig der erm\u00e4\u00dfigte Steuersatz von 7 %?", "opts": ["Elektronikartikel", "Luxusg\u00fcter", "Lebensmittel und B\u00fccher", "Kraftfahrzeuge"], "correct": 2, "ex": "Der erm\u00e4\u00dfigte Steuersatz von 7 % gilt u. a. f\u00fcr Lebensmittel, B\u00fccher und Zeitschriften."}, {"q": "Ein Unternehmen kauft Waren auf Ziel, Nettobetrag 1.000 EUR, USt 19 %. Welcher Buchungssatz ist korrekt?", "opts": ["Wareneinkauf 1.000 EUR, Vorsteuer 190 EUR an Verbindlichkeiten a. LL 1.190 EUR", "Forderungen a. LL 1.190 EUR an Umsatzerloese 1.000 EUR, Umsatzsteuer 190 EUR", "Verbindlichkeiten a. LL 1.190 EUR an Wareneinkauf 1.190 EUR", "Wareneinkauf 1.190 EUR an Verbindlichkeiten a. LL 1.190 EUR"], "correct": 0, "ex": "Beim Einkauf wird der Nettobetrag auf \u201eWareneinkauf\u201c und die enthaltene USt auf \u201eVorsteuer\u201c gebucht \u2013 beide zusammen ergeben den Bruttobetrag im Haben bei \u201eVerbindlichkeiten a. LL\u201c."}, {"q": "Welches Konto steht bei einem Warenverkauf auf Ziel im Haben neben \u201eUmsatzerl\u00f6se\u201c?", "opts": ["Vorsteuer", "Wareneinkauf", "Umsatzsteuer", "Forderungen a. LL"], "correct": 2, "ex": "Beim Verkauf wird die enthaltene USt als \u201eUmsatzsteuer\u201c (Verbindlichkeit ggue. Finanzamt) im Haben gebucht, zusammen mit den Umsatzerl\u00f6sen."}, {"q": "Wann entsteht eine Zahllast gegen\u00fcber dem Finanzamt?", "opts": ["Wenn die Vorsteuer gr\u00f6\u00dfer ist als die Umsatzsteuer", "Wenn die Umsatzsteuer gr\u00f6\u00dfer ist als die Vorsteuer", "Immer am Jahresende, unabh\u00e4ngig von den Betr\u00e4gen", "Nur wenn Waren exportiert werden"], "correct": 1, "ex": "Ist die vereinnahmte Umsatzsteuer h\u00f6her als die gezahlte Vorsteuer, muss die Differenz (Zahllast) an das Finanzamt abgef\u00fchrt werden."}, {"q": "Wann entsteht ein Vorsteuer\u00fcberhang (Erstattungsanspruch)?", "opts": ["Wenn die Umsatzsteuer gr\u00f6\u00dfer ist als die Vorsteuer", "Wenn die Vorsteuer gr\u00f6\u00dfer ist als die Umsatzsteuer", "Wenn keine Waren verkauft wurden", "Wenn nur bar bezahlt wird"], "correct": 1, "ex": "\u00dcbersteigt die gezahlte Vorsteuer die vereinnahmte Umsatzsteuer, entsteht ein Erstattungsanspruch (Forderung) gegen\u00fcber dem Finanzamt."}];
+(function(){
+"use strict";
+
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('active');});
+  var p=document.getElementById('tab-'+id); if(p)p.classList.add('active');
+  var b=document.querySelector('[data-tab="'+id+'"]'); if(b)b.classList.add('active');
+  setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);
+}
+function markDone(tabName){
+  var b=document.querySelector('[data-tab="'+tabName+'"]');
+  if(b)b.classList.add('done');
+}
+
+/* ---------- Aufgabe 1: Szenarien ---------- */
+function buildSzenarien(){
+  var cont=document.getElementById('szenario-container');
+  if(!cont)return;
+  SZENARIEN.forEach(function(sz){
+    var block=document.createElement('div');
+    block.className='szenario-block';
+    block.setAttribute('data-id',sz.id);
+
+    var nr=document.createElement('div');
+    nr.className='szenario-nr';
+    nr.textContent='Szenario '+sz.id+' von '+SZENARIEN.length;
+    block.appendChild(nr);
+
+    var text=document.createElement('div');
+    text.className='szenario-text';
+    text.textContent=sz.beschreibung;
+    block.appendChild(text);
+
+    var zahlen=document.createElement('div');
+    zahlen.className='szenario-zahlen';
+    zahlen.innerHTML='Nettobetrag: <b>'+sz.netto.toLocaleString('de-DE')+' EUR</b> &nbsp;|&nbsp; Steuersatz: <b>'+sz.satz+' %</b>';
+    block.appendChild(zahlen);
+
+    var fieldRow=document.createElement('div');
+    fieldRow.className='sz-field-row';
+    var lbl1=document.createElement('label');lbl1.textContent='Steuerbetrag (EUR):';
+    var steuerInput=document.createElement('input');
+    steuerInput.type='number';steuerInput.className='sz-input';steuerInput.setAttribute('data-role','steuer');
+    fieldRow.appendChild(lbl1);fieldRow.appendChild(steuerInput);
+    var lbl1b=document.createElement('label');lbl1b.textContent='Bruttobetrag (EUR):';
+    var bruttoInput=document.createElement('input');
+    bruttoInput.type='number';bruttoInput.className='sz-input';bruttoInput.setAttribute('data-role','brutto');
+    fieldRow.appendChild(lbl1b);fieldRow.appendChild(bruttoInput);
+    block.appendChild(fieldRow);
+
+    var radioRow=document.createElement('div');
+    radioRow.className='radio-row';
+    var name='art-'+sz.id;
+    [['vorsteuer','Vorsteuer (Einkauf)'],['umsatzsteuer','Umsatzsteuer (Verkauf)']].forEach(function(pair){
+      var label=document.createElement('label');
+      var input=document.createElement('input');
+      input.type='radio';input.name=name;input.value=pair[0];
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(pair[1]));
+      radioRow.appendChild(label);
+    });
+    block.appendChild(radioRow);
+
+    var mcLabel=document.createElement('div');
+    mcLabel.style.fontFamily="'Trebuchet MS',sans-serif";
+    mcLabel.style.fontSize='.8rem';
+    mcLabel.style.color='#555';
+    mcLabel.style.marginTop='.3rem';
+    mcLabel.textContent='Waehle den passenden Buchungssatz:';
+    block.appendChild(mcLabel);
+
+    var mcOpts=document.createElement('div');
+    mcOpts.className='mc-opts-sz';
+    var selectedMc=null;
+    sz.opts.forEach(function(optText,oi){
+      var btn=document.createElement('button');
+      btn.className='mc-btn-sz';
+      btn.textContent=optText;
+      btn.setAttribute('data-idx',oi);
+      btn.addEventListener('click', function(){
+        if(btn.disabled)return;
+        mcOpts.querySelectorAll('.mc-btn-sz').forEach(function(b){
+          b.classList.remove('selected','correct','wrong');
+          b.style.borderColor='';
+          b.style.borderWidth='';
+        });
+        btn.style.borderWidth='2px';
+        btn.style.borderColor='#2d6e7e';
+        block.setAttribute('data-selected-mc', oi);
+        var fb=block.querySelector('.sz-fb');
+        if(fb)fb.classList.remove('show');
+      });
+      mcOpts.appendChild(btn);
+    });
+    block.appendChild(mcOpts);
+
+    var fb=document.createElement('div');
+    fb.className='sz-fb';
+    block.appendChild(fb);
+
+    cont.appendChild(block);
+  });
+}
+
+function checkSzenarien(){
+  var allOk=true;
+  SZENARIEN.forEach(function(sz){
+    var block=document.querySelector('.szenario-block[data-id="'+sz.id+'"]');
+    if(!block)return;
+    var steuerInput=block.querySelector('[data-role=steuer]');
+    var bruttoInput=block.querySelector('[data-role=brutto]');
+    var radios=block.querySelectorAll('input[type=radio]');
+    var mcBtns=block.querySelectorAll('.mc-btn-sz');
+    var fb=block.querySelector('.sz-fb');
+
+    var steuerOk=(parseInt(steuerInput.value,10)===sz.steuer);
+    var bruttoOk=(parseInt(bruttoInput.value,10)===sz.brutto);
+    steuerInput.classList.toggle('ok', steuerOk);
+    steuerInput.classList.toggle('nok', !steuerOk);
+    bruttoInput.classList.toggle('ok', bruttoOk);
+    bruttoInput.classList.toggle('nok', !bruttoOk);
+
+    var selectedArt=null;
+    radios.forEach(function(r){ if(r.checked) selectedArt=r.value; });
+    var artOk=(selectedArt===sz.art);
+
+    var selectedMc=block.getAttribute('data-selected-mc');
+    var mcOk=(selectedMc!==null && parseInt(selectedMc,10)===sz.correct);
+    var szOk=steuerOk && bruttoOk && artOk && mcOk;
+    if(!szOk)allOk=false;
+
+    mcBtns.forEach(function(btn,oi){
+      btn.classList.remove('correct','wrong');
+      if(szOk){
+        btn.disabled=true;
+        if(oi===sz.correct)btn.classList.add('correct');
+      } else if(selectedMc!==null){
+        if(oi===sz.correct)btn.classList.add('correct');
+        else if(String(oi)===selectedMc)btn.classList.add('wrong');
+      }
+    });
+
+    fb.classList.add('show');
+    if(szOk){
+      fb.className='sz-fb show ok';
+      fb.textContent='Richtig! Steuerbetrag, Bruttobetrag, Art und Buchungssatz stimmen.';
+    } else {
+      fb.className='sz-fb show nok';
+      var msg='Noch nicht ganz richtig: ';
+      if(!steuerOk)msg+='Steuerbetrag pruefen. ';
+      if(!bruttoOk)msg+='Bruttobetrag pruefen. ';
+      if(!artOk)msg+='Handelt es sich um Einkauf (Vorsteuer) oder Verkauf (Umsatzsteuer)? ';
+      if(!mcOk)msg+='Der markierte Buchungssatz ist der richtige.';
+      fb.textContent=msg;
+    }
+  });
+  if(allOk){ markDone('szenarien'); }
+}
+
+/* ---------- Aufgabe 2: T-Konten (Zahllast) ---------- */
+function buildTkonten(){
+  var cont=document.getElementById('tkonten-container');
+  if(!cont)return;
+  TKONTEN.forEach(function(set){
+    var wrap=document.createElement('div');
+    wrap.className='tkonto-set';
+    wrap.setAttribute('data-set-id',set.id);
+
+    var titel=document.createElement('div');
+    titel.className='tkonto-titel';
+    titel.textContent=set.titel;
+    wrap.appendChild(titel);
+
+    var hinweis=document.createElement('div');
+    hinweis.className='tkonto-hinweis';
+    hinweis.textContent=set.hinweis;
+    wrap.appendChild(hinweis);
+
+    var pair=document.createElement('div');
+    pair.className='tkonto-pair';
+
+    set.konten.forEach(function(tk,kIdx){
+      var col=document.createElement('div');
+      var kTitel=document.createElement('div');
+      kTitel.className='tkonto-titel';
+      kTitel.style.fontSize='.82rem';
+      kTitel.textContent=tk.name;
+      col.appendChild(kTitel);
+
+      var table=document.createElement('table');
+      table.className='tkonto';
+      var thead=document.createElement('tr');
+      var th1=document.createElement('th');th1.textContent='Soll';
+      var th2=document.createElement('th');th2.textContent='Haben';
+      thead.appendChild(th1);thead.appendChild(th2);
+      table.appendChild(thead);
+
+      var tr=document.createElement('tr');
+      var tdSoll=document.createElement('td');
+      var tdHaben=document.createElement('td');
+
+      tk.soll.forEach(function(item,idx){
+        var row=document.createElement('div');
+        row.className='tk-row';
+        var lbl=document.createElement('span');lbl.className='tk-label';lbl.textContent=item.label;
+        var inp=document.createElement('input');
+        inp.type='number';inp.className='tk-input';
+        inp.setAttribute('data-set',set.id);inp.setAttribute('data-konto',kIdx);
+        inp.setAttribute('data-side','soll');inp.setAttribute('data-idx',idx);inp.setAttribute('data-val',item.val);
+        row.appendChild(lbl);row.appendChild(inp);
+        tdSoll.appendChild(row);
+      });
+      tk.haben.forEach(function(item,idx){
+        var row=document.createElement('div');
+        row.className='tk-row';
+        var lbl=document.createElement('span');lbl.className='tk-label';lbl.textContent=item.label;
+        var inp=document.createElement('input');
+        inp.type='number';inp.className='tk-input';
+        inp.setAttribute('data-set',set.id);inp.setAttribute('data-konto',kIdx);
+        inp.setAttribute('data-side','haben');inp.setAttribute('data-idx',idx);inp.setAttribute('data-val',item.val);
+        row.appendChild(lbl);row.appendChild(inp);
+        tdHaben.appendChild(row);
+      });
+
+      tr.appendChild(tdSoll);tr.appendChild(tdHaben);
+      table.appendChild(tr);
+      col.appendChild(table);
+      pair.appendChild(col);
+    });
+
+    wrap.appendChild(pair);
+
+    var fb=document.createElement('div');
+    fb.className='sz-fb';
+    wrap.appendChild(fb);
+
+    cont.appendChild(wrap);
+  });
+}
+
+function checkTkonten(){
+  var allOk=true;
+  TKONTEN.forEach(function(set){
+    var wrap=document.querySelector('.tkonto-set[data-set-id="'+set.id+'"]');
+    if(!wrap)return;
+    var inputs=wrap.querySelectorAll('.tk-input');
+    var setOk=true;
+    inputs.forEach(function(inp){
+      var expected=parseInt(inp.getAttribute('data-val'),10);
+      var val=parseInt(inp.value,10);
+      var ok=(val===expected);
+      inp.classList.toggle('ok', ok);
+      inp.classList.toggle('nok', !ok);
+      if(!ok)setOk=false;
+    });
+    var fb=wrap.querySelector('.sz-fb');
+    fb.classList.add('show');
+    if(setOk){
+      fb.className='sz-fb show ok';
+      fb.textContent='Richtig! Beide Konten sind korrekt und stimmig ausgefuellt.';
+    } else {
+      fb.className='sz-fb show nok';
+      fb.textContent='Noch nicht ganz richtig. Pruefe die rot markierten Betraege.';
+      allOk=false;
+    }
+  });
+  if(allOk){ markDone('tkonten'); }
+}
+
+/* ---------- Quiz ---------- */
+var quizAnswered=0, quizCorrect=0;
+function buildQuiz(){
+  var cont=document.getElementById('quiz-container');
+  if(!cont)return;
+  QUIZ.forEach(function(q,idx){
+    var block=document.createElement('div');
+    block.className='quiz-block';
+    var nr=document.createElement('div');
+    nr.className='quiz-nr';
+    nr.textContent='Frage '+(idx+1)+' von '+QUIZ.length;
+    var frage=document.createElement('div');
+    frage.className='quiz-frage';
+    frage.textContent=q.q;
+    var optsDiv=document.createElement('div');
+    optsDiv.className='mc-opts';
+    var fb=document.createElement('div');
+    fb.className='fb-box';
+    block.appendChild(nr);block.appendChild(frage);block.appendChild(optsDiv);block.appendChild(fb);
+    cont.appendChild(block);
+    q.opts.forEach(function(opt,oi){
+      var btn=document.createElement('button');
+      btn.className='mc-btn';
+      btn.textContent=opt;
+      btn.addEventListener('click', function(){
+        optsDiv.querySelectorAll('.mc-btn').forEach(function(b){b.disabled=true;});
+        var ok=(oi===q.correct);
+        btn.classList.add(ok?'correct':'wrong');
+        if(!ok)optsDiv.querySelectorAll('.mc-btn')[q.correct].classList.add('correct');
+        fb.textContent=(ok?'Richtig! ':'Nicht ganz. ')+q.ex;
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        quizAnswered++; if(ok)quizCorrect++;
+        if(quizAnswered===QUIZ.length){ markDone('quiz'); setTimeout(showResult,600); }
+      });
+      optsDiv.appendChild(btn);
+    });
+  });
+}
+function calcMSS(c,t){
+  var p=c/t*100;
+  if(p>=95)return 15; if(p>=90)return 14; if(p>=85)return 13; if(p>=80)return 12;
+  if(p>=75)return 11; if(p>=70)return 10; if(p>=65)return 9; if(p>=60)return 8;
+  if(p>=55)return 7; if(p>=50)return 6; if(p>=45)return 5; if(p>=40)return 4;
+  if(p>=34)return 3; if(p>=27)return 2; if(p>=20)return 1; return 0;
+}
+function showResult(){
+  var card=document.getElementById('result-card');
+  if(card)card.style.display='block';
+  var pct=Math.round(quizCorrect/QUIZ.length*100);
+  var mss=calcMSS(quizCorrect,QUIZ.length);
+  var sc=document.getElementById('res-score');
+  if(sc)sc.textContent=quizCorrect+' / '+QUIZ.length+' richtig ('+pct+' %)';
+  var ms=document.getElementById('res-mss');
+  if(ms)ms.textContent='MSS-Punkte: '+mss;
+  var grid=document.getElementById('mss-grid');
+  if(grid){
+    for(var i=15;i>=0;i--){
+      var cell=document.createElement('div');
+      cell.className='mss-cell'+(i===mss?' active':'');
+      cell.textContent=i+' Pkt.';
+      grid.appendChild(cell);
+    }
+  }
+  if(card){
+    var r=card.getBoundingClientRect();
+    window.scrollTo({top:window.pageYOffset+r.top-70, behavior:'smooth'});
+  }
+}
+
+/* ---------- Init ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  buildSzenarien();
+  buildTkonten();
+  buildQuiz();
+
+  document.querySelectorAll('nav.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){ showTab(this.getAttribute('data-tab')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(btn){
+    btn.addEventListener('click', function(){ showTab(this.getAttribute('data-goto')); });
+  });
+
+  var szCont=document.getElementById('szenario-container');
+  if(szCont){
+    var btnRow=document.createElement('div');
+    btnRow.className='btn-row';
+    var checkBtn=document.createElement('button');
+    checkBtn.className='btn';checkBtn.textContent='Alle Szenarien pruefen';
+    checkBtn.addEventListener('click', checkSzenarien);
+    btnRow.appendChild(checkBtn);
+    szCont.insertAdjacentElement('afterend', btnRow);
+  }
+
+  var tkCont=document.getElementById('tkonten-container');
+  if(tkCont){
+    var btnRow2=document.createElement('div');
+    btnRow2.className='btn-row';
+    var checkBtn2=document.createElement('button');
+    checkBtn2.className='btn';checkBtn2.textContent='T-Konten pruefen';
+    checkBtn2.addEventListener('click', checkTkonten);
+    btnRow2.appendChild(checkBtn2);
+    tkCont.insertAdjacentElement('afterend', btnRow2);
+  }
+});
+
+})();
+
+</script>
+</body>
+</html>

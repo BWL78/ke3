@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Bestandsver&#228;nderungen &#8211; Buchungstechnische Behandlung</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#1a1a2e;--bg:#f5f0e8;--light:#faf7f2;
+  --teal:#2d6e7e;--teal-l:#e4f0f3;
+  --gold:#b8860b;--gold-l:#fdf6dc;
+  --red:#c84b31;--red-l:#fdecea;
+  --green:#2e7d32;--green-l:#e8f5e9;
+  --border:#d4c8a8;--shadow:0 2px 8px rgba(26,26,46,.1);--r:6px;
+}
+body{font-family:Georgia,serif;background:var(--bg);color:var(--ink);line-height:1.68;}
+header{background:var(--ink);color:#fff;padding:1.7rem 1.5rem 1.4rem;text-align:center;}
+header .bc{font-family:'Trebuchet MS',sans-serif;font-size:.75rem;color:#8ca0be;margin-bottom:.4rem;}
+header h1{font-size:1.7rem;font-weight:normal;margin-bottom:.3rem;}
+header .desc{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;color:#b0c0d8;max-width:620px;margin:0 auto;}
+nav.tabs{background:#fff;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:50;}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{flex:0 0 auto;background:none;border:none;padding:.62rem .95rem;font-family:'Trebuchet MS',sans-serif;font-size:.77rem;font-weight:600;color:#666;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+nav.tabs button.active,nav.tabs button:hover{color:var(--teal);border-bottom-color:var(--teal);}
+nav.tabs button.done::after{content:' &#10003;';color:var(--green);font-size:.7rem;}
+main{max-width:900px;margin:0 auto;padding:1.4rem 1rem 3rem;}
+.tab-panel{display:none;scroll-margin-top:50px;}.tab-panel.active{display:block;}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.3rem 1.5rem;margin-bottom:1.1rem;box-shadow:var(--shadow);scroll-margin-top:50px;}
+.card h2{font-size:1.05rem;color:var(--teal);margin-bottom:.65rem;}
+.card h3{font-size:.95rem;color:var(--gold);margin:.8rem 0 .4rem;font-family:'Trebuchet MS',sans-serif;}
+.card p,.card li{font-size:.91rem;line-height:1.7;margin-bottom:.4rem;}
+.card ul{padding-left:1.2rem;margin:.3rem 0;}
+.def-box{background:var(--teal-l);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:.75rem 1rem;margin:.65rem 0;font-size:.91rem;}
+.info-gold{background:var(--gold-l);border-left:4px solid var(--gold);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+.info-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.9rem;}
+
+.merk-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.8rem 0;}
+.merk-card{border-radius:var(--r);padding:.9rem 1rem;font-size:.88rem;line-height:1.6;}
+.merk-card.minderung{background:var(--red-l);border:1.5px solid var(--red);}
+.merk-card.mehrung{background:var(--green-l);border:1.5px solid var(--green);}
+.merk-card h4{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;margin-bottom:.4rem;}
+.merk-card.minderung h4{color:#a83928;}
+.merk-card.mehrung h4{color:#1b5e20;}
+.buchsatz{font-family:'Courier New',monospace;font-size:.86rem;background:#fff;border:1px solid var(--border);border-radius:4px;padding:.4rem .6rem;margin-top:.5rem;display:inline-block;}
+
+/* Szenario-Aufgaben */
+.szenario-block{background:var(--light);border:1px solid var(--border);border-radius:var(--r);padding:.9rem 1rem;margin-bottom:.9rem;}
+.szenario-nr{font-family:'Trebuchet MS',sans-serif;font-size:.72rem;font-weight:700;color:var(--teal);margin-bottom:.3rem;}
+.szenario-zahlen{font-size:.9rem;margin-bottom:.6rem;font-family:'Trebuchet MS',sans-serif;}
+.szenario-zahlen b{color:var(--ink);}
+.radio-row{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:.6rem;font-family:'Trebuchet MS',sans-serif;font-size:.84rem;}
+.radio-row label{display:flex;align-items:center;gap:.35rem;cursor:pointer;}
+.sz-field-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.5rem;}
+.sz-field-row label{font-family:'Trebuchet MS',sans-serif;font-size:.8rem;color:#555;}
+.sz-input{width:110px;padding:.32rem .5rem;border:1.5px solid var(--border);border-radius:4px;font-size:.85rem;font-family:'Trebuchet MS',sans-serif;}
+.sz-sel{padding:.32rem .5rem;border:1.5px solid var(--border);border-radius:4px;font-size:.85rem;font-family:'Trebuchet MS',sans-serif;background:#fff;min-width:170px;}
+.sz-input.ok,.sz-sel.ok{border-color:var(--green);background:var(--green-l);}
+.sz-input.nok,.sz-sel.nok{border-color:var(--red);background:var(--red-l);}
+.sz-fb{font-size:.83rem;margin-top:.5rem;padding:.5rem .7rem;border-radius:4px;display:none;line-height:1.55;}
+.sz-fb.show{display:block;}
+.sz-fb.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.sz-fb.nok{background:var(--red-l);border-left:3px solid var(--red);color:#b71c1c;}
+
+/* T-Konten */
+.tkonto-wrap{margin:1rem 0;}
+.tkonto-titel{font-family:'Trebuchet MS',sans-serif;font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:.2rem;}
+.tkonto-hinweis{font-size:.85rem;color:#666;margin-bottom:.6rem;}
+table.tkonto{width:100%;border-collapse:collapse;border:2px solid var(--ink);font-family:'Trebuchet MS',sans-serif;font-size:.85rem;}
+table.tkonto th{background:var(--ink);color:#fff;padding:.4rem;font-size:.78rem;text-align:center;}
+table.tkonto td{border:1px solid var(--border);padding:.4rem .5rem;vertical-align:top;width:50%;}
+.tk-row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem;}
+.tk-label{font-size:.83rem;color:#555;}
+.tk-input{width:100px;padding:.28rem .4rem;border:1.5px solid var(--border);border-radius:4px;font-size:.83rem;text-align:right;font-family:'Trebuchet MS',sans-serif;}
+.tk-input.ok{border-color:var(--green);background:var(--green-l);}
+.tk-input.nok{border-color:var(--red);background:var(--red-l);}
+.tk-sum{border-top:2px solid var(--ink);margin-top:.4rem;padding-top:.3rem;font-weight:700;display:flex;justify-content:space-between;font-size:.83rem;}
+
+.btn{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;font-weight:700;padding:.55rem 1.2rem;border-radius:6px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn:hover{background:var(--teal);color:#fff;}
+.btn.secondary{border-color:var(--gold);color:var(--gold);}
+.btn.secondary:hover{background:var(--gold);color:#fff;}
+.btn-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem;}
+.result-line{font-family:'Trebuchet MS',sans-serif;font-size:.85rem;margin-top:.7rem;padding:.6rem .9rem;border-radius:6px;display:none;}
+.result-line.show{display:block;}
+.result-line.ok{background:var(--green-l);border-left:3px solid var(--green);color:#1b5e20;}
+.result-line.warn{background:var(--gold-l);border-left:3px solid var(--gold);color:#7a5a00;}
+
+/* Quiz */
+.quiz-block{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow);}
+.quiz-nr{font-family:'Trebuchet MS',sans-serif;font-size:.74rem;color:var(--teal);font-weight:700;margin-bottom:.25rem;}
+.quiz-frage{font-size:.93rem;font-weight:600;margin-bottom:.65rem;line-height:1.55;}
+.mc-opts{display:flex;flex-direction:column;gap:.3rem;}
+.mc-btn{background:var(--light);border:1.5px solid var(--border);border-radius:var(--r);padding:.45rem .82rem;font-size:.87rem;font-family:Georgia,serif;text-align:left;cursor:pointer;line-height:1.4;}
+.mc-btn:hover:not(:disabled){background:var(--teal-l);border-color:var(--teal);}
+.mc-btn.correct{background:var(--green-l);border-color:var(--green);color:var(--green);font-weight:600;}
+.mc-btn.wrong{background:var(--red-l);border-color:var(--red);color:var(--red);}
+.mc-btn:disabled{cursor:default;opacity:.9;}
+.fb-box{margin-top:.5rem;padding:.55rem .82rem;border-radius:var(--r);font-size:.84rem;line-height:1.55;display:none;}
+.fb-box.show{display:block;}
+.fb-box.correct{background:var(--green-l);border-left:4px solid var(--green);color:#1b5e20;}
+.fb-box.wrong{background:var(--red-l);border-left:4px solid var(--red);color:#b71c1c;}
+
+.result-card{background:#fff;border:2px solid var(--teal);border-radius:var(--r);padding:1.4rem;text-align:center;margin-bottom:1rem;}
+.result-score{font-size:2rem;font-weight:700;color:var(--teal);}
+.result-mss{font-size:1rem;color:var(--gold);margin:.25rem 0;}
+.mss-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:.25rem;margin:.65rem 0;}
+.mss-cell{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:.28rem .3rem;font-size:.72rem;text-align:center;}
+.mss-cell.active{background:var(--teal);color:#fff;font-weight:700;}
+
+.tab-nav{display:flex;justify-content:space-between;margin-top:1.3rem;border-top:1px solid var(--border);padding-top:.85rem;}
+.btn-nav{font-family:'Trebuchet MS',sans-serif;font-size:.82rem;font-weight:700;padding:.4rem .9rem;border-radius:4px;border:1.5px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;}
+.btn-nav:hover{background:var(--teal);color:#fff;}
+.btn-nav.primary{background:var(--teal);color:#fff;}
+
+@media(max-width:600px){.merk-grid{grid-template-columns:1fr;}header h1{font-size:1.35rem;}main{padding:1rem .7rem 2.5rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bc">Rechnungswesen &rsaquo; Lernfeld 11 &rsaquo; Kaufleute im Einzelhandel</div>
+  <h1>Bestandsver&auml;nderungen</h1>
+  <p class="desc">Buchungstechnische Behandlung von Bestandsmehrungen und Bestandsminderungen beim Warenkonto</p>
+</header>
+<nav class="tabs">
+  <button class="active" data-tab="grundlagen">1 &ndash; Grundlagen</button>
+  <button data-tab="szenarien">2 &ndash; Fall &amp; Buchungssatz</button>
+  <button data-tab="tkonten">3 &ndash; T-Konten</button>
+  <button data-tab="quiz">4 &ndash; Quiz</button>
+</nav>
+<main>
+
+<!-- TAB 1: GRUNDLAGEN -->
+<section class="tab-panel active" id="tab-grundlagen">
+<div class="card">
+<h2>Warum gibt es das Konto &bdquo;Bestandsver&auml;nderungen&ldquo;?</h2>
+<p>Wareneink&auml;ufe werden w&auml;hrend des Gesch&auml;ftsjahres direkt als Aufwand gebucht. Am Jahresende ermittelt die <strong>Inventur</strong> den tats&auml;chlichen Warenbestand (Ist-Bestand). Weicht dieser vom Bestand zu Jahresbeginn ab, muss diese Differenz &uuml;ber ein eigenes Konto ausgeglichen werden &ndash; damit der ausgewiesene Aufwand dem tats&auml;chlichen Warenverbrauch entspricht.</p>
+<div class="def-box"><strong>Bestandsver&auml;nderung</strong> = Differenz zwischen dem Anfangsbestand (AB) und dem lt. Inventur ermittelten Endbestand (EB) des Warenkontos.</div>
+</div>
+
+<div class="card">
+<h2>Die beiden F&auml;lle im Vergleich</h2>
+<div class="merk-grid">
+<div class="merk-card minderung">
+<h4>Bestandsminderung (EB &lt; AB)</h4>
+<p>Der Warenbestand hat abgenommen &ndash; es wurde mehr verbraucht/verkauft, als nachgekauft wurde. Das ist <strong>zus&auml;tzlicher Aufwand</strong>.</p>
+<div class="buchsatz">Bestandsminderungen an Waren</div>
+</div>
+<div class="merk-card mehrung">
+<h4>Bestandsmehrung (EB &gt; AB)</h4>
+<p>Der Warenbestand hat zugenommen &ndash; es wurde mehr eingekauft, als verbraucht/verkauft wurde. Das ist ein <strong>Ertrag</strong>, der den Aufwand mindert.</p>
+<div class="buchsatz">Waren an Bestandsmehrungen</div>
+</div>
+</div>
+<div class="info-gold"><strong>Merkregel:</strong> Der Bestand <em>steigt</em> &rarr; Zugang auf dem Bestandskonto &bdquo;Waren&ldquo; &rarr; steht im <strong>Soll</strong>. Der Bestand <em>sinkt</em> &rarr; Abgang auf dem Bestandskonto &bdquo;Waren&ldquo; &rarr; steht im <strong>Haben</strong>.</div>
+<div class="info-green"><strong>Auswirkung auf die GuV:</strong> Eine Bestandsmehrung erh&ouml;ht den ausgewiesenen Erfolg (Ertrag), eine Bestandsminderung mindert ihn (zus&auml;tzlicher Aufwand).</div>
+</div>
+<div class="tab-nav"><span></span><button class="btn-nav primary" data-goto="szenarien">Weiter: Fall &amp; Buchungssatz &rarr;</button></div>
+</section>
+
+<!-- TAB 2: SZENARIEN -->
+<section class="tab-panel" id="tab-szenarien">
+<div class="card">
+<h2>Aufgabe: Fall bestimmen und Buchungssatz bilden</h2>
+<p style="font-size:.85rem;color:#666;">Bestimme f&uuml;r jedes Szenario, ob eine Bestandsmehrung, eine Bestandsminderung oder keine Ver&auml;nderung vorliegt, trage den Betrag ein und w&auml;hle den passenden Buchungssatz.</p>
+<div id="szenario-container"></div>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="grundlagen">&larr; Grundlagen</button>
+  <button class="btn-nav primary" data-goto="tkonten">Weiter: T-Konten &rarr;</button>
+</div>
+</section>
+
+<!-- TAB 3: T-KONTEN -->
+<section class="tab-panel" id="tab-tkonten">
+<div class="card">
+<h2>Aufgabe: T-Konten f&uuml;hren</h2>
+<p style="font-size:.85rem;color:#666;">F&uuml;lle die fehlenden Betr&auml;ge auf dem Bestandskonto &bdquo;Waren&ldquo; aus. Soll- und Habenseite m&uuml;ssen am Ende &uuml;bereinstimmen.</p>
+<div id="tkonten-container"></div>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="szenarien">&larr; Fall &amp; Buchungssatz</button>
+  <button class="btn-nav primary" data-goto="quiz">Weiter: Quiz &rarr;</button>
+</div>
+</section>
+
+<!-- TAB 4: QUIZ -->
+<section class="tab-panel" id="tab-quiz">
+<div class="card">
+<h2>Quiz &ndash; teste dein Wissen</h2>
+<div id="quiz-container"></div>
+</div>
+<div class="card" id="result-card" style="display:none;">
+<h2 style="text-align:center;">Dein Ergebnis</h2>
+<div class="result-card">
+  <div class="result-score" id="res-score">&ndash;</div>
+  <div class="result-mss" id="res-mss">&ndash;</div>
+</div>
+<div class="mss-grid" id="mss-grid"></div>
+<p style="font-size:.8rem;color:#666;text-align:center;">Punkte nach MSS-System (Rheinland-Pfalz)</p>
+</div>
+<div class="tab-nav">
+  <button class="btn-nav" data-goto="tkonten">&larr; T-Konten</button>
+  <span></span>
+</div>
+</section>
+
+</main>
+<script>
+var SZENARIEN=[{"id": 1, "ab": 40000, "eb": 35000, "typ": "minderung", "betrag": 5000, "soll": "Bestandsminderungen", "haben": "Waren"}, {"id": 2, "ab": 40000, "eb": 47000, "typ": "mehrung", "betrag": 7000, "soll": "Waren", "haben": "Bestandsmehrungen"}, {"id": 3, "ab": 18500, "eb": 18500, "typ": "keine", "betrag": 0, "soll": null, "haben": null}, {"id": 4, "ab": 62000, "eb": 54800, "typ": "minderung", "betrag": 7200, "soll": "Bestandsminderungen", "haben": "Waren"}, {"id": 5, "ab": 25300, "eb": 31900, "typ": "mehrung", "betrag": 6600, "soll": "Waren", "haben": "Bestandsmehrungen"}];
+var KONTEN_OPTIONS=["Waren", "Bestandsminderungen", "Bestandsmehrungen", "Wareneinkauf", "Kasse", "GuV"];
+var TKONTEN=[{"id": 1, "titel": "Konto \u201eWaren\u201c (Fall: Bestandsminderung)", "hinweis": "Anfangsbestand 40.000 EUR, Inventurbestand (Endbestand) 35.000 EUR.", "soll": [{"label": "AB", "val": 40000}], "haben": [{"label": "Bestandsminderungen", "val": 5000}, {"label": "SBK", "val": 35000}]}, {"id": 2, "titel": "Konto \u201eWaren\u201c (Fall: Bestandsmehrung)", "hinweis": "Anfangsbestand 40.000 EUR, Inventurbestand (Endbestand) 47.000 EUR.", "soll": [{"label": "AB", "val": 40000}, {"label": "Bestandsmehrungen", "val": 7000}], "haben": [{"label": "SBK", "val": 47000}]}];
+var QUIZ=[{"q": "Wann liegt eine Bestandsminderung vor?", "opts": ["Wenn der Endbestand kleiner ist als der Anfangsbestand", "Wenn der Endbestand groesser ist als der Anfangsbestand", "Wenn Waren auf Ziel eingekauft werden", "Wenn der Lieferant einen Rabatt gewaehrt"], "correct": 0, "ex": "Bestandsminderung: Der tatsaechliche Warenbestand am Jahresende (laut Inventur) ist niedriger als der Bestand zu Jahresbeginn."}, {"q": "Wann liegt eine Bestandsmehrung vor?", "opts": ["Wenn der Endbestand kleiner ist als der Anfangsbestand", "Wenn der Endbestand groesser ist als der Anfangsbestand", "Wenn Skonto abgezogen wird", "Wenn eine Rechnung storniert wird"], "correct": 1, "ex": "Bestandsmehrung: Der Warenbestand hat waehrend des Geschaeftsjahres zugenommen, der Endbestand liegt ueber dem Anfangsbestand."}, {"q": "Wie wirkt sich eine Bestandsmehrung auf den ausgewiesenen Erfolg (Gewinn) aus?", "opts": ["Sie mindert den Gewinn, da zusaetzlicher Aufwand entsteht", "Sie erhoeht den Gewinn, da sie als Ertrag verbucht wird", "Sie hat keinerlei Einfluss auf den Gewinn", "Sie wird nur in der Bilanz, nie in der GuV erfasst"], "correct": 1, "ex": "Eine Bestandsmehrung wird als Ertrag (Bestandsmehrungen) gebucht und erhoeht damit den ausgewiesenen Erfolg."}, {"q": "Wie wirkt sich eine Bestandsminderung auf den ausgewiesenen Erfolg (Gewinn) aus?", "opts": ["Sie erhoeht den Gewinn", "Sie mindert den Gewinn, da zusaetzlicher Aufwand entsteht", "Sie wirkt sich nur auf die Liquiditaet aus", "Sie wird nicht gebucht"], "correct": 1, "ex": "Eine Bestandsminderung wird als zusaetzlicher Aufwand (Bestandsminderungen) gebucht und mindert damit den Gewinn."}, {"q": "Auf welcher Kontenseite des Bestandskontos \u201eWaren\u201c wird eine Bestandsmehrung gebucht?", "opts": ["Im Soll (Zugang)", "Im Haben (Abgang)", "Weder Soll noch Haben, nur im Anhang", "Nur auf einem separaten Nebenkonto"], "correct": 0, "ex": "Eine Bestandsmehrung ist ein Zugang auf dem aktiven Bestandskonto \u201eWaren\u201c und wird daher im Soll gebucht (Gegenbuchung: Bestandsmehrungen im Haben)."}, {"q": "Auf welcher Kontenseite des Bestandskontos \u201eWaren\u201c wird eine Bestandsminderung gebucht?", "opts": ["Im Soll (Zugang)", "Im Haben (Abgang)", "Auf keiner, da direkt gegen die GuV gebucht wird", "Nur im Inventar, nicht im Konto"], "correct": 1, "ex": "Eine Bestandsminderung ist ein Abgang auf dem aktiven Bestandskonto \u201eWaren\u201c und wird daher im Haben gebucht (Gegenbuchung: Bestandsminderungen im Soll)."}, {"q": "Welcher Buchungssatz ist bei einer Bestandsminderung korrekt?", "opts": ["Waren an Bestandsmehrungen", "Bestandsminderungen an Waren", "Wareneinkauf an Kasse", "GuV an Bestandsmehrungen"], "correct": 1, "ex": "Bestandsminderungen (Aufwandskonto, Soll) an Waren (Bestandskonto, Haben) \u2013 der Warenbestand nimmt ab, es entsteht Aufwand."}, {"q": "Welcher Buchungssatz ist bei einer Bestandsmehrung korrekt?", "opts": ["Bestandsminderungen an Waren", "Waren an Bestandsmehrungen", "Kasse an Wareneinkauf", "Bestandsmehrungen an GuV"], "correct": 1, "ex": "Waren (Bestandskonto, Soll) an Bestandsmehrungen (Ertragskonto, Haben) \u2013 der Warenbestand nimmt zu, es entsteht Ertrag."}];
+(function(){
+"use strict";
+
+function showTab(id){
+  document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('nav.tabs button').forEach(function(b){b.classList.remove('active');});
+  var p=document.getElementById('tab-'+id); if(p)p.classList.add('active');
+  var b=document.querySelector('[data-tab="'+id+'"]'); if(b)b.classList.add('active');
+  setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);
+}
+function markDone(tabName){
+  var b=document.querySelector('[data-tab="'+tabName+'"]');
+  if(b)b.classList.add('done');
+}
+
+/* ---------- Aufgabe 1: Szenarien ---------- */
+function buildSzenarien(){
+  var cont=document.getElementById('szenario-container');
+  if(!cont)return;
+  SZENARIEN.forEach(function(sz){
+    var block=document.createElement('div');
+    block.className='szenario-block';
+    block.setAttribute('data-id',sz.id);
+
+    var nr=document.createElement('div');
+    nr.className='szenario-nr';
+    nr.textContent='Szenario '+sz.id+' von '+SZENARIEN.length;
+    block.appendChild(nr);
+
+    var zahlen=document.createElement('div');
+    zahlen.className='szenario-zahlen';
+    zahlen.innerHTML='Anfangsbestand (AB): <b>'+sz.ab.toLocaleString('de-DE')+' EUR</b> &nbsp;|&nbsp; Endbestand lt. Inventur (EB): <b>'+sz.eb.toLocaleString('de-DE')+' EUR</b>';
+    block.appendChild(zahlen);
+
+    var radioRow=document.createElement('div');
+    radioRow.className='radio-row';
+    var name='typ-'+sz.id;
+    [['minderung','Bestandsminderung'],['mehrung','Bestandsmehrung'],['keine','Keine Veraenderung']].forEach(function(pair){
+      var label=document.createElement('label');
+      var input=document.createElement('input');
+      input.type='radio';input.name=name;input.value=pair[0];
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(pair[1]));
+      radioRow.appendChild(label);
+    });
+    block.appendChild(radioRow);
+
+    var fieldRow=document.createElement('div');
+    fieldRow.className='sz-field-row';
+    var lbl1=document.createElement('label');lbl1.textContent='Betrag (EUR):';
+    var betragInput=document.createElement('input');
+    betragInput.type='number';betragInput.className='sz-input';betragInput.setAttribute('data-role','betrag');
+    fieldRow.appendChild(lbl1);fieldRow.appendChild(betragInput);
+    block.appendChild(fieldRow);
+
+    var fieldRow2=document.createElement('div');
+    fieldRow2.className='sz-field-row';
+    var lbl2=document.createElement('label');lbl2.textContent='Konto im Soll:';
+    var sollSel=document.createElement('select');
+    sollSel.className='sz-sel';sollSel.setAttribute('data-role','soll');
+    var o0=document.createElement('option');o0.value='';o0.textContent='-- waehlen --';sollSel.appendChild(o0);
+    var oNone=document.createElement('option');oNone.value='keine Buchung';oNone.textContent='keine Buchung erforderlich';sollSel.appendChild(oNone);
+    KONTEN_OPTIONS.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;sollSel.appendChild(o);});
+    fieldRow2.appendChild(lbl2);fieldRow2.appendChild(sollSel);
+    block.appendChild(fieldRow2);
+
+    var fieldRow3=document.createElement('div');
+    fieldRow3.className='sz-field-row';
+    var lbl3=document.createElement('label');lbl3.textContent='Konto im Haben:';
+    var habenSel=document.createElement('select');
+    habenSel.className='sz-sel';habenSel.setAttribute('data-role','haben');
+    var o0b=document.createElement('option');o0b.value='';o0b.textContent='-- waehlen --';habenSel.appendChild(o0b);
+    var oNoneB=document.createElement('option');oNoneB.value='keine Buchung';oNoneB.textContent='keine Buchung erforderlich';habenSel.appendChild(oNoneB);
+    KONTEN_OPTIONS.forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;habenSel.appendChild(o);});
+    fieldRow3.appendChild(lbl3);fieldRow3.appendChild(habenSel);
+    block.appendChild(fieldRow3);
+
+    var fb=document.createElement('div');
+    fb.className='sz-fb';
+    block.appendChild(fb);
+
+    cont.appendChild(block);
+  });
+}
+
+function checkSzenarien(){
+  var allOk=true;
+  SZENARIEN.forEach(function(sz){
+    var block=document.querySelector('.szenario-block[data-id="'+sz.id+'"]');
+    if(!block)return;
+    var radios=block.querySelectorAll('input[type=radio]');
+    var betragInput=block.querySelector('[data-role=betrag]');
+    var sollSel=block.querySelector('[data-role=soll]');
+    var habenSel=block.querySelector('[data-role=haben]');
+    var fb=block.querySelector('.sz-fb');
+
+    var selectedTyp=null;
+    radios.forEach(function(r){ if(r.checked) selectedTyp=r.value; });
+
+    var typOk=(selectedTyp===sz.typ);
+    var betragOk=(parseInt(betragInput.value,10)===sz.betrag);
+    var expectedSoll=(sz.soll===null)?'keine Buchung':sz.soll;
+    var expectedHaben=(sz.haben===null)?'keine Buchung':sz.haben;
+    var sollOk=(sollSel.value===expectedSoll);
+    var habenOk=(habenSel.value===expectedHaben);
+
+    betragInput.classList.toggle('ok', betragOk);
+    betragInput.classList.toggle('nok', !betragOk);
+    sollSel.classList.toggle('ok', sollOk);
+    sollSel.classList.toggle('nok', !sollOk);
+    habenSel.classList.toggle('ok', habenOk);
+    habenSel.classList.toggle('nok', !habenOk);
+
+    var szOk=typOk && betragOk && sollOk && habenOk;
+    if(!szOk)allOk=false;
+
+    fb.classList.add('show');
+    if(szOk){
+      fb.className='sz-fb show ok';
+      fb.textContent='Richtig!'+(sz.typ==='keine'?' Da AB und EB gleich sind, ist keine Buchung noetig.':' Buchungssatz: '+expectedSoll+' an '+expectedHaben+' ('+sz.betrag.toLocaleString('de-DE')+' EUR).');
+    } else {
+      fb.className='sz-fb show nok';
+      fb.textContent='Noch nicht ganz richtig. Vergleiche AB und EB genau und pruefe Fall, Betrag sowie Soll-/Habenkonto.';
+    }
+  });
+  if(allOk){ markDone('szenarien'); }
+}
+
+/* ---------- Aufgabe 2: T-Konten ---------- */
+function buildTkonten(){
+  var cont=document.getElementById('tkonten-container');
+  if(!cont)return;
+  TKONTEN.forEach(function(tk){
+    var wrap=document.createElement('div');
+    wrap.className='tkonto-wrap';
+    wrap.setAttribute('data-id',tk.id);
+
+    var titel=document.createElement('div');
+    titel.className='tkonto-titel';
+    titel.textContent=tk.titel;
+    wrap.appendChild(titel);
+
+    var hinweis=document.createElement('div');
+    hinweis.className='tkonto-hinweis';
+    hinweis.textContent=tk.hinweis;
+    wrap.appendChild(hinweis);
+
+    var table=document.createElement('table');
+    table.className='tkonto';
+    var thead=document.createElement('tr');
+    var th1=document.createElement('th');th1.textContent='Soll';
+    var th2=document.createElement('th');th2.textContent='Haben';
+    thead.appendChild(th1);thead.appendChild(th2);
+    table.appendChild(thead);
+
+    var tr=document.createElement('tr');
+    var tdSoll=document.createElement('td');
+    var tdHaben=document.createElement('td');
+
+    tk.soll.forEach(function(item,idx){
+      var row=document.createElement('div');
+      row.className='tk-row';
+      var lbl=document.createElement('span');lbl.className='tk-label';lbl.textContent=item.label;
+      var inp=document.createElement('input');
+      inp.type='number';inp.className='tk-input';
+      inp.setAttribute('data-side','soll');inp.setAttribute('data-idx',idx);inp.setAttribute('data-val',item.val);
+      row.appendChild(lbl);row.appendChild(inp);
+      tdSoll.appendChild(row);
+    });
+    tk.haben.forEach(function(item,idx){
+      var row=document.createElement('div');
+      row.className='tk-row';
+      var lbl=document.createElement('span');lbl.className='tk-label';lbl.textContent=item.label;
+      var inp=document.createElement('input');
+      inp.type='number';inp.className='tk-input';
+      inp.setAttribute('data-side','haben');inp.setAttribute('data-idx',idx);inp.setAttribute('data-val',item.val);
+      row.appendChild(lbl);row.appendChild(inp);
+      tdHaben.appendChild(row);
+    });
+
+    tr.appendChild(tdSoll);tr.appendChild(tdHaben);
+    table.appendChild(tr);
+    wrap.appendChild(table);
+
+    var fb=document.createElement('div');
+    fb.className='sz-fb';
+    wrap.appendChild(fb);
+
+    cont.appendChild(wrap);
+  });
+}
+
+function checkTkonten(){
+  var allOk=true;
+  TKONTEN.forEach(function(tk){
+    var wrap=document.querySelector('.tkonto-wrap[data-id="'+tk.id+'"]');
+    if(!wrap)return;
+    var inputs=wrap.querySelectorAll('.tk-input');
+    var tkOk=true;
+    inputs.forEach(function(inp){
+      var expected=parseInt(inp.getAttribute('data-val'),10);
+      var val=parseInt(inp.value,10);
+      var ok=(val===expected);
+      inp.classList.toggle('ok', ok);
+      inp.classList.toggle('nok', !ok);
+      if(!ok)tkOk=false;
+    });
+    var fb=wrap.querySelector('.sz-fb');
+    fb.classList.add('show');
+    if(tkOk){
+      fb.className='sz-fb show ok';
+      fb.textContent='Richtig! Soll- und Habenseite stimmen ueberein.';
+    } else {
+      fb.className='sz-fb show nok';
+      fb.textContent='Noch nicht ganz richtig. Pruefe die rot markierten Betraege.';
+      allOk=false;
+    }
+  });
+  if(allOk){ markDone('tkonten'); }
+}
+
+/* ---------- Quiz ---------- */
+var quizAnswered=0, quizCorrect=0;
+function buildQuiz(){
+  var cont=document.getElementById('quiz-container');
+  if(!cont)return;
+  QUIZ.forEach(function(q,idx){
+    var block=document.createElement('div');
+    block.className='quiz-block';
+    var nr=document.createElement('div');
+    nr.className='quiz-nr';
+    nr.textContent='Frage '+(idx+1)+' von '+QUIZ.length;
+    var frage=document.createElement('div');
+    frage.className='quiz-frage';
+    frage.textContent=q.q;
+    var optsDiv=document.createElement('div');
+    optsDiv.className='mc-opts';
+    var fb=document.createElement('div');
+    fb.className='fb-box';
+    block.appendChild(nr);block.appendChild(frage);block.appendChild(optsDiv);block.appendChild(fb);
+    cont.appendChild(block);
+    q.opts.forEach(function(opt,oi){
+      var btn=document.createElement('button');
+      btn.className='mc-btn';
+      btn.textContent=opt;
+      btn.addEventListener('click', function(){
+        optsDiv.querySelectorAll('.mc-btn').forEach(function(b){b.disabled=true;});
+        var ok=(oi===q.correct);
+        btn.classList.add(ok?'correct':'wrong');
+        if(!ok)optsDiv.querySelectorAll('.mc-btn')[q.correct].classList.add('correct');
+        fb.textContent=(ok?'Richtig! ':'Nicht ganz. ')+q.ex;
+        fb.className='fb-box show '+(ok?'correct':'wrong');
+        quizAnswered++; if(ok)quizCorrect++;
+        if(quizAnswered===QUIZ.length){ markDone('quiz'); setTimeout(showResult,600); }
+      });
+      optsDiv.appendChild(btn);
+    });
+  });
+}
+function calcMSS(c,t){
+  var p=c/t*100;
+  if(p>=95)return 15; if(p>=90)return 14; if(p>=85)return 13; if(p>=80)return 12;
+  if(p>=75)return 11; if(p>=70)return 10; if(p>=65)return 9; if(p>=60)return 8;
+  if(p>=55)return 7; if(p>=50)return 6; if(p>=45)return 5; if(p>=40)return 4;
+  if(p>=34)return 3; if(p>=27)return 2; if(p>=20)return 1; return 0;
+}
+function showResult(){
+  var card=document.getElementById('result-card');
+  if(card)card.style.display='block';
+  var pct=Math.round(quizCorrect/QUIZ.length*100);
+  var mss=calcMSS(quizCorrect,QUIZ.length);
+  var sc=document.getElementById('res-score');
+  if(sc)sc.textContent=quizCorrect+' / '+QUIZ.length+' richtig ('+pct+' %)';
+  var ms=document.getElementById('res-mss');
+  if(ms)ms.textContent='MSS-Punkte: '+mss;
+  var grid=document.getElementById('mss-grid');
+  if(grid){
+    for(var i=15;i>=0;i--){
+      var cell=document.createElement('div');
+      cell.className='mss-cell'+(i===mss?' active':'');
+      cell.textContent=i+' Pkt.';
+      grid.appendChild(cell);
+    }
+  }
+  if(card){
+    var r=card.getBoundingClientRect();
+    window.scrollTo({top:window.pageYOffset+r.top-70, behavior:'smooth'});
+  }
+}
+
+/* ---------- Init ---------- */
+document.addEventListener('DOMContentLoaded', function(){
+  buildSzenarien();
+  buildTkonten();
+  buildQuiz();
+
+  document.querySelectorAll('nav.tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){ showTab(this.getAttribute('data-tab')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function(btn){
+    btn.addEventListener('click', function(){ showTab(this.getAttribute('data-goto')); });
+  });
+
+  var szCard=document.getElementById('tab-szenarien');
+  if(szCard){
+    var btnRow=document.createElement('div');
+    btnRow.className='btn-row';
+    var checkBtn=document.createElement('button');
+    checkBtn.className='btn';checkBtn.textContent='Alle Szenarien pruefen';
+    checkBtn.addEventListener('click', checkSzenarien);
+    btnRow.appendChild(checkBtn);
+    document.getElementById('szenario-container').insertAdjacentElement('afterend', btnRow);
+  }
+
+  var tkCard=document.getElementById('tab-tkonten');
+  if(tkCard){
+    var btnRow2=document.createElement('div');
+    btnRow2.className='btn-row';
+    var checkBtn2=document.createElement('button');
+    checkBtn2.className='btn';checkBtn2.textContent='T-Konten pruefen';
+    checkBtn2.addEventListener('click', checkTkonten);
+    btnRow2.appendChild(checkBtn2);
+    document.getElementById('tkonten-container').insertAdjacentElement('afterend', btnRow2);
+  }
+});
+
+})();
+
+</script>
+</body>
+</html>
