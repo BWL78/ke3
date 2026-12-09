@@ -1,6 +1,16 @@
 <!doctype html>
 <html lang="de">
 <head>
+<!-- KE3-KOPF -->
+<script>(function(){var K='ke3:'+location.pathname,V='0142b28477',st=null;try{st=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+if(/^#ke3=/.test(location.hash)){window.__ke3Import=location.hash.slice(5);try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+if(st&&st.v!==V){window.__ke3Outdated=true;st=null;try{localStorage.removeItem(K)}catch(e){}}
+if(!st||!st.l)st={v:V,s:(Math.random()*4294967296)>>>0,l:[],t:Date.now()};
+window.__ke3State=st;var a=st.s>>>0;
+Math.random=function(){a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};})();
+</script>
+<!-- /KE3-KOPF -->
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Die Ergebnistabelle – Einzelhandel</title>
@@ -745,6 +755,79 @@ function init(){
   return}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+<script>
+/* ===== KE3-Zusatz: Fortschritt speichern, wiederherstellen und mitnehmen ===== */
+(function(){
+'use strict';
+var ST=window.__ke3State;if(!ST)return;
+var K='ke3:'+location.pathname,REPLAY=false,saveT=null,box=null,canStore=true;
+try{localStorage.setItem('ke3:test','1');localStorage.removeItem('ke3:test')}catch(e){canStore=false}
+function save(){if(!canStore||REPLAY)return;try{ST.t=Date.now();localStorage.setItem(K,JSON.stringify(ST))}catch(e){}}
+function pathOf(el){var parts=[];while(el&&el!==document.body&&el.nodeType===1){if(el.id&&document.querySelectorAll('[id="'+el.id+'"]').length===1){parts.unshift('#'+el.id);return parts.join('>')}
+ var p=el.parentElement;if(!p)break;parts.unshift(String(Array.prototype.indexOf.call(p.children,el)));el=p}parts.unshift('@');return parts.join('>')}
+function resolve(path){var parts=path.split('>'),el=null;for(var i=0;i<parts.length;i++){var s=parts[i];if(i===0){el=s==='@'?document.body:document.getElementById(s.slice(1));if(!el)return null;continue}el=el.children[+s];if(!el)return null}return el}
+function skip(el){return !!(el.closest&&el.closest('.ke3-rep,.ke3-save,.ke3-pdf,.ke3-pdf2,.ke3-toast'))}
+function rec(e){if(REPLAY)return;if(ST.l.length>4000)return;ST.l.push(e);save()}
+document.addEventListener('click',function(ev){if(REPLAY)return;var t=ev.target;if(!t||!t.closest)return;var el=t.closest('button,input[type=radio],input[type=checkbox]');if(!el||skip(el))return;
+ if(el.tagName==='BUTTON'&&/drucken|print/i.test((el.textContent||'')+(el.getAttribute('onclick')||'')))return;rec(['c',pathOf(el)])},true);
+function valEv(ev){if(REPLAY)return;var el=ev.target;if(!el||!el.matches||skip(el))return;if(!el.matches('input:not([type=radio]):not([type=checkbox]):not([type=button]),select,textarea'))return;
+ var p=pathOf(el),last=ST.l[ST.l.length-1];if(last&&last[0]==='v'&&last[1]===p){last[2]=el.value;save()}else rec(['v',p,el.value])}
+document.addEventListener('input',valEv,true);document.addEventListener('change',valEv,true);
+document.addEventListener('keydown',function(ev){if(REPLAY||ev.key!=='Enter')return;var el=ev.target;if(!el||!el.matches||skip(el)||!el.matches('input'))return;rec(['k',pathOf(el)])},true);
+/* Wiedergabe */
+function toast(msg){var d=document.createElement('div');d.className='ke3-toast';d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.style.opacity='0'},5200);setTimeout(function(){d.remove()},6000)}
+function replay(done){var L=ST.l.slice(),i=0,miss=0,oc=window.confirm,oa=window.alert;REPLAY=true;window.confirm=function(){return true};window.alert=function(){};
+ function step(){var n=0;while(i<L.length&&n<6){var e=L[i++],el=resolve(e[1]);n++;if(!el){miss++;continue}
+   try{if(e[0]==='c')el.click();else if(e[0]==='v'){el.value=e[2];el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+   else if(e[0]==='k')el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}catch(x){miss++}}
+  if(i<L.length)setTimeout(step,0);else setTimeout(function(){window.confirm=oc;window.alert=oa;REPLAY=false;window.scrollTo(0,0);done(miss)},900)}
+ step()}
+/* Mitnehmen: Code erzeugen und lesen */
+function b64u(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function toCode(cb){var json=JSON.stringify({p:location.pathname.split('/').pop(),v:ST.v,s:ST.s,l:ST.l}),u=new TextEncoder().encode(json);
+ if(window.CompressionStream){new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer().then(function(ab){cb('Z'+b64u(new Uint8Array(ab)))}).catch(function(){cb('J'+b64u(u))})}else cb('J'+b64u(u))}
+function fromCode(code,cb){code=String(code).trim();var m=code.match(/#ke3=([A-Za-z0-9_\-]+)/);if(m)code=m[1];code=code.replace(/\s+/g,'');
+ try{var k=code[0],u=unb64u(code.slice(1));var fin=function(bytes){try{cb(JSON.parse(new TextDecoder().decode(bytes)))}catch(e){cb(null)}};
+  if(k==='Z'){if(!window.DecompressionStream){cb(null);return}new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(ab){fin(new Uint8Array(ab))}).catch(function(){cb(null)})}
+  else if(k==='J')fin(u);else cb(null)}catch(e){cb(null)}}
+function importCode(code){fromCode(code,function(o){if(!o||!o.l){toast('Der Code ist ungültig oder unvollständig.');return}
+ if(o.p&&o.p!==location.pathname.split('/').pop()){toast('Dieser Code gehört zu einer anderen Seite.');return}
+ if(o.v!==ST.v){toast('Der Code stammt von einer älteren Fassung dieser Seite und passt nicht mehr.');return}
+ try{localStorage.setItem(K,JSON.stringify({v:o.v,s:o.s,l:o.l,t:Date.now()}))}catch(e){toast('Speichern ist in diesem Browser nicht möglich (privater Modus?).');return}
+ try{sessionStorage.setItem('ke3:imported','1')}catch(e){}location.reload()})}
+/* Oberfläche */
+var css=document.createElement('style');
+css.textContent='.ke3-save{background:#fff;color:#18222e;border-radius:16px;padding:14px 18px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.09);border:2px solid #2a8bd0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}'+
+'.ke3-save h2{font-size:1.08rem;margin:0 0 .3em;color:#16507a}.ke3-save .sm{color:#5b6877;font-size:.88rem}.ke3-save button{background:#16507a;color:#fff;border:0;border-radius:8px;padding:8px 13px;margin:4px 6px 4px 0;font:600 14px system-ui,sans-serif;cursor:pointer}'+
+'.ke3-save button.s{background:transparent;color:#16507a;border:1px solid #16507a}.ke3-save textarea{width:100%;min-height:70px;font:12px/1.3 ui-monospace,monospace;border:1px solid #8a96a3;border-radius:8px;padding:6px;box-sizing:border-box;background:#f3f6f9;color:#18222e}'+
+'.ke3-toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:300;background:#1b7f3b;color:#fff;padding:10px 16px;border-radius:10px;font:600 14px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3);transition:opacity .6s;max-width:90vw;text-align:center}'+
+'@media(prefers-color-scheme:dark){.ke3-save{background:#1a232d;color:#e6ecf3}.ke3-save textarea{background:#111820;color:#e6ecf3}.ke3-save h2{color:#7db8ea}}@media print{.ke3-save,.ke3-toast{display:none!important}}';
+document.head.appendChild(css);
+function mount(){var rep=document.querySelector('.ke3-rep');var host=rep?rep.parentNode:document.querySelector('main')||document.body;
+ box=document.createElement('section');box.className='ke3-save';
+ box.innerHTML='<h2>💾 Dein Fortschritt</h2><p class="sm st"></p><div><button class="ex">📲 Auf anderem Gerät weitermachen</button><button class="s im">📥 Code einfügen</button><button class="s rs">🗑 Von vorn beginnen</button></div><div class="pn"></div>';
+ if(rep)host.insertBefore(box,rep.nextSibling);else host.appendChild(box);
+ var st=box.querySelector('.st'),pn=box.querySelector('.pn');
+ st.textContent=canStore?'Deine Antworten werden automatisch auf diesem Gerät gespeichert. Wenn du die Seite später wieder öffnest, geht es an derselben Stelle weiter.':'Speichern ist in diesem Browser nicht möglich (zum Beispiel im privaten Modus). Dein Fortschritt geht beim Schließen verloren.';
+ box.querySelector('.ex').onclick=function(){toCode(function(code){var link=location.href.split('#')[0]+'#ke3='+code;
+  pn.innerHTML='<p class="sm">Öffne diesen Link auf dem anderen Gerät, dann geht es dort an derselben Stelle weiter. Schick ihn dir zum Beispiel per Mail oder Nachricht.</p><textarea readonly></textarea><div><button class="cp">Link kopieren</button>'+(navigator.share?'<button class="s sh">Teilen …</button>':'')+'</div>';
+  var ta=pn.querySelector('textarea');ta.value=link;pn.querySelector('.cp').onclick=function(){ta.select();var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(link);ok=true}else ok=document.execCommand('copy')}catch(e){}toast(ok?'Link kopiert.':'Bitte den Link markieren und kopieren.')};
+  var sh=pn.querySelector('.sh');if(sh)sh.onclick=function(){navigator.share({title:document.title,text:'Mein Stand: '+document.title,url:link}).catch(function(){})}})};
+ box.querySelector('.im').onclick=function(){pn.innerHTML='<p class="sm">Füge hier den Link oder Code von deinem anderen Gerät ein. Achtung: Dein Stand auf diesem Gerät wird dabei ersetzt.</p><textarea></textarea><div><button class="go">Übernehmen</button></div>';
+  pn.querySelector('.go').onclick=function(){importCode(pn.querySelector('textarea').value)}};
+ var armed=false;box.querySelector('.rs').onclick=function(){var b=this;if(!armed){armed=true;b.textContent='Wirklich alles löschen? Noch einmal tippen';setTimeout(function(){armed=false;b.textContent='🗑 Von vorn beginnen'},4000);return}
+  try{localStorage.removeItem(K)}catch(e){}location.reload()};
+}
+function start(){mount();
+ if(window.__ke3Import){importCode(window.__ke3Import);return}
+ var imported=false;try{imported=sessionStorage.getItem('ke3:imported')==='1';sessionStorage.removeItem('ke3:imported')}catch(e){}
+ if(window.__ke3Outdated)toast('Diese Seite wurde überarbeitet. Dein alter Stand passt nicht mehr – du beginnst neu.');
+ if(ST.l.length){replay(function(miss){var d=new Date(ST.t||Date.now());toast((imported?'Dein Stand wurde übernommen':'Willkommen zurück! Dein Stand vom '+d.toLocaleDateString('de-DE')+' wurde wiederhergestellt')+(miss?' (einzelne Schritte fehlen).':'.'))})}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0)});else setTimeout(start,0);
 })();
 
 </script>
